@@ -1,0 +1,52 @@
+{
+  "home": {
+    "title": "Cyber Protection Group | Cyber security in plain English, London",
+    "description": "We turn cyber-speak into plain English, look at how your business works and recommend a ready-made protection package. Free consultation. 24-hour helpline: 0208 154 5600.",
+    "canonical": "https://www.cyberprotection.co.uk/",
+    "ogTitle": "Cyber Protection Group | Cyber security in plain English",
+    "ogDescription": "We turn cyber-speak into plain English and recommend a ready-made protection package for your business. Free consultation.",
+    "twitter": "summary_large_image"
+  },
+  "about": {
+    "title": "About us | Cyber Protection Group, London",
+    "description": "Cyber Protection Group turns cyber-speak into plain English. Meet the group companies and technology partners behind your protection: Bell ICT, Ghost Digital & Data, Cynet and more.",
+    "canonical": "https://www.cyberprotection.co.uk/about/",
+    "ogTitle": "About Cyber Protection Group",
+    "ogDescription": "We speak cyber, so you don’t have to. Meet the group and partners behind CPG."
+  },
+  "contact": {
+    "title": "Contact us | Cyber Protection Group, London",
+    "description": "Talk to Cyber Protection Group about protecting your business, in plain English. Email sales@cyberprotectiongroup.co.uk, call 020 3597 6601, or use our 24-hour helpline: 0208 154 5600.",
+    "canonical": "https://www.cyberprotection.co.uk/contact/",
+    "ogTitle": "Contact Cyber Protection Group",
+    "ogDescription": "Book a free consultation or ask us anything about cyber security, in plain English."
+  },
+  "sell": {
+    "title": "What we sell | Cyber Protection Group",
+    "description": "Protection packages, Cyber Essentials, secure websites, software, AI solutions and Elephant staff training, all explained in plain English. Book a free consultation.",
+    "canonical": "https://www.cyberprotection.co.uk/what-we-sell/",
+    "ogTitle": "What we sell | Cyber Protection Group",
+    "ogDescription": "Protection packages, certification, secure builds and staff training, explained in plain English."
+  },
+  "bronze": {
+    "title": "Bronze Package: £29.99 per user | Cyber Protection Group",
+    "description": "Bronze: best for start-ups. 6 protections including device protection, email protection and backup, safe web browsing. £29.99 per user per month, excluding VAT. Book a free consultation.",
+    "canonical": "https://www.cyberprotection.co.uk/packages/bronze/",
+    "ogTitle": "Bronze Package | Cyber Protection Group",
+    "ogDescription": "The bare minimum we think you should have to protect your business and your data. £29.99 per user per month, excluding VAT."
+  },
+  "silver": {
+    "title": "Silver Package: £45.99 per user | Cyber Protection Group",
+    "description": "Silver: best for small and medium-sized businesses. 13 protections including secure cloud backup, identity protection, advanced email detection. £45.99 per user per month, excluding VAT. Book a free consultation.",
+    "canonical": "https://www.cyberprotection.co.uk/packages/silver/",
+    "ogTitle": "Silver Package | Cyber Protection Group",
+    "ogDescription": "Everything a growing business needs: backup, identity protection, round-the-clock monitoring and staff training. £45.99 per user per month, excluding VAT."
+  },
+  "gold": {
+    "title": "Gold Package: £59.99 per user | Cyber Protection Group",
+    "description": "Gold: best for enterprises. 18 protections including centralised log management, extended system backups, salesforce and xero backup. £59.99 per user per month, excluding VAT. Book a free consultation.",
+    "canonical": "https://www.cyberprotection.co.uk/packages/gold/",
+    "ogTitle": "Gold Package | Cyber Protection Group",
+    "ogDescription": "Every protection we offer, for larger businesses that probably have their own IT director or department. £59.99 per user per month, excluding VAT."
+  }
+}

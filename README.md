@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cyber Protection Group website (Next.js)
 
-## Getting Started
+The CPG site, redesigned in November 2026 around one idea: **CPG is a translator**.
+Cyber-speak drifts across a navy "phrasebook" stage; click a term and it settles into plain English,
+with a highlighter swiped across the definition.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install      # needed once after the redesign: it adds three self-hosted font packages
+npm run dev      # http://localhost:3000
+npm run build    # production build (all pages prerendered)
+npm start        # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| URL | Source |
+|---|---|
+| `/` | `src/app/page.tsx`: jargon stage, why it matters, how it works, package ladder, learn, trusted by |
+| `/what-we-sell/` | `src/app/what-we-sell/page.tsx`: service stage, filterable directory of all services |
+| `/about/` | `src/app/about/page.tsx`: team stage, who we are, the group, partners, team grid |
+| `/contact/` | `src/app/contact/page.tsx`: ways to reach us, helpline card, enquiry form |
+| `/packages/bronze/`, `/silver/`, `/gold/` | `src/app/packages/[tier]/page.tsx`: summary, price, what's included, comparison |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Old links such as `/about/index.html` redirect to the new URLs (`next.config.ts`).
 
-## Learn More
+## Design system ("The Phrasebook")
 
-To learn more about Next.js, take a look at the following resources:
+- **Two voices.** Cyber-speak is JetBrains Mono in sky blue. Plain English is Bricolage Grotesque
+  (headings) and Atkinson Hyperlegible Next (reading). All three are self-hosted via `@fontsource-variable/*`,
+  so no Google Fonts request.
+- **Colour.** Navy `#0a1a3f`, CPG blue `#1053aa` (from the logo), cool paper `#eef2f8`,
+  highlighter `#ffe14d` (means "translated / plain English" everywhere), red only for the helpline.
+- **Tokens** live at the top of `src/styles/site.css`; nothing below `:root` uses a raw colour.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things live
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Styles:** `src/styles/site.css`, one stylesheet with tokens first, then components.
+- **The stage (drifting chips):** `src/components/jargon/DriftStage.tsx` (heading, pause button, ruled field)
+  and `src/lib/drift.ts` (row, speed, phase and depth for each chip). Used by `JargonHero` (Home),
+  `ServiceDrift` (What we sell) and `TeamDrift` (About). Chips pause on hover or focus, the Pause button stops
+  them all, and with reduced motion they become a still cloud.
+- **The translation pop-up:** `src/components/jargon/ChipModal.tsx` (dictionary entry, scramble, highlighter).
+  Package features open it too, via `TermButton`.
+- **Packages:** `TierLadder` (Home), `PackageDetail`, `CompareTable`, `Meter` in `src/components/packages/`.
+- **Shared layout:** `src/components/site/`: helpline strip, header, footer, closing CTA band, back-to-top,
+  the "Been hacked?" pop-up and `SiteShell`, which puts them around every page.
+- **Content and data:** `src/data/` (dictionary, features, packages, services, products, team, metadata).
+- `src/components/site/HeroPeek.tsx` is no longer used and can be deleted.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Copy marked `CONFIRM`, `SAMPLE` or `PLACEHOLDER` is still waiting for the client.
+The pre-redesign source is backed up in `../CPG-Web-backup-2026-11-26/`.

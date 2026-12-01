@@ -1,0 +1,84 @@
+import Link from 'next/link';
+import { MailIcon, PhoneIcon, PinIcon } from './icons';
+import SubscribeForm from './SubscribeForm';
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap">
+        <p className="footer__motto">
+          <span className="footer__speak">
+            <span className="visually-hidden">Turning cyber-speak</span>
+            <span aria-hidden="true" data-decode="view" data-decode-ms="1000" data-decode-repeat="4500">
+              Turning cyber-speak
+            </span>
+          </span>{' '}
+          into plain English.
+        </p>
+
+        <div className="footer__grid" data-stagger="90">
+          <div className="footer__col">
+            <h2 className="footer__title">Get in touch</h2>
+            <ul className="footer__contact">
+              <li>
+                <PinIcon />
+                <span>85 Great Portland Street, First Floor, London W1W 7LT</span>
+              </li>
+              <li>
+                <MailIcon />
+                <a href="mailto:sales@cyberprotectiongroup.co.uk">sales@cyberprotectiongroup.co.uk</a>
+              </li>
+              <li>
+                <PhoneIcon />
+                <a href="tel:+442035976601">020 3597 6601</a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer__col">
+            <h2 className="footer__title">Explore</h2>
+            {/* the same menu as the header */}
+            <ul className="footer__links">
+              <li>
+                <Link href="/#packages">Packages</Link>
+              </li>
+              <li>
+                <Link href="/what-we-sell/">What we sell</Link>
+              </li>
+              <li>
+                <Link href="/about/">About us</Link>
+              </li>
+              <li>
+                <Link href="/contact/">Contact</Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer__col footer__col--sub">
+            <h2 className="footer__title">Subscribe</h2>
+            <p>Plain-English cyber tips and news, now and then. No spam.</p>
+            <SubscribeForm />
+          </div>
+
+          <div className="footer__col footer__sos">
+            <h2 className="footer__title">Been hacked?</h2>
+            <p>24-hour emergency helpline. Free advice to get you out of trouble.</p>
+            <a className="footer__sos-phone" href="tel:+442081545600">
+              0208 154 5600
+            </a>
+          </div>
+        </div>
+
+        <div className="footer__bottom">
+          <span>&copy; 2026 Cyber Protection Group</span>
+          <nav aria-label="Legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookies</a>
+            <a href="#">Accessibility</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  );
+}

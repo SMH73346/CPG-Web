@@ -1,0 +1,310 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://www.cyberprotection.co.uk/#organization",
+  "name": "Cyber Protection Group",
+  "alternateName": "CPG",
+  "slogan": "Turning cyber-speak into plain English",
+  "description": "London-based cyber protection provider that explains cyber security in plain English and recommends ready-made protection packages for businesses.",
+  "url": "https://www.cyberprotection.co.uk/",
+  "logo": "https://www.cyberprotection.co.uk/images/CPG_Logo_Black.png",
+  "email": "sales@cyberprotectiongroup.co.uk",
+  "telephone": "+44 20 3597 6601",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "85 Great Portland Street, First Floor",
+   "addressLocality": "London",
+   "postalCode": "W1W 7LT",
+   "addressCountry": "GB"
+  },
+  "areaServed": "GB",
+  "contactPoint": [
+   {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+44 20 3597 6601",
+    "email": "sales@cyberprotectiongroup.co.uk",
+    "areaServed": "GB",
+    "availableLanguage": "en-GB"
+   },
+   {
+    "@type": "ContactPoint",
+    "contactType": "emergency",
+    "telephone": "+44 20 8154 5600",
+    "description": "24-hour 'Been hacked?' emergency helpline",
+    "areaServed": "GB",
+    "availableLanguage": "en-GB"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "@id": "https://www.cyberprotection.co.uk/#cyber-dictionary",
+  "name": "CPG Cyber Word Dictionary",
+  "description": "Cyber security terms explained in plain English, with real-life examples.",
+  "hasDefinedTerm": [
+   {
+    "@type": "DefinedTerm",
+    "name": "Two-Factor Authentication (2FA) / Multi-Factor Authentication (MFA)",
+    "description": "An identity verification method requiring users to provide two or more distinct credentials—such as a password and a device code—before gaining account access."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Malware",
+    "description": "An umbrella term for any software intentionally designed to cause damage, gain unauthorized access, or silently exploit a device or network."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Insider Threat",
+    "description": "A security risk originating from within the organization, such as a current or former employee using their legitimate access maliciously or negligently."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Firewall",
+    "description": "A network security system that monitors and filters incoming and outgoing network traffic based on an organization's predetermined security policies."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Social Engineering",
+    "description": "The tactic of manipulating human psychology rather than exploiting software vulnerabilities to trick individuals into breaking security protocols or handing over confidential access."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Passkey",
+    "description": "A passwordless authentication credential built on cryptographic standards that allows users to sign in using their device’s local authentication methods."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Data Breach",
+    "description": "A security incident where unauthorized parties successfully gain access to, view, copy, or exfiltrate private or protected organizational data."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "VPN (Virtual Private Network)",
+    "description": "An encrypted connection over the public internet that masks a user’s IP address and secures transmitted data from interceptors or network monitoring."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Shadow IT",
+    "description": "Technology, apps, or cloud services used by employees for work without the knowledge or approval of the company's IT department."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Password Manager",
+    "description": "An encrypted application designed to generate, retrieve, and manage complex, unique passwords for all online services within a single secure vault."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Spyware",
+    "description": "Secretly installed software that covertly monitors user behavior, collects activity logs, and transmits personal data to external third parties."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Zero Trust",
+    "description": "A strategic cybersecurity architecture that operates on the default assumption that every user and device inside or outside the network boundary must be verified continually."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Endpoint Protection",
+    "description": "The practice and tools used to secure individual user devices—such as laptops, smartphones, and tablets—that connect to a corporate network."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Keylogger",
+    "description": "Surveillance software or hardware configured to capture and record every keystroke typed on a keyboard, targeting credentials and sensitive inputs."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "SIM Swapping",
+    "description": "A scam where a fraudster tricks a mobile phone carrier into transferring a victim's phone number to a new SIM card controlled by the attacker."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Encryption",
+    "description": "The cryptographic encoding of data into an unreadable format using algorithms, ensuring that only parties with the correct decryption key can read it."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Supply Chain Attack",
+    "description": "A cyberattack where hackers break into a trusted third-party vendor or software provider to secretly gain access to thousands of their customers."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Trojan (or Trojan Horse)",
+    "description": "Malicious software disguised as a legitimate, useful application to deceive users into installing it on their systems."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "DDoS Attack (Distributed Denial of Service)",
+    "description": "A cyberattack that intentionally overwhelms a server or service with massive volumes of automated internet traffic, rendering it inaccessible to real users."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Biometrics",
+    "description": "Authentication technologies that verify a user's identity based on unique physical traits, such as fingerprints, facial geometry, or iris scans."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Typosquatting (URL Hijacking)",
+    "description": "Registering fake web addresses that look almost identical to popular website names, hoping users make a typing mistake and land on a fraudulent site."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Phishing",
+    "description": "A fraud technique where cybercriminals pose as trusted organizations or individuals via email, messaging, or phone to trick victims into revealing sensitive personal or financial information."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Antivirus / Anti-Malware",
+    "description": "Security software designed to actively scan system memory and storage drives to identify, isolate, and remove malicious code."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Attack Surface",
+    "description": "The total number of points or entryways where an attacker could try to break into a system or network."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Ransomware Attack",
+    "description": "A specialized form of malware that encrypts a victim’s files or locks their operating system, holding the data hostage until a payment key is purchased."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Patch / Security Update",
+    "description": "A targeted software update released by developers to address known security vulnerabilities, functional bugs, or performance flaws within an application."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Botnet",
+    "description": "A network of compromised internet-connected devices controlled remotely by an attacker to execute coordinated tasks on a large scale."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Spoofing",
+    "description": "The act of falsifying identity data—such as an email header, phone number, or web address—to appear as a trusted, legitimate source."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Penetration Testing (Pen Test)",
+    "description": "An authorized, simulated cyberattack against an organization's computer systems to evaluate security defenses and identify fixable vulnerabilities."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Adware",
+    "description": "Unwanted software that forcibly injects intrusive advertisements into your browsing sessions, often degrading device performance and redirecting web traffic."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Zero-Day Vulnerability",
+    "description": "A software security flaw that is known to attackers before the developer becomes aware of it or releases a security patch."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Credential Stuffing",
+    "description": "An automated attack where hackers use large databases of previously leaked username and password pairs to systematically attempt logins across hundreds of popular websites."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Virus",
+    "description": "Malicious code that embeds itself within legitimate files or executable programs, executing and spreading only when a user runs the infected file."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Dark Web",
+    "description": "A hidden subset of the internet hosted on overlay networks that requires specific configurations or software to access, providing high levels of anonymity."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "MFA Fatigue Attack (Prompt Bombing)",
+    "description": "A tactic where a hacker repeatedly triggers login security notifications on your phone until you get annoyed or confused and tap \"Approve.\""
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Data Loss Prevention (DLP)",
+    "description": "A set of tools and policies designed to ensure that sensitive or confidential data is not lost, misused, or accessed by unauthorized users."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Worm",
+    "description": "A standalone form of malware that autonomously replicates across local networks or the internet without requiring human interaction or a host program."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Vulnerability Assessment",
+    "description": "An automated or systematic review of security weaknesses within an information system to evaluate potential risks and prioritize fixes."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "API (Application Programming Interface)",
+    "description": "A set of rules and protocols that allow different software applications to communicate and exchange data securely behind the scenes."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Server",
+    "description": "A dedicated network computer or system configured to store, process, and manage centralized data, services, or applications for connected clients."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Network Segmentation",
+    "description": "The security practice of dividing a larger network into smaller, isolated sub-networks to control traffic flow and prevent threats from spreading horizontally."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Threat Hunting",
+    "description": "The proactive, human-led practice of searching through networks to detect hidden cyber threats that have bypassed automated security controls."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Ransomware-as-a-Service (RaaS)",
+    "description": "A business model where professional hackers rent out pre-made ransomware tools to lower-level criminals in exchange for a cut of the ransom money."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Virtual Local Area Network (VLAN)",
+    "description": "A logical subgrouping of computers on a physical network that isolates traffic between different departments or device types for better security."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Intrusion Detection System (IDS)",
+    "description": "A security monitoring tool that analyzes network traffic for signs of suspicious activity, policy violations, or known cyber threats and alerts administrators."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Smishing & Vishing",
+    "description": "Specialized variants of phishing attacks conducted via SMS text messages (Smishing) or telephone voice calls (Vishing)."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Decryption",
+    "description": "The computational process of converting encrypted, unreadable cipher text back into its original, legible plain text using an authorized cryptographic key."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Intrusion Prevention System (IPS)",
+    "description": "A network security tool that continuously monitors network traffic to actively block or prevent detected threat activity in real time."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "VPN Tunnel",
+    "description": "An encrypted digital channel established through a public network that encapsulates transmitted data packets to protect them from external inspection or modification."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Air Gapping",
+    "description": "Disconnecting a high-security computer or network entirely from the internet and local networks to make remote hacking physically impossible."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Principle of Least Privilege (PoLP)",
+    "description": "An information security rule dictating that users, accounts, and computing processes should only be granted the absolute minimum access rights needed to perform their tasks."
+   },
+   {
+    "@type": "DefinedTerm",
+    "name": "Water Hole Attack",
+    "description": "A targeted attack where hackers infect a specific website that a particular group of people frequently visits, waiting for targets to visit naturally."
+   }
+  ]
+ }
+]

@@ -1,0 +1,186 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Gold cyber protection package",
+  "serviceType": "Cyber security protection package",
+  "description": "Every protection we offer, for larger businesses that probably have their own IT director or department.",
+  "provider": {
+   "@id": "https://www.cyberprotection.co.uk/#organization"
+  },
+  "areaServed": "GB",
+  "audience": {
+   "@type": "BusinessAudience",
+   "name": "enterprises"
+  },
+  "offers": {
+   "@type": "Offer",
+   "priceCurrency": "GBP",
+   "price": "59.99",
+   "url": "https://www.cyberprotection.co.uk/packages/gold/",
+   "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": 59.99,
+    "priceCurrency": "GBP",
+    "unitText": "per user per month",
+    "valueAddedTaxIncluded": false
+   }
+  },
+  "hasOfferCatalog": {
+   "@type": "OfferCatalog",
+   "name": "What's included",
+   "itemListElement": [
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Device protection"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Email protection and backup"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Safe web browsing"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Network threat monitoring"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Mobile device protection"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Ransomware protection"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Secure cloud backup"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Identity protection"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Advanced email detection"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Domain & DNS protection"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Dark web monitoring"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "24/7 expert monitoring"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Staff cyber training"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Centralised log management"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Extended system backups"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Salesforce and Xero backup"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Automated response"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Compliance reporting"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.cyberprotection.co.uk/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "What we sell",
+    "item": "https://www.cyberprotection.co.uk/what-we-sell/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Gold",
+    "item": "https://www.cyberprotection.co.uk/packages/gold/"
+   }
+  ]
+ }
+]

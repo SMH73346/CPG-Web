@@ -1,0 +1,57 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "What Cyber Protection Group sells",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Bronze Package",
+    "description": "The bare minimum we think you should have to protect your business and your data."
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Silver Package",
+    "description": "Everything a growing business needs: backup, identity protection, round-the-clock monitoring and staff training."
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Gold Package",
+    "description": "Every protection we offer, for larger businesses that probably have their own IT director or department."
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Cyber Essentials",
+    "description": "Get the UK government-backed certificate that shows you’ve got the basics covered."
+   },
+   {
+    "@type": "ListItem",
+    "position": 5,
+    "name": "Website Construction",
+    "description": "A professional website, built secure from day one and looked after once it’s live."
+   },
+   {
+    "@type": "ListItem",
+    "position": 6,
+    "name": "Software Development",
+    "description": "Custom software built around how your business works, with security baked in."
+   },
+   {
+    "@type": "ListItem",
+    "position": 7,
+    "name": "AI Solutions",
+    "description": "Practical AI that saves your team time, set up safely and sensibly."
+   },
+   {
+    "@type": "ListItem",
+    "position": 8,
+    "name": "Elephant Staff Training",
+    "description": "Turn your team into your first line of defence."
+   }
+  ]
+ }
+]

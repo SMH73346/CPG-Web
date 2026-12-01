@@ -1,0 +1,102 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Bronze cyber protection package",
+  "serviceType": "Cyber security protection package",
+  "description": "The bare minimum we think you should have to protect your business and your data.",
+  "provider": {
+   "@id": "https://www.cyberprotection.co.uk/#organization"
+  },
+  "areaServed": "GB",
+  "audience": {
+   "@type": "BusinessAudience",
+   "name": "start-ups"
+  },
+  "offers": {
+   "@type": "Offer",
+   "priceCurrency": "GBP",
+   "price": "29.99",
+   "url": "https://www.cyberprotection.co.uk/packages/bronze/",
+   "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": 29.99,
+    "priceCurrency": "GBP",
+    "unitText": "per user per month",
+    "valueAddedTaxIncluded": false
+   }
+  },
+  "hasOfferCatalog": {
+   "@type": "OfferCatalog",
+   "name": "What's included",
+   "itemListElement": [
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Device protection"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Email protection and backup"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Safe web browsing"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Network threat monitoring"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Mobile device protection"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Ransomware protection"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://www.cyberprotection.co.uk/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "What we sell",
+    "item": "https://www.cyberprotection.co.uk/what-we-sell/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Bronze",
+    "item": "https://www.cyberprotection.co.uk/packages/bronze/"
+   }
+  ]
+ }
+]
