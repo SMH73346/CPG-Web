@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers: serve the static export (next build -> out/) as plain files.
+  // No server code: Wrangler just uploads out/ and serves it.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cpg-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /about -> /about/ (matches trailingSlash: true in next.config.ts)
+    "html_handling": "auto-trailing-slash",
+    // unknown URLs get our custom 404.html, with a real 404 status
+    "not_found_handling": "404-page"
+  }
+}

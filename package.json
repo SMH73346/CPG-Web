@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "preview": "npx wrangler pages dev out",
-    "deploy": "next build && npx wrangler pages deploy out --project-name cpg-web"
+    "preview": "npx wrangler dev",
+    "deploy": "next build && npx wrangler deploy"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
