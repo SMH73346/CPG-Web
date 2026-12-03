@@ -1,9 +1,9 @@
 [
  {
   "@context": "https://schema.org",
-  "@type": "AboutPage",
-  "name": "About Cyber Protection Group",
-  "url": "https://www.cyberprotection.co.uk/about/",
+  "@type": "WebPage",
+  "name": "Cyber training",
+  "url": "https://www.cyberprotection.co.uk/cyber-training/",
   "about": {
    "@id": "https://www.cyberprotection.co.uk/#organization"
   },
@@ -19,8 +19,8 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "About us",
-     "item": "https://www.cyberprotection.co.uk/about/"
+     "name": "Cyber training",
+     "item": "https://www.cyberprotection.co.uk/cyber-training/"
     }
    ]
   }

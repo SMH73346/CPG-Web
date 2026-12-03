@@ -1,0 +1,28 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "Who we are: the Cyber Protection Group team",
+  "url": "https://www.cyberprotection.co.uk/who-we-are/",
+  "about": {
+   "@id": "https://www.cyberprotection.co.uk/#organization"
+  },
+  "breadcrumb": {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.cyberprotection.co.uk/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Who we are",
+     "item": "https://www.cyberprotection.co.uk/who-we-are/"
+    }
+   ]
+  }
+ }
+]

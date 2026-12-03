@@ -52,13 +52,9 @@ export default function ProductDialogs() {
                 <dt>Price</dt>
                 <dd>{p.price}</dd>
               </div>
-              <div>
-                <dt>Delivered by</dt>
-                <dd>{p.deliveredBy}</dd>
-              </div>
             </dl>
             <p className="sheet__confirm">
-              <span className="confirm">SAMPLE CONTENT: CONFIRM what&rsquo;s included, price and who delivers it</span>
+              <span className="confirm">SAMPLE CONTENT: CONFIRM what&rsquo;s included and price</span>
             </p>
             <Link className="btn btn--primary sheet__btn" href={`/contact/?service=${p.service}`} data-close="">
               Book a free consultation

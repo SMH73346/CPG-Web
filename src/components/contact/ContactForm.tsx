@@ -13,10 +13,15 @@ const SERVICES: { value: string; label: string }[] = [
   { value: 'silver', label: 'Silver Package' },
   { value: 'gold', label: 'Gold Package' },
   { value: 'cyber-essentials', label: 'Cyber Essentials' },
-  { value: 'website-construction', label: 'Website Construction' },
+  { value: 'cyber-essentials-plus', label: 'Cyber Essentials Plus' },
+  { value: 'cyber-infosec-training', label: 'Cyber and Infosec training' },
   { value: 'software-development', label: 'Software Development' },
-  { value: 'ai-solutions', label: 'AI Solutions' },
-  { value: 'elephant-staff-training', label: 'Elephant Staff Training' },
+  { value: 'software-support', label: 'Software Support' },
+  { value: 'website-design', label: 'Website Design' },
+  { value: 'website-content-creation', label: 'Website Content Creation' },
+  { value: 'outsourced-it', label: 'Outsourced IT Department' },
+  { value: 'e-commerce-websites', label: 'E-Commerce websites' },
+  { value: 'website-hosting', label: 'Website Hosting' },
   { value: 'hacked', label: 'I think I’ve been hacked' },
 ];
 

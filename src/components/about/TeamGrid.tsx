@@ -17,7 +17,7 @@ export default function TeamGrid() {
               <MemberAvatar member={m} size="lg" />
               <span className="person__name">{m.name}</span>
               <span className="person__role">{m.role}</span>
-              <span className="person__co">{m.company}</span>
+              {m.company && <span className="person__co">{m.company}</span>}
             </button>
           </li>
         );

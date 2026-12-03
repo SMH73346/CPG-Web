@@ -32,28 +32,30 @@ export default function WhatWeSellPage() {
           <ServiceDrift
             intro={
               <div className="wrap hero-intro">
-                {/* HeroIntro: PLACEHOLDER copy (Lorem), as on the original page */}
+                {/* HeroIntro: client copy (Dec 2026). Left: the bold intro + what we can be; right: why us */}
                 <div className="hero-intro__lead" data-reveal="">
                   <p className="hero-intro__problem hero-intro__problem--first">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore
-                  et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.{' '}
-                  <strong>
-                    Duis aute irure dolor? Excepteur sint occaecat cupidatat? Sunt in culpa qui officia deserunt
-                    mollit anim?
-                  </strong>
+                    You know we are the Cyber Protection Group, and it’s no accident that we call ourselves a
+                    Group. <strong>We are many things under one roof.</strong>
+                  </p>
+                  <p className="hero-intro__problem hero-intro__problem--white">
+                    We can be your outsourced IT department. We can get you Cyber Essentials certified. We can be your
+                    software development house. We can design, host and write website content, or we can take your
+                    current infrastructure and protect it cyber-wise.
                   </p>
                 </div>
                 <div className="hero-intro__body" data-reveal="" style={{ '--d': '120ms' } as React.CSSProperties}>
                   <p>
-                    Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo
-                    pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Integer in mauris eu
-                    nibh euismod gravida. (Duis ac tellus et risus vulputate vehicula.)
+                    Choosing us means we build everything with your cyber assets in mind. For example, if we design
+                    and build a website, we won’t use content management systems that are easier to hack than others.
                   </p>
                   <p>
-                    Donec lobortis risus a elit. Etiam tempor. Ut ullamcorper, ligula eu tempor congue, eros est euismod
-                    turpis, id tincidunt sapien risus a quam. Maecenas fermentum consequat mi. Donec fermentum.
-                    Pellentesque malesuada nulla a mi. Duis sapien sem, aliquet nec, commodo eget, consequat quis,
-                    neque.
+                    If we are custom-building software, we use a combination of our coding skills and Artificial
+                    intelligence packages to ensure the resulting product adheres to the latest security standards.
+                  </p>
+                  <p>
+                    So, whatever we build, you know everything is secure, and that’s our promise to you.{' '}
+                    <strong>From us.</strong>
                   </p>
                   <div className="prose__actions">
                     <Link className="btn btn--marker" href="/contact/">

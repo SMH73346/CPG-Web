@@ -7,12 +7,12 @@
     "ogDescription": "We turn cyber-speak into plain English and recommend a ready-made protection package for your business. Free consultation.",
     "twitter": "summary_large_image"
   },
-  "about": {
-    "title": "About us | Cyber Protection Group, London",
-    "description": "Cyber Protection Group turns cyber-speak into plain English. Meet the group companies and technology partners behind your protection: Bell ICT, Ghost Digital & Data, Cynet and more.",
-    "canonical": "https://www.cyberprotection.co.uk/about/",
-    "ogTitle": "About Cyber Protection Group",
-    "ogDescription": "We speak cyber, so you don’t have to. Meet the group and partners behind CPG."
+  "who-we-are": {
+    "title": "Who we are | Cyber Protection Group, London",
+    "description": "Meet the Cyber Protection Group team: the people who turn cyber-speak into plain English and look after your protection.",
+    "canonical": "https://www.cyberprotection.co.uk/who-we-are/",
+    "ogTitle": "Who we are | Cyber Protection Group",
+    "ogDescription": "Meet the team behind Cyber Protection Group."
   },
   "contact": {
     "title": "Contact us | Cyber Protection Group, London",
@@ -48,5 +48,12 @@
     "canonical": "https://www.cyberprotection.co.uk/packages/gold/",
     "ogTitle": "Gold Package | Cyber Protection Group",
     "ogDescription": "Every protection we offer, for larger businesses that probably have their own IT director or department. £59.99 per user per month, excluding VAT."
+  },
+  "cyber-training": {
+    "title": "Cyber training | Cyber Protection Group, London",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cyber security training in plain English from Cyber Protection Group. 24-hour helpline: 0208 154 5600.",
+    "canonical": "https://www.cyberprotection.co.uk/cyber-training/",
+    "ogTitle": "Cyber training | Cyber Protection Group",
+    "ogDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
   }
 }

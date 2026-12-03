@@ -6,7 +6,14 @@
    which made the heading re-wrap (and shift the layout) while it scrambled */
 const NOISE = 'ABCDEFGHKMNPRSTVXZ0123456789';
 
+/* One run per element at a time. Starting a new run while the last one was still
+   scrambling used to read the half-scrambled text as the "real" text, so the heading
+   stayed garbled for good (e.g. scrolling the heading out of view and back in quickly).
+   Now the running one is stopped (real text put back) before the next one starts. */
+const running = new WeakMap<HTMLElement, () => void>();
+
 export function decode(el: HTMLElement, duration = 700): () => void {
+  running.get(el)?.();
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   const nodes: { node: Text; text: string; start: number }[] = [];
   let total = 0;
@@ -32,12 +39,16 @@ export function decode(el: HTMLElement, duration = 700): () => void {
       node.nodeValue = out;
     }
     if (t < 1) raf = requestAnimationFrame(tick);
+    else if (running.get(el) === stop) running.delete(el);
   };
   raf = requestAnimationFrame(tick);
 
   // stop early: put the real text back
-  return () => {
+  const stop = () => {
     cancelAnimationFrame(raf);
     for (const { node, text } of nodes) node.nodeValue = text;
+    if (running.get(el) === stop) running.delete(el);
   };
+  running.set(el, stop);
+  return stop;
 }

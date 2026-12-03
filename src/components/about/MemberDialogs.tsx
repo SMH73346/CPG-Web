@@ -24,7 +24,7 @@ export default function MemberDialogs() {
                     {m.name}
                   </h2>
                   <p className="sheet__sub">{m.role}</p>
-                  <p className="sheet__meta">{m.company}</p>
+                  {m.company && <p className="sheet__meta">{m.company}</p>}
                 </div>
               </div>
               <p className="sheet__text">{m.bio}</p>

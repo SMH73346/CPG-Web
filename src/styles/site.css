@@ -477,6 +477,68 @@ button {
   display: none;
 }
 
+/* "Cyber packages" menu (Bronze / Silver / Gold) */
+.nav__drop {
+  position: relative;
+}
+
+.nav__drop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font: 550 1rem/1.2 var(--f-display);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav__drop-btn:hover,
+.nav__drop.is-open .nav__drop-btn {
+  color: var(--ink);
+  background: var(--paper-2);
+}
+
+.nav__drop-btn.is-active {
+  color: var(--ink);
+  background: var(--marker-soft);
+}
+
+.nav__chev {
+  transition: transform 0.2s var(--ease);
+}
+
+.nav__drop.is-open .nav__chev {
+  transform: rotate(180deg);
+}
+
+.nav__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  min-width: 220px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: 0 18px 36px rgba(10, 26, 63, 0.14);
+}
+
+.nav__menu[hidden] {
+  display: none;
+}
+
+.nav__links .nav__menu a {
+  display: block;
+  border-radius: var(--r-sm);
+}
+
 .nav__right {
   margin-left: auto;
   display: flex;
@@ -583,6 +645,26 @@ button {
     padding: 14px 12px;
     font-size: 1.25rem;
     border-radius: var(--r-sm);
+  }
+
+  .nav__drop-btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 14px 12px;
+    font-size: 1.25rem;
+    border-radius: var(--r-sm);
+  }
+
+  .nav__menu {
+    position: static;
+    min-width: 0;
+    padding: 0 0 4px 16px;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .nav__links .nav__menu a {
+    font-size: 1.1rem;
   }
 
   .nav__links .nav__sos--menu {
@@ -3063,11 +3145,48 @@ a.compare__tier {
   padding: clamp(32px, 5vw, 56px) 0 clamp(56px, 7vw, 88px);
 }
 
+/* Two columns: intro, ways and helpline on the left; the form card on the right,
+   spanning all three rows so nothing leaves an empty corner. */
 .contact-hero__grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: clamp(32px, 6vw, 88px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'intro form'
+    'ways  form'
+    'sos   form';
+  column-gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.contact-hero__intro {
+  grid-area: intro;
+}
+
+.contact-hero__form {
+  grid-area: form;
+  color: var(--ink);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.28);
+}
+
+.contact-hero__ways {
+  grid-area: ways;
+}
+
+.contact-hero__sos {
+  grid-area: sos;
+  margin-top: 28px;
+}
+
+/* the form sits on white inside the navy hero, so it keeps the blue focus ring */
+.contact-hero .form-card :focus-visible {
+  outline-color: var(--blue);
+}
+
+.contact-form__title {
+  font: 700 clamp(1.4rem, 1.1rem + 1vw, 1.875rem) / 1.15 var(--f-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .contact-hero__title {
@@ -3228,8 +3347,57 @@ a.compare__tier {
 }
 
 @media (max-width: 900px) {
+  /* phones and tablets: heading, then straight into the form, then the other ways to reach us */
   .contact-hero__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: 'intro' 'form' 'ways' 'sos';
+  }
+
+  .contact-hero__form {
+    margin-top: 32px;
+  }
+
+  .contact-hero__ways .ways {
+    margin-top: 24px;
+  }
+}
+
+/* "What happens next": four steps in a row (number beside each step);
+   the joining line only shows when they stack on phones */
+.next__steps--row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0;
+}
+
+.next-band .next__steps--row li {
+  padding-bottom: 0;
+}
+
+.next-band .next__steps--row li::after {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .next__steps--row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .next__steps--row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .next-band .next__steps--row li {
+    padding-bottom: 24px;
+  }
+
+  .next-band .next__steps--row li:not(:last-child)::after {
+    display: block;
   }
 }
 
@@ -3894,6 +4062,11 @@ a.compare__tier {
   color: var(--on-dark);
 }
 
+/* What we sell: the second bold paragraph in the left column, white like the intro */
+.hero-intro__problem--white {
+  color: var(--on-dark);
+}
+
 
 /* ============================================================
    INTERACTION LAYER (Nov 30)
@@ -4472,5 +4645,138 @@ a.compare__tier {
   .ghost404 {
     font-size: clamp(6rem, 3rem + 14vw, 12rem);
     opacity: 0.6;
+  }
+}
+
+/* ============================================================
+   ABOUT US hero (the team chips moved to Who we are)
+   ============================================================ */
+.about-hero__body {
+  margin-top: 18px;
+  max-width: 62ch;
+  color: var(--on-dark-2);
+  line-height: 1.6;
+}
+
+.about-hero__body p + p {
+  margin-top: 1em;
+}
+
+.about-hero .prose__actions {
+  margin-top: 28px;
+}
+
+/* ---- letter-by-letter heading reveal (Who we are); the instant part has no animation ---- */
+.stage__title--reveal .plain {
+  display: inline;
+  animation: none;
+}
+
+.reveal-text__word {
+  white-space: nowrap;
+}
+
+/* the line breaks in the heading: tablet and up only */
+.br-md {
+  display: none;
+}
+
+@media (min-width: 641px) {
+  .br-md {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* hidden until the heading is on screen (only when JavaScript will reveal it) */
+  .js .reveal-text:not(.is-in) .reveal-text__ch {
+    opacity: 0;
+  }
+
+  /* plays each time .is-in is added, i.e. each time the heading scrolls back into view */
+  .reveal-text.is-in .reveal-text__ch {
+    animation: letter-in 0.5s var(--ease) both;
+    animation-delay: calc(0.4s + var(--ci) * 28ms); /* a short beat after "The Big Reveal!" */
+  }
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+/* ---- What we sell heading: three beats, ending on the white punchline "from us." ---- */
+.stage__title--punch .plain {
+  margin-left: 0.3em; /* a clear gap after the mono "to buy it" */
+}
+
+/* three beats: "Click on any product above," at once, then the rest of the blue text,
+   then "from us." about 2.5s later. Replays each time .is-in is added, i.e. each time the
+   heading scrolls back into view (DriftStage replayTitle). With reduced motion it all just shows. */
+@media (prefers-reduced-motion: no-preference) {
+  /* hidden until the heading is on screen (only when JavaScript will reveal it) */
+  .js .stage__title--punch:not(.is-in) :is(.punch-1, .punch-2, .plain) {
+    opacity: 0;
+  }
+
+  .stage__title--punch .plain {
+    animation: none;
+  }
+
+  .stage__title--punch.is-in :is(.punch-1, .punch-2) {
+    animation: beat-in 0.7s var(--ease) both;
+  }
+
+  .stage__title--punch.is-in .punch-1 {
+    animation-delay: 0.3s;
+  }
+
+  .stage__title--punch.is-in .punch-2 {
+    animation-delay: 1.4s;
+  }
+
+  .stage__title--punch.is-in .plain {
+    animation: title-in 0.9s var(--ease) 4s both;
+  }
+}
+
+@keyframes beat-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+/* ---- What we sell: the entry a drifting chip points at (yellow glow, fades after ~3s) ---- */
+.listing {
+  scroll-margin-block: 120px; /* clear the sticky header when scrolled to */
+}
+
+.listing.is-spotlit {
+  border-color: var(--marker);
+  box-shadow:
+    0 0 0 3px var(--marker),
+    0 0 28px 6px rgba(255, 225, 77, 0.55);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* fade back out slowly when the highlight is removed */
+.listing:not(.is-spotlit) {
+  transition: border-color 0.8s, box-shadow 0.8s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .listing.is-spotlit {
+    animation: spotlit-pulse 0.9s var(--ease) 0.5s 1;
+  }
+}
+
+@keyframes spotlit-pulse {
+  50% {
+    box-shadow:
+      0 0 0 5px var(--marker),
+      0 0 44px 12px rgba(255, 225, 77, 0.7);
   }
 }

@@ -11,9 +11,11 @@ export default function ContactPage() {
   return (
     <SiteShell pageClass="page-contact" active="contact" jsonLd={JSONLD}>
       <main id="main">
+        {/* Hero: who to contact on the left, the enquiry form on the right (above the fold on desktop).
+            On small screens: heading, form, ways to reach us, then the helpline card. */}
         <section className="contact-hero" aria-labelledby="contact-h1">
           <div className="wrap contact-hero__grid">
-            <div data-stagger="90">
+            <div className="contact-hero__intro" data-stagger="90">
               <nav className="crumbs crumbs--light" aria-label="Breadcrumb">
                 <Link href="/">Home</Link>
                 <span aria-current="page">Contact us</span>
@@ -25,9 +27,21 @@ export default function ContactPage() {
                 Got a question about cyber security, or want to see how it could protect your business? Get in touch.
                 We&rsquo;ll answer in plain English.
               </p>
-              <a className="btn btn--marker contact-hero__btn" href="#enquiry">
-                Send us a message
-              </a>
+            </div>
+
+            <div id="enquiry" className="form-card contact-hero__form" data-reveal="" style={{ '--d': '150ms' } as React.CSSProperties}>
+              <h2 className="contact-form__title" id="enquiry-heading">
+                Fill out the form below and we&rsquo;ll get back to you as soon as possible.
+              </h2>
+              <p className="contact-form__intro">
+                Fields marked <span aria-hidden="true">*</span>
+                <span className="visually-hidden">with an asterisk</span> are required.{' '}
+                <span className="confirm">CONFIRM: where form submissions go (email inbox / CRM)</span>
+              </p>
+              <ContactForm />
+            </div>
+
+            <div className="contact-hero__ways" data-reveal="">
               <ul className="ways" data-stagger="110">
                 <li>
                   <MailIcon />
@@ -67,66 +81,49 @@ export default function ContactPage() {
               </ul>
             </div>
 
-            <aside className="sos-card" aria-labelledby="sos-heading" data-reveal="" style={{ '--d': '250ms' } as React.CSSProperties}>
-              <span className="sos-card__dot" aria-hidden="true" />
-              <h2 className="sos-card__title" id="sos-heading">
-                Been hacked?
-              </h2>
-              <p>24-hour emergency helpline:</p>
-              <a className="sos-card__phone" href="tel:+442081545600">
-                0208 154 5600
-              </a>
-              <p className="sos-card__small">Free advice to get you out of trouble.</p>
-            </aside>
+            <div className="contact-hero__sos" data-reveal="">
+              <aside className="sos-card" aria-labelledby="sos-heading">
+                <span className="sos-card__dot" aria-hidden="true" />
+                <h2 className="sos-card__title" id="sos-heading">
+                  Been hacked?
+                </h2>
+                <p>24-hour emergency helpline:</p>
+                <a className="sos-card__phone" href="tel:+442081545600">
+                  0208 154 5600
+                </a>
+                <p className="sos-card__small">Free advice to get you out of trouble.</p>
+              </aside>
+            </div>
           </div>
         </section>
 
-        <section className="section" id="enquiry" aria-labelledby="enquiry-heading">
-          <div className="wrap contact-form__grid">
-            <div className="form-card" data-reveal="">
-              <h2 className="h2" id="enquiry-heading">
-                Fill out the form below and we&rsquo;ll get back to you as soon as possible.
-              </h2>
-              <p className="contact-form__intro">
-                Fields marked <span aria-hidden="true">*</span>
-                <span className="visually-hidden">with an asterisk</span> are required.{' '}
-                <span className="confirm">CONFIRM: where form submissions go (email inbox / CRM)</span>
-              </p>
-              <ContactForm />
-            </div>
-
-            <div className="next" role="region" aria-labelledby="next-heading">
-              <h2 className="h3" id="next-heading">
+        <section className="section next-band" aria-labelledby="next-heading">
+          <div className="wrap">
+            <div className="section__head" data-reveal="">
+              <h2 className="h2" id="next-heading">
                 What happens next
               </h2>
-              <ol className="next__steps" data-stagger="140">
-                <li>
-                  <strong>We read your message</strong>
-                  <span>A real person, not a robot, reads every enquiry.</span>
-                </li>
-                <li>
-                  <strong>We get back to you</strong>
-                  <span>
-                    Usually within one working day. <span className="confirm">SAMPLE</span>
-                  </span>
-                </li>
-                <li>
-                  <strong>A free, friendly chat</strong>
-                  <span>We look at your business and explain the risks in plain English.</span>
-                </li>
-                <li>
-                  <strong>A clear recommendation</strong>
-                  <span>A ready-made package with a clear price. No hard sell.</span>
-                </li>
-              </ol>
-              <div className="next__urgent">
-                <p className="next__urgent-label">Been hacked? Don&rsquo;t wait for an email.</p>
-                <a className="next__phone" href="tel:+442081545600">
-                  0208 154 5600
-                </a>
-                <p className="next__urgent-sub">24-hour emergency helpline</p>
-              </div>
             </div>
+            <ol className="next__steps next__steps--row" data-stagger="140">
+              <li>
+                <strong>We read your message</strong>
+                <span>A real person, not a robot, reads every enquiry.</span>
+              </li>
+              <li>
+                <strong>We get back to you</strong>
+                <span>
+                  Usually within one working day. <span className="confirm">SAMPLE</span>
+                </span>
+              </li>
+              <li>
+                <strong>A free, friendly chat</strong>
+                <span>We look at your business and explain the risks in plain English.</span>
+              </li>
+              <li>
+                <strong>A clear recommendation</strong>
+                <span>A ready-made package with a clear price. No hard sell.</span>
+              </li>
+            </ol>
           </div>
         </section>
       </main>

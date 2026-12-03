@@ -22,6 +22,7 @@ export default function SiteShell({
   chipLabels,
   children,
   after,
+  hackPopup = false,
 }: {
   pageClass: string;
   active?: NavKey;
@@ -32,6 +33,8 @@ export default function SiteShell({
   children: React.ReactNode;
   /** page-level pop-ups rendered after the footer (native <dialog>s) */
   after?: React.ReactNode;
+  /** the "Been hacked?" pop-up: Home page only (client request, Dec 2026) */
+  hackPopup?: boolean;
 }) {
   return (
     <JargonProvider data={chips} labels={chipLabels}>
@@ -48,7 +51,7 @@ export default function SiteShell({
         </ViewTransition>
         <Footer />
         <BackToTop />
-        <HackModal />
+        {hackPopup && <HackModal />}
         <ChipModal />
         {after}
         <MotionRoot />

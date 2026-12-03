@@ -40,16 +40,19 @@ export default function Footer() {
             {/* the same menu as the header */}
             <ul className="footer__links">
               <li>
-                <Link href="/#packages">Packages</Link>
-              </li>
-              <li>
                 <Link href="/what-we-sell/">What we sell</Link>
               </li>
               <li>
-                <Link href="/about/">About us</Link>
+                <Link href="/who-we-are/">Who we are</Link>
               </li>
               <li>
-                <Link href="/contact/">Contact</Link>
+                <Link href="/#packages">Cyber packages</Link>
+              </li>
+              <li>
+                <Link href="/cyber-training/">Cyber training</Link>
+              </li>
+              <li>
+                <Link href="/contact/">Contact us</Link>
               </li>
             </ul>
           </div>

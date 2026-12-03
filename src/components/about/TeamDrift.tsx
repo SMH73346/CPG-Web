@@ -6,11 +6,24 @@ import { TEAM, TEAM_CHIPS } from '@/data/team';
 import { driftSlot } from '@/lib/drift';
 import DriftStage from '../jargon/DriftStage';
 import { openDialog } from '../site/DialogBackdrop';
+import RevealText, { type RevealPart } from '../site/RevealText';
 import MemberAvatar from './MemberAvatar';
 
 const ROWS = 5;
 /* the Home chips' colourways, one per row, in the same order */
 const TONES = ['acid', 'blue', 'magenta', 'cloud', 'blue'];
+
+/* The heading (client copy, Dec 2026): "The Big Reveal!" is there at once (white, display font),
+   then after a short beat the rest fades in letter by letter (sky-blue mono) */
+const HEADING = 'The Big Reveal! Click on any of the team above, and you can see who they really are.';
+const HEADING_PARTS: RevealPart[] = [
+  { text: 'The Big Reveal!', className: 'plain', instant: true },
+  { text: ' Click on', className: 'speak' },
+  { br: true },
+  { text: 'any of the team above, and you', className: 'speak' },
+  { br: true },
+  { text: 'can see who they really are.', className: 'speak' },
+];
 
 export default function TeamDrift({ intro }: { intro?: React.ReactNode }) {
   return (
@@ -19,9 +32,8 @@ export default function TeamDrift({ intro }: { intro?: React.ReactNode }) {
       intro={intro}
       rows={ROWS}
       fieldLabel="Our team: select a person to see who they are and what they do"
-      speak="Take your mouse, Click on any one of the Team."
-      speakLabel="Take your mouse, Click on any one of the Team."
-      plain="And you will see who they are and what they do."
+      titleClass="stage__title--reveal"
+      title={<RevealText parts={HEADING_PARTS} label={HEADING} />}
     >
       {TEAM_CHIPS.map(({ id }, i) => {
         const m = TEAM[id];

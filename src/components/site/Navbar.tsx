@@ -5,32 +5,54 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-export type NavKey = 'home' | 'packages' | 'sell' | 'about' | 'contact';
+export type NavKey = 'home' | 'packages' | 'training' | 'sell' | 'team' | 'contact';
 
+/* Order and labels from the client's change list (Dec 2026). */
 const LINKS: { key: NavKey; href: string; label: string }[] = [
-  { key: 'packages', href: '/#packages', label: 'Packages' },
   { key: 'sell', href: '/what-we-sell/', label: 'What we sell' },
-  { key: 'about', href: '/about/', label: 'About us' },
-  { key: 'contact', href: '/contact/', label: 'Contact' },
+  { key: 'team', href: '/who-we-are/', label: 'Who we are' },
+  { key: 'packages', href: '/#packages', label: 'Cyber packages' },
+  { key: 'training', href: '/cyber-training/', label: 'Cyber training' },
+  { key: 'contact', href: '/contact/', label: 'Contact us' },
+];
+
+/* "Cyber packages" opens a small menu of the package pages. */
+const PACKAGE_LINKS = [
+  { href: '/packages/bronze/', label: 'Bronze (Starter)' },
+  { href: '/packages/silver/', label: 'Silver (SME)' },
+  { href: '/packages/gold/', label: 'Gold (Enterprise)' },
 ];
 
 export default function Navbar({ active }: { active?: NavKey }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [dropOpen, setDropOpen] = useState(false);
+  const dropRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     const onKeydown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      setDropOpen((was) => {
+        // hand focus back to the button that opened the menu
+        if (was) dropRef.current?.querySelector('button')?.focus();
+        return false;
+      });
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!dropRef.current?.contains(e.target as Node)) setDropOpen(false);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('keydown', onKeydown);
+    document.addEventListener('pointerdown', onPointerDown);
     onScroll();
     return () => {
       window.removeEventListener('scroll', onScroll);
       document.removeEventListener('keydown', onKeydown);
+      document.removeEventListener('pointerdown', onPointerDown);
     };
   }, []);
 
@@ -53,18 +75,59 @@ export default function Navbar({ active }: { active?: NavKey }) {
           />
         </Link>
         <nav className="nav__links" id="primary-nav" aria-label="Primary">
-          {LINKS.map((l, i) => (
-            <Link
-              key={l.key}
-              href={l.href}
-              style={{ '--i': i } as React.CSSProperties}
-              className={active === l.key ? 'is-active' : undefined}
-              aria-current={active === l.key ? 'page' : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {l.label}
-            </Link>
-          ))}
+          {LINKS.map((l, i) =>
+            l.key === 'packages' ? (
+              <div
+                key={l.key}
+                ref={dropRef}
+                className={`nav__drop${dropOpen ? ' is-open' : ''}`}
+                style={{ '--i': i } as React.CSSProperties}
+                onBlur={(e) => {
+                  // close when focus leaves the menu (tabbing past it)
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropOpen(false);
+                }}
+              >
+                <button
+                  type="button"
+                  className={`nav__drop-btn${active === l.key ? ' is-active' : ''}`}
+                  aria-expanded={dropOpen}
+                  aria-controls="nav-packages"
+                  onClick={() => setDropOpen((o) => !o)}
+                >
+                  {l.label}
+                  <svg className="nav__chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+                <ul className="nav__menu" id="nav-packages" hidden={!dropOpen}>
+                  {PACKAGE_LINKS.map((p) => (
+                    <li key={p.href}>
+                      <Link
+                        href={p.href}
+                        onClick={() => {
+                          setDropOpen(false);
+                          setOpen(false);
+                        }}
+                      >
+                        {p.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <Link
+                key={l.key}
+                href={l.href}
+                style={{ '--i': i } as React.CSSProperties}
+                className={active === l.key ? 'is-active' : undefined}
+                aria-current={active === l.key ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {l.label}
+              </Link>
+            ),
+          )}
           <a className="nav__sos nav__sos--menu" href="tel:+442081545600" style={{ '--i': LINKS.length } as React.CSSProperties}>
             Been hacked? 0208 154 5600
           </a>

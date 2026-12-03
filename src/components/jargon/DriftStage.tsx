@@ -5,13 +5,19 @@
    pointing at or focusing a chip stops just that one. With reduced motion the chips
    sit still in a wrapped cloud and the button is hidden. */
 
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { PauseIcon, PlayIcon } from '../site/icons';
 
 export default function DriftStage({
   speak,
   speakLabel,
+  speakMs = 1100,
+  speakDecode = true,
   plain,
+  speakBreak,
+  title,
+  titleClass,
+  replayTitle,
   lead,
   intro,
   actions,
@@ -23,10 +29,23 @@ export default function DriftStage({
 }: {
   /** the cyber-speak half of the heading (mono, decodes on load); optional */
   speak?: ReactNode;
+  /** how long the scramble takes, in ms (default 1100) */
+  speakMs?: number;
+  /** false = no scramble, the cyber-speak text just sits there */
+  speakDecode?: boolean;
   /** what screen readers hear for it (the visual text scrambles as it decodes) */
   speakLabel?: string;
-  /** the plain-English half */
-  plain: string;
+  /** the plain-English half (may hold <br className="br-md" /> line breaks) */
+  plain?: ReactNode;
+  /** start the plain half on a new line (tablet and up) */
+  speakBreak?: boolean;
+  /** a custom heading that replaces speak/plain (Who we are: the letter-by-letter reveal) */
+  title?: ReactNode;
+  /** extra class on the <h1> (e.g. stage__title--reveal) */
+  titleClass?: string;
+  /** replay the heading's CSS animation each time it scrolls back into view: the <h1> gets .is-in
+      once half of it is on screen, and loses it only once it has left the screen (as on Who we are) */
+  replayTitle?: boolean;
   lead?: ReactNode;
   /** more of the hero, inside the same section, below the heading (Home: the intro copy) */
   intro?: ReactNode;
@@ -40,6 +59,25 @@ export default function DriftStage({
 }) {
   const [paused, setPaused] = useState(false);
   const stageRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const el = titleRef.current;
+    if (!replayTitle || !el) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      el.classList.add('is-in');
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.intersectionRatio >= 0.5) el.classList.add('is-in');
+        else if (!e.isIntersecting) el.classList.remove('is-in');
+      },
+      { threshold: [0, 0.5] },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [replayTitle]);
   const raf = useRef(0);
 
   // a soft spotlight follows a mouse pointer around the stage
@@ -90,18 +128,28 @@ export default function DriftStage({
         {children}
       </div>
       <div className="wrap stage__head">
-        <h1 className="stage__title" id="s1-heading">
+        <h1 ref={titleRef} className={`stage__title${titleClass ? ` ${titleClass}` : ''}`} id="s1-heading">
+          {title ?? (
+            <>
           {speak && (
             <>
               <span className="speak">
                 <span className="visually-hidden">{speakLabel}</span>
-                <span aria-hidden="true" data-decode="load" data-decode-ms="1100" data-decode-repeat="5000">
+                <span
+                  aria-hidden="true"
+                  data-decode={speakDecode ? 'load' : undefined}
+                  data-decode-ms={speakDecode ? speakMs : undefined}
+                  data-decode-repeat={speakDecode ? '5000' : undefined}
+                >
                   {speak}
                 </span>
               </span>{' '}
+              {speakBreak && <br className="br-md" />}
             </>
           )}
-          <span className="plain">{plain}</span>
+          {plain && <span className="plain">{plain}</span>}
+            </>
+          )}
         </h1>
       </div>
       </div>

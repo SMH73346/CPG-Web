@@ -33,9 +33,6 @@ export default function ServiceModal() {
             {s && <ServiceIcon name={s.icon} />}
           </span>
           <div>
-            <p className="sheet__meta" data-f="provider">
-              {s?.provider}
-            </p>
             <h2 className="sheet__title" id="service-modal-title" data-f="name">
               {s?.name}
             </h2>
@@ -47,16 +44,15 @@ export default function ServiceModal() {
         <p className="sheet__text sheet__text--lead" data-f="line">
           {s?.line}
         </p>
-        <dl className="facts">
-          <div>
-            <dt>Delivered by</dt>
-            <dd data-f="provider-dd">{s?.provider}</dd>
-          </div>
-          <div data-f="price-row" hidden={s ? !s.price : false} style={hide(s ? !!s.price : true)}>
-            <dt>Price</dt>
-            <dd data-f="price">{s?.price}</dd>
-          </div>
-        </dl>
+        {/* everything is delivered by CPG (client, Dec 2026), so no "Delivered by" row or provider line */}
+        {s?.price && (
+          <dl className="facts">
+            <div data-f="price-row">
+              <dt>Price</dt>
+              <dd data-f="price">{s.price}</dd>
+            </div>
+          </dl>
+        )}
         <p
           className="sheet__confirm"
           data-f="confirm"

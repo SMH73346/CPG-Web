@@ -66,7 +66,13 @@ export default function MotionRoot() {
           if (!e.isIntersecting) continue;
           const ms = Number(el.dataset.decodeMs) || 800;
           run(el);
-          loops.set(el, window.setInterval(() => stops.push(decode(el, ms)), Number(el.dataset.decodeRepeat) || 5000));
+          loops.set(
+            el,
+            window.setInterval(() => {
+              // a background tab keeps the timer but pauses the animation: skip those runs
+              if (!document.hidden) stops.push(decode(el, ms));
+            }, Number(el.dataset.decodeRepeat) || 5000),
+          );
         }
       },
       { threshold: 0.3 },
