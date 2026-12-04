@@ -44,6 +44,7 @@ export default function ServiceModal() {
         <p className="sheet__text sheet__text--lead" data-f="line">
           {s?.line}
         </p>
+        {s?.text && <p className="sheet__text">{s.text}</p>}
         {/* everything is delivered by CPG (client, Dec 2026), so no "Delivered by" row or provider line */}
         {s?.price && (
           <dl className="facts">

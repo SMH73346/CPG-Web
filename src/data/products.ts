@@ -1,4 +1,5 @@
-/* What we sell: services with their own rich pop-up. SAMPLE CONTENT, marked CONFIRM. */
+/* What we sell: services with their own rich pop-up. line/text: client copy (What_we_sell.docx, Dec 2026);
+   the rest is SAMPLE CONTENT, marked CONFIRM. */
 
 export interface Product {
   id: string;
@@ -22,8 +23,8 @@ export const PRODUCTS: Product[] = [
     service: 'cyber-essentials',
     category: 'Certification',
     title: 'Cyber Essentials',
-    line: 'Get the UK government-backed certificate that shows you’ve got the basics covered.',
-    text: 'Cyber Essentials is a UK government-backed scheme that checks your business has five basic security controls in place: firewalls, secure settings, controlled user access, malware protection and up-to-date software. Many public-sector and larger clients ask their suppliers to have it.',
+    line: "This UK government-backed certification covers the basics of protecting your digital business.",
+    text: "You can add it to your email signatures and website, giving customers confidence to share their confidential information with you. It costs only a few hundred pounds to become accredited, and we will guide you every step of the way.",
     included: [
       'A readiness check against the five controls',
       'Help fixing any gaps we find',
@@ -41,8 +42,8 @@ export const PRODUCTS: Product[] = [
     service: 'software-development',
     category: 'Build',
     title: 'Software Development',
-    line: 'Custom software built around how your business works, with security baked in.',
-    text: 'When off-the-shelf software doesn’t fit, we build something that does, and test its security before it goes anywhere near your customers or your data.',
+    line: "Software development is changing week by week, with ever-improving AI tools such as Gemini, ChatGPT, and Claude doing the heavy lifting, helping developers write new apps or improve existing ones in a fraction of the time.",
+    text: "This streamlined process comes at a lower cost, and CPG will support the software throughout its lifetime.",
     included: [
       'A discovery workshop to understand what you need',
       'Design and development',

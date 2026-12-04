@@ -1,5 +1,6 @@
 // Products: names and short descriptors from the client's change list (CPG_Changes.xlsx, Dec 2026),
-// in the client's order. Descriptions are placeholders until the client supplies them.
+// in the client's order. Descriptions: client copy from What_we_sell.docx (Dec 2026) where supplied,
+// otherwise placeholders until the client supplies them.
 import type { Service } from './types';
 
 export const SERVICE_ICONS: Record<string, string> = {
@@ -31,7 +32,8 @@ export const SERVICES: Service[] = [
     "tone": 1,
     "icon": "shield",
     "sub": "Pre-packaged and bespoke",
-    "line": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "line": "Pre-selected digital bronze, silver and gold protection packages for start-ups, companies with 20+ employees, or enterprises.",
+    "text": "We can also provide a free business assessment and build a bespoke package to meet your specific requirements. All explained to you in simple plain English by a member of our staff.",
     "href": "/#packages",
     "hrefLabel": "See the packages",
     "placeholder": true
@@ -44,7 +46,8 @@ export const SERVICES: Service[] = [
     "icon": "badge",
     "sub": "Accreditation",
     "dialog": "prod-cyber-essentials",
-    "line": "Get the UK government-backed certificate that shows you’ve got the basics covered."
+    "line": "This UK government-backed certification covers the basics of protecting your digital business.",
+    "text": "You can add it to your email signatures and website, giving customers confidence to share their confidential information with you. It costs only a few hundred pounds to become accredited, and we will guide you every step of the way."
   },
   {
     "id": "cyber-essentials-plus",
@@ -53,7 +56,8 @@ export const SERVICES: Service[] = [
     "tone": 3,
     "icon": "badge",
     "sub": "Accreditation",
-    "line": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "line": "In addition to the Cyber Essentials requirements, your company is independently scanned for vulnerabilities, and you can fix any gaps in your security posture.",
+    "text": "This is often required for smaller businesses that are handling personal or confidential data for an enterprise. We’ll be the interpreter between you and the accreditation company.",
     "href": "/contact/?service=cyber-essentials-plus",
     "hrefLabel": "Book a free consultation",
     "placeholder": true
@@ -65,7 +69,8 @@ export const SERVICES: Service[] = [
     "tone": 4,
     "icon": "cap",
     "sub": "In-house training",
-    "line": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "line": "Instead of us interpreting cyber-speak for you, why not take the CPG course remotely using our online e-learning platform?",
+    "text": "If you pass by answering sufficient multiple-choice questions at the end of each module, we will send you a CPG accreditation certificate. If you struggle, we are always here to help.",
     "href": "/contact/?service=cyber-infosec-training",
     "hrefLabel": "Book a free consultation",
     "placeholder": true
@@ -78,7 +83,8 @@ export const SERVICES: Service[] = [
     "icon": "code",
     "sub": "Latest technologies",
     "dialog": "prod-software-development",
-    "line": "Custom software built around how your business works, with security baked in."
+    "line": "Software development is changing week by week, with ever-improving AI tools such as Gemini, ChatGPT, and Claude doing the heavy lifting, helping developers write new apps or improve existing ones in a fraction of the time.",
+    "text": "This streamlined process comes at a lower cost, and CPG will support the software throughout its lifetime."
   },
   {
     "id": "software-support",
@@ -87,7 +93,8 @@ export const SERVICES: Service[] = [
     "tone": 2,
     "icon": "tool",
     "sub": "Third party apps",
-    "line": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "line": "If you have a legacy software system that runs your business and, for some reason, the original people who supported it are no longer available or affordable, we are happy to review the software and take over support for a monthly fee.",
+    "text": "Because part of our company is in Asia, we pass the cost savings on to you with no compromise on quality.",
     "href": "/contact/?service=software-support",
     "hrefLabel": "Book a free consultation",
     "placeholder": true

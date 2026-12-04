@@ -27,7 +27,10 @@ export interface Service {
   sub?: string;
   /** id of a rich <dialog> already on the page; skips the generic pop-up */
   dialog?: string;
+  /** first sentence: shown on the list card and as the pop-up's lead */
   line?: string;
+  /** the rest of the description, shown in the pop-up only */
+  text?: string;
   price?: string;
   href?: string;
   hrefLabel?: string;
