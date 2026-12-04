@@ -28,27 +28,42 @@ export default function WhoWeArePage() {
         <TeamDrift
           intro={
             <div className="wrap hero-intro">
-              {/* HeroIntro: PLACEHOLDER copy (Lorem) until the client sends the Who we are text */}
-              <div className="hero-intro__lead" data-reveal="">
-                <p className="hero-intro__problem hero-intro__problem--first">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore
-                  et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.{' '}
-                  <strong>
-                    Duis aute irure dolor? Excepteur sint occaecat cupidatat? Sunt in culpa qui officia deserunt
-                    mollit anim?
-                  </strong>
+              {/* HeroIntro: client copy (Who_we_are.docx, Dec 2026), two paragraphs per column */}
+              <div className="hero-intro__body" data-reveal="">
+                <p>
+                  <strong>Bios are boring!</strong> But in this case, we thought we should introduce ourselves, not to
+                  tell you the position we hold but to demonstrate the breadth of our business. On the{' '}
+                  <Link className="text-link" href="/what-we-sell/">
+                    “What we sell”
+                  </Link>{' '}
+                  page, you can see we offer a wide range of products and services, from an outsourced IT Department
+                  to a software house that specialises in AI and Data Science. How does that square up with Cyber
+                  Protection?
+                </p>
+                <p>
+                  <strong>Cyber Protection is from the ground up!</strong> If you ask us to protect your digital assets
+                  (your software, your emails, your website, etc.) and they themselves are easily penetrable,
+                  particularly as AI is being used by hackers, then our job is twice as hard because it is the strong
+                  protecting the weak. If, however, you build your software, website, and email hosting for this new
+                  age of hackers, it makes our job easier to protect your digital assets. It’s the strong protecting
+                  the strong.
                 </p>
               </div>
               <div className="hero-intro__body" data-reveal="" style={{ '--d': '120ms' } as React.CSSProperties}>
                 <p>
-                  Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo
-                  pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Integer in mauris eu
-                  nibh euismod gravida. (Duis ac tellus et risus vulputate vehicula.)
+                  <strong>CPG has an office in Asia!</strong> If we worked exclusively in the UK, project costs would
+                  exceed anything a small business could afford. Conversely, with an office in Asia, you can buy more
+                  for a fixed budget than you could with a UK-based company. The best solution is to maintain a
+                  physical presence here while outsourcing additional services overseas.
                 </p>
                 <p>
-                  Donec lobortis risus a elit. Etiam tempor. Ut ullamcorper, ligula eu tempor congue, eros est euismod
-                  turpis, id tincidunt sapien risus a quam. Maecenas fermentum consequat mi. Donec fermentum.
-                  Pellentesque malesuada nulla a mi.
+                  <a className="text-link" href="tel:+442081545600" aria-label="Emergency Hotline Number: call 0208 154 5600">
+                    <strong>Emergency Hotline Number.</strong>
+                  </a>{' '}
+                  If you’ve been hacked, certain procedures can minimise the damage, depending on what happened to the
+                  business. Our emergency hotline number may be answered in the UK or by our Asian office. Wherever it
+                  is answered, we will give you a list of instructions on what to do immediately, then involve one of
+                  our UK staff and do our best to get you out of trouble. Better you call us late than never.
                 </p>
                 <div className="prose__actions">
                   <Link className="btn btn--marker" href="/contact/">

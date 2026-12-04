@@ -1,6 +1,5 @@
 // Products: names and short descriptors from the client's change list (CPG_Changes.xlsx, Dec 2026),
-// in the client's order. Descriptions: client copy from What_we_sell.docx (Dec 2026) where supplied,
-// otherwise placeholders until the client supplies them.
+// in the client's order. Descriptions: client copy from What_we_sell_complete.docx (Dec 2026).
 import type { Service } from './types';
 
 export const SERVICE_ICONS: Record<string, string> = {
@@ -64,7 +63,7 @@ export const SERVICES: Service[] = [
   },
   {
     "id": "cyber-infosec-training",
-    "name": "Cyber and Infosec training",
+    "name": "Cyber and Infosec Training",
     "provider": "Cyber Protection Group",
     "tone": 4,
     "icon": "cap",
@@ -106,7 +105,8 @@ export const SERVICES: Service[] = [
     "tone": 3,
     "icon": "web",
     "sub": "Original and creative",
-    "line": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "line": "Everyone is using AI to design their websites. Big mistake!!",
+    "text": "If you have such a website, it will be completely relevant but invisible. It’ll be just like everyone else’s. Websites must stand out and engage readers. We hope you think that website does. We do, and it’s because CPG put its own creativity into designing it. We can do the same for you.",
     "href": "/contact/?service=website-design",
     "hrefLabel": "Book a free consultation",
     "placeholder": true
@@ -118,7 +118,8 @@ export const SERVICES: Service[] = [
     "tone": 4,
     "icon": "pen",
     "sub": "Copywriting",
-    "line": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "line": "We employ professional copywriters to put together the information you give us in a friendly and seductive way.",
+    "text": "Stating facts and imparting information assumes the reader will actually bother to read it. They won’t. The headlines must be engaging, and the text needs to be persuasive. Otherwise, you’re saying everything to no one.",
     "href": "/contact/?service=website-content-creation",
     "hrefLabel": "Book a free consultation",
     "placeholder": true
@@ -130,19 +131,21 @@ export const SERVICES: Service[] = [
     "tone": 1,
     "icon": "laptop",
     "sub": "For smaller companies",
-    "line": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "line": "When you use CPG to protect your business, we only do part of the IT job.",
+    "text": "We have a long history of being a company’s complete IT department. We’ll host your servers in a prestigious Data Centre; we’ll configure and maintain and back up your emails, and we’ll do it better than in-house, because if we screw up, we don’t get paid.",
     "href": "/contact/?service=outsourced-it",
     "hrefLabel": "Book a free consultation",
     "placeholder": true
   },
   {
     "id": "e-commerce-websites",
-    "name": "E-Commerce websites",
+    "name": "E-Commerce Websites",
     "provider": "Cyber Protection Group",
     "sub": "From Shopify to WooCommerce",
     "tone": 2,
     "icon": "web",
-    "line": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "line": "Forget which technology to use; we will recommend the best e-commerce platform for you.",
+    "text": "Beyond a proper build, CPG offers the data-entry people to put thousands of products into tens of categories in your system, as we already do for several clients. We’ll do a thorough SEO and AEO job on the site using Google and Bing to check the progress.",
     "href": "/contact/?service=e-commerce-websites",
     "hrefLabel": "Book a free consultation",
     "placeholder": true
@@ -154,7 +157,8 @@ export const SERVICES: Service[] = [
     "tone": 3,
     "icon": "network",
     "sub": "Secure first and foremost",
-    "line": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "line": "We host most of our sites on our own servers in Rackspace in London.",
+    "text": "It is one of the most secure data centres in the world. We offer expert-managed cloud hosting that scales on demand at predictable prices, with all the SLAs you would expect from us. Whether you are a small start-up or an enterprise business, we’ll have the perfect solution for you.",
     "href": "/contact/?service=website-hosting",
     "hrefLabel": "Book a free consultation",
     "placeholder": true

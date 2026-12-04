@@ -4713,7 +4713,7 @@ a.compare__tier {
 }
 
 /* three beats: "Click on any product above," at once, then the rest of the blue text,
-   then "from us." about 2.5s later. Replays each time .is-in is added, i.e. each time the
+   then "from us." 1.5s after the second beat. Replays each time .is-in is added, i.e. each time the
    heading scrolls back into view (DriftStage replayTitle). With reduced motion it all just shows. */
 @media (prefers-reduced-motion: no-preference) {
   /* hidden until the heading is on screen (only when JavaScript will reveal it) */
@@ -4738,7 +4738,7 @@ a.compare__tier {
   }
 
   .stage__title--punch.is-in .plain {
-    animation: title-in 0.9s var(--ease) 4s both;
+    animation: title-in 0.9s var(--ease) 2.9s both; /* 1.5s after the second beat */
   }
 }
 
