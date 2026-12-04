@@ -54,14 +54,6 @@ export default function ServiceModal() {
             </div>
           </dl>
         )}
-        <p
-          className="sheet__confirm"
-          data-f="confirm"
-          hidden={s ? !s.placeholder : false}
-          style={hide(s ? !!s.placeholder : true)}
-        >
-          <span className="confirm">PLACEHOLDER: CONFIRM description, what&rsquo;s included and price</span>
-        </p>
         <Link className="btn btn--primary sheet__btn" data-f="cta" href={s?.href || '/contact/'} data-close="">
           {s?.hrefLabel || 'Book a free consultation'}
         </Link>

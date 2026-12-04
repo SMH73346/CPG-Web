@@ -104,8 +104,7 @@ export default function DictionaryDownload() {
           {!done ? (
             <form ref={formRef} className="dl-form" noValidate onSubmit={onSubmit}>
               <p className="sheet__text">
-                All we need is your contact details so we can keep you up to date with revisions.{' '}
-                <span className="confirm">CONFIRM: where these details go</span>
+                All we need is your contact details so we can keep you up to date with revisions.
               </p>
               {FIELDS.map((f) => (
                 <div key={f.id} className="field">

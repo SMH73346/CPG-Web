@@ -35,8 +35,7 @@ export default function ContactPage() {
               </h2>
               <p className="contact-form__intro">
                 Fields marked <span aria-hidden="true">*</span>
-                <span className="visually-hidden">with an asterisk</span> are required.{' '}
-                <span className="confirm">CONFIRM: where form submissions go (email inbox / CRM)</span>
+                <span className="visually-hidden">with an asterisk</span> are required.
               </p>
               <ContactForm />
             </div>
@@ -55,8 +54,7 @@ export default function ContactPage() {
                   <span className="ways__note">Call us on:</span>
                   <a href="tel:+442035976601">020 3597 6601</a>
                   <span className="ways__small">
-                    <ClockIcon /> Monday to Friday, 9am&ndash;5:30pm{' '}
-                    <span className="confirm">SAMPLE: CONFIRM opening hours</span>
+                    <ClockIcon /> Monday to Friday, 9am&ndash;5:30pm
                   </span>
                 </li>
                 <li>
@@ -112,7 +110,7 @@ export default function ContactPage() {
               <li>
                 <strong>We get back to you</strong>
                 <span>
-                  Usually within one working day. <span className="confirm">SAMPLE</span>
+                  Usually within one working day.
                 </span>
               </li>
               <li>

@@ -256,8 +256,7 @@ export default function ContactForm() {
           Thanks, <span data-name="">{name}</span>. Message received.
         </h3>
         <p>
-          We&rsquo;ll get back to you within one working day, in plain English.{' '}
-          <span className="confirm">SAMPLE: CONFIRM reply time; this preview doesn&rsquo;t send anything yet</span>
+          We&rsquo;ll get back to you within one working day, in plain English.
         </p>
       </div>
     </>

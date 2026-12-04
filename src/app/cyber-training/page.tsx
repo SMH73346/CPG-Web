@@ -56,8 +56,7 @@ export default function CyberTrainingPage() {
                 Cyber training
               </h2>
               <p className="section__lead">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque malesuada nulla a mi.{' '}
-                <span className="confirm">PLACEHOLDER: CONFIRM training courses, prices and format</span>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque malesuada nulla a mi.
               </p>
             </div>
             <div className="prose" data-reveal="">

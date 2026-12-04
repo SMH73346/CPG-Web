@@ -75,8 +75,7 @@ export default function PackageDetail({ pkg }: { pkg: PackageInfo }) {
                 </h2>
                 <Meter on={pkg.included} />
                 <p className="price-card__hint">
-                  Click any item to reveal the jargon.{' '}
-                  <span className="confirm">CONFIRM: explanations drafted by us</span>
+                  Click any item to reveal the jargon.
                 </p>
                 <ul className="price-card__list" aria-labelledby="included-heading">
                   {included.map((key) => (

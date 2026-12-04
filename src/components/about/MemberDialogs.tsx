@@ -34,9 +34,6 @@ export default function MemberDialogs() {
                   <li key={t}>{t}</li>
                 ))}
               </ul>
-              <p className="sheet__confirm">
-                <span className="confirm">{m.confirm}</span>
-              </p>
             </div>
           </dialog>
         );

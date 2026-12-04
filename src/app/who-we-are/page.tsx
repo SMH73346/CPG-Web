@@ -75,21 +75,8 @@ export default function WhoWeArePage() {
           }
         />
 
-        <section className="section" aria-labelledby="team-heading">
-          <div className="wrap">
-            <div className="section__head" data-reveal="">
-              <h2 className="h2" id="team-heading">
-                The whole team
-              </h2>
-              <p className="section__lead">
-                Choose anyone to see what they do and what to ask them about.{' '}
-                <span className="confirm">SAMPLE: CONFIRM team photos and bios</span>
-              </p>
-            </div>
-            {/* team cards off for now (client request, Dec 2026): put <TeamGrid /> back here
-                (import TeamGrid from '@/components/about/TeamGrid') to show them again */}
-          </div>
-        </section>
+        {/* "The whole team" section removed (client, Dec 2026). To bring it back, add a section
+            with <TeamGrid /> from '@/components/about/TeamGrid'. */}
 
         <CtaBand />
       </main>
