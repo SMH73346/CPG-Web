@@ -44,9 +44,11 @@ export const SERVICES: Service[] = [
     "tone": 2,
     "icon": "badge",
     "sub": "Accreditation",
-    "dialog": "prod-cyber-essentials",
     "line": "This UK government-backed certification covers the basics of protecting your digital business.",
-    "text": "You can add it to your email signatures and website, giving customers confidence to share their confidential information with you. It costs only a few hundred pounds to become accredited, and we will guide you every step of the way."
+    "text": "You can add it to your email signatures and website, giving customers confidence to share their confidential information with you. It costs only a few hundred pounds to become accredited, and we will guide you every step of the way.",
+    "href": "/contact/?service=cyber-essentials",
+    "hrefLabel": "Book a free consultation",
+    "placeholder": true
   },
   {
     "id": "cyber-essentials-plus",
@@ -81,9 +83,11 @@ export const SERVICES: Service[] = [
     "tone": 1,
     "icon": "code",
     "sub": "Latest technologies",
-    "dialog": "prod-software-development",
     "line": "Software development is changing week by week, with ever-improving AI tools such as Gemini, ChatGPT, and Claude doing the heavy lifting, helping developers write new apps or improve existing ones in a fraction of the time.",
-    "text": "This streamlined process comes at a lower cost, and CPG will support the software throughout its lifetime."
+    "text": "This streamlined process comes at a lower cost, and CPG will support the software throughout its lifetime.",
+    "href": "/contact/?service=software-development",
+    "hrefLabel": "Book a free consultation",
+    "placeholder": true
   },
   {
     "id": "software-support",

@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import ProductDialogs from '@/components/sell/ProductDialogs';
 import ServiceDirectory from '@/components/sell/ServiceDirectory';
 import { ServiceProvider } from '@/components/sell/ServiceContext';
 import ServiceDrift from '@/components/sell/ServiceDrift';
@@ -21,7 +20,7 @@ export default function WhatWeSellPage() {
         jsonLd={JSONLD}
         after={
           <>
-            <ProductDialogs />
+            {/* every product now uses the simple pop-up (client, Dec 2026); ProductDialogs is no longer shown */}
             <ServiceModal />
             <DialogBackdrop />
           </>
