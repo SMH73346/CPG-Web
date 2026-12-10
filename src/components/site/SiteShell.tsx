@@ -13,6 +13,7 @@ import HelplineBar from './HelplineBar';
 import JsonLd from './JsonLd';
 import MotionRoot from './MotionRoot';
 import Navbar, { type NavKey } from './Navbar';
+import SiteIntro from './SiteIntro';
 
 export default function SiteShell({
   pageClass,
@@ -23,6 +24,7 @@ export default function SiteShell({
   children,
   after,
   hackPopup = false,
+  intro = false,
 }: {
   pageClass: string;
   active?: NavKey;
@@ -35,11 +37,14 @@ export default function SiteShell({
   after?: React.ReactNode;
   /** the "Been hacked?" pop-up: Home page only (client request, Dec 2026) */
   hackPopup?: boolean;
+  /** the cinematic video intro: Home page only */
+  intro?: boolean;
 }) {
   return (
     <JargonProvider data={chips} labels={chipLabels}>
       <JsonLd blocks={jsonLd} />
-      <div className={pageClass}>
+      {intro && <SiteIntro />}
+      <div className={pageClass} data-site="">
         <a className="skip-link" href="#main">
           Skip to main content
         </a>

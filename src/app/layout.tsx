@@ -7,7 +7,9 @@ import '@fontsource-variable/atkinson-hyperlegible-next';
 import '@fontsource-variable/jetbrains-mono';
 import Interactions from '@/components/site/Interactions';
 import RouteProgress from '@/components/site/RouteProgress';
+import { INTRO_HEAD_SCRIPT } from '@/lib/intro';
 import '@/styles/site.css';
+import '@/styles/intro.css';
 
 export const metadata: Metadata = {
   // [CONFIRM: final domain for canonical and social links]
@@ -32,8 +34,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-GB" suppressHydrationWarning>
       <head>
-        {/* lets the stylesheet hide scroll-reveal content only when JavaScript will reveal it */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* adds html.js (so the stylesheet hides scroll-reveal content only when JavaScript will
+            reveal it) and decides, before anything is painted, whether the Home intro plays */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_HEAD_SCRIPT }} />
       </head>
       {/* browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body>
           before React loads; ignore those. Only applies to <body>'s own attributes. */}

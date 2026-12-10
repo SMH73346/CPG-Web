@@ -23,7 +23,7 @@ const LOGOS: Logo[] = [
 
 export default function HomePage() {
   return (
-    <SiteShell pageClass="page-home" active="home" hackPopup jsonLd={JSONLD} chips={DICTIONARY} chipLabels={DICTIONARY_LABELS}>
+    <SiteShell pageClass="page-home" active="home" intro jsonLd={JSONLD} chips={DICTIONARY} chipLabels={DICTIONARY_LABELS}>
       <main id="main">
         {/* Hero: chips, the heading, and the intro copy, all one section (as on the original page) */}
         <JargonHero

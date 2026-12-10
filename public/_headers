@@ -8,3 +8,7 @@
 # Next.js build assets have hashed names, so they can be cached for a year
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Intro video and posters: cache for a week
+/intro/*
+  Cache-Control: public, max-age=604800

@@ -1,10 +1,11 @@
 'use client';
 
 /* "Been hacked?" pop-up: shows once per visit (browser tab session), 5s after the
-   page has loaded. Closes on x / Esc / backdrop, traps focus, then returns focus.
+   page has loaded (or after the intro animation, if it played). Closes on x / Esc / backdrop, traps focus, then returns focus.
    [CONFIRM with client: once per visit instead of on every page load] */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { INTRO_DONE, introIsOn } from '@/lib/intro';
 import { CloseIcon, ShieldSmallIcon } from './icons';
 
 const KEY = 'cpg-hack-seen';
@@ -47,10 +48,12 @@ export default function HackModal() {
         setOpen(true);
       }, 5000);
     };
-    if (document.readyState === 'complete') later();
+    if (introIsOn()) window.addEventListener(INTRO_DONE, later, { once: true });
+    else if (document.readyState === 'complete') later();
     else window.addEventListener('load', later);
     return () => {
       window.removeEventListener('load', later);
+      window.removeEventListener(INTRO_DONE, later);
       if (timer) clearTimeout(timer);
     };
   }, []);

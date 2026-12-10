@@ -46,6 +46,9 @@ Old links such as `/about/index.html` redirect to the new URLs (`next.config.ts`
 - **Packages:** `TierLadder` (Home), `PackageDetail`, `CompareTable`, `Meter` in `src/components/packages/`.
 - **Shared layout:** `src/components/site/`: helpline strip, header, footer, closing CTA band, back-to-top,
   the "Been hacked?" pop-up and `SiteShell`, which puts them around every page.
+- **The intro:** `src/components/site/SiteIntro.tsx` (sequence, with every timing in the `T` table), `src/styles/intro.css`
+  (looks), `src/lib/intro.ts` (when it plays) and `public/intro/` (video and posters). Home only, once per browser tab;
+  add `?intro` to the Home URL to replay it.
 - **Content and data:** `src/data/` (dictionary, features, packages, services, products, team, metadata).
 - `src/components/site/HeroPeek.tsx` is no longer used and can be deleted.
 
