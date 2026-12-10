@@ -19,15 +19,20 @@
 
 .training-hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
   align-items: center;
 }
 
 .training-hero__title {
-  max-width: 14ch;
-  font: 700 var(--t-display) / 1.04 var(--f-display);
+  font: 700 clamp(2.1rem, 1.2rem + 2.3vw, 3rem) / 1.08 var(--f-display);
   letter-spacing: -0.03em;
+}
+
+/* the client's line breaks */
+.training-hero__title span,
+.training-hero__lead span {
+  display: block;
   text-wrap: balance;
 }
 
@@ -37,10 +42,14 @@
   color: var(--on-dark-2);
 }
 
+.training-hero__words > p a {
+  color: var(--on-dark);
+  text-underline-offset: 3px;
+}
+
 .training-hero__words > .training-hero__lead {
   color: var(--on-dark);
-  font-size: var(--t-lead);
-  line-height: 1.5;
+  font: 600 clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem) / 1.4 var(--f-display);
 }
 
 .training-hero__cert {
@@ -50,19 +59,11 @@
   scroll-margin-top: 120px;
 }
 
-.training-hero__cert figcaption {
-  margin-top: 36px;
-  max-width: 46ch;
-  color: var(--on-dark-2);
-  font-size: var(--t-sm);
-  text-align: center;
-  text-wrap: pretty;
-}
-
 /* ---- the certificate ---- */
 .cert {
   position: relative;
-  width: min(100%, 350px);
+  width: min(100%, 380px);
+  aspect-ratio: 210 / 297; /* A4 portrait */
   rotate: 2.5deg;
   border-radius: 4px;
   overflow: hidden;
@@ -105,32 +106,26 @@
 }
 
 .cert__title {
-  fill: var(--ink);
-  font: 700 46px var(--f-display);
+  fill: var(--blue);
+  font: 700 47px var(--f-display);
   letter-spacing: -0.03em;
   text-anchor: middle;
 }
 
-.cert__title--2 {
-  fill: var(--blue);
-}
-
 .cert__name {
-  fill: var(--ink-2);
-  font: 450 20px var(--f-display);
+  fill: var(--ink);
+  font: 600 23px var(--f-display);
   text-anchor: middle;
 }
 
 .cert__text {
   fill: var(--ink);
-  font: 400 15.5px var(--f-body);
+  font: 400 17px var(--f-body);
   text-anchor: middle;
 }
 
 .cert__sign {
   fill: var(--ink);
-  font: 650 21px var(--f-display);
-  letter-spacing: -0.015em;
 }
 
 .cert__small {
@@ -346,7 +341,7 @@
   }
 
   .cert {
-    width: min(86%, 350px);
+    width: min(86%, 380px);
   }
 
   .training-hero__words > p {

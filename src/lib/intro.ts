@@ -1,7 +1,7 @@
 /* The cinematic intro (Home only). Shared by the early <head> script, SiteIntro and HackModal.
 
    html.intro-on    the intro is covering the page
-   html.intro-open  the curtains are parting (the page underneath is making its entrance)
+   html.intro-open  the two screens are sliding apart
 
    The decision to play is made before first paint, so the site never flashes up first. */
 

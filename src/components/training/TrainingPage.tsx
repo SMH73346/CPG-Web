@@ -1,5 +1,5 @@
 /* Cyber training, from the client's sketch: words on the left, the CPG accreditation certificate on
-   the right, then three boxes: the Elephant login, a lesson and a multiple-choice question. Heading and text are Lorem for now. */
+   the right, then three boxes: the Elephant login, a lesson and a multiple-choice question. The words are the client's (Dec 2026). */
 
 import Link from 'next/link';
 import SiteShell from '@/components/site/SiteShell';
@@ -7,6 +7,10 @@ import JSONLD from '@/data/jsonld/cyber-training.json';
 import '@/styles/training.css';
 import Certificate from './Certificate';
 import TrainingScreens from './TrainingScreens';
+
+/* Where "Click to pay" goes: the payment site.
+   [CONFIRM: payment link still to come; until then the button opens the Contact page] */
+const PAY_HREF = '/contact/?service=cyber-infosec-training';
 
 export default function TrainingPage() {
   return (
@@ -20,35 +24,35 @@ export default function TrainingPage() {
                 <span aria-current="page">Cyber training</span>
               </nav>
               <h1 className="training-hero__title" id="training-h1">
-                Lorem ipsum dolor sit amet
+                <span>Take an online course </span>
+                <span>And learn about Cybersecurity</span>
               </h1>
               <p className="training-hero__lead">
-                Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-                nostrud exercitation.
+                <span>Rather than us talking in Plain English </span>
+                <span>You could learn some cyber-speak for just £70.</span>
               </p>
               <p>
-                Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo
-                pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Integer in mauris eu nibh
-                euismod gravida.
+                This is an online course using our Elephant Training Management system. The course is divided into
+                modules, and each module has several multiple-choice questions for you to answer. If you get 70% of the
+                questions correct, we will send you a certificate of accreditation. If not, you can access the course
+                and try again. You only have to pay once.
               </p>
               <p>
-                Donec lobortis risus a elit. Etiam tempor. Ut ullamcorper, ligula eu tempor congue, eros est euismod
-                turpis, id tincidunt sapien risus a quam.
+                If you have any difficulty, we can guide you as needed. Just <a href="tel:+442035976601">call us</a>.
+                <br />
+                Click the link below to pay by credit card, or if you are a
+                company, we can send you an invoice. Once paid, you will receive a link by email so that you have
+                access to the course.
               </p>
               <div className="prose__actions">
-                <Link className="btn btn--marker" href="/contact/?service=cyber-infosec-training">
-                  Get a free consultation
+                <Link className="btn btn--marker" href={PAY_HREF}>
+                  Click to pay
                 </Link>
               </div>
             </div>
 
             <figure className="training-hero__cert" id="certificate" data-reveal="">
               <Certificate />
-              {/* the client's own words, from What we sell */}
-              <figcaption>
-                If you pass by answering sufficient multiple-choice questions at the end of each module, we will send
-                you a CPG accreditation certificate. If you struggle, we are always here to help.
-              </figcaption>
             </figure>
           </div>
         </section>
