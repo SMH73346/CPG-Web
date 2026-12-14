@@ -29,7 +29,13 @@ export default function TrainingPage() {
               </h1>
               <p className="training-hero__lead">
                 <span>Rather than us talking in Plain English </span>
-                <span>You could learn some cyber-speak for just £70.</span>
+                <span>
+                  You could learn some cyber-speak for just £70
+                  <a className="training-hero__star" href="#cancel-note" aria-label="(see the note on cancelling)">
+                    *
+                  </a>
+                  .
+                </span>
               </p>
               <p>
                 This is an online course using our Elephant Training Management system. The course is divided into
@@ -53,6 +59,10 @@ export default function TrainingPage() {
 
             <figure className="training-hero__cert" id="certificate" data-reveal="">
               <Certificate />
+              <figcaption id="cancel-note">
+                <span aria-hidden="true">* </span>If you are a consumer and not buying it on behalf of the business, you have 14 days
+                to cancel. This right to cancel becomes redundant if you start the course.
+              </figcaption>
             </figure>
           </div>
         </section>

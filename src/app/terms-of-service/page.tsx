@@ -21,7 +21,8 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>
           This website is run by {LEGAL.name} (“CPG”, “we”, “us”), a company registered in England and Wales with
-          company number {LEGAL.number}. Our registered office and trading office is {LEGAL.registeredOffice}.
+          company number {LEGAL.number}. Our registered office and trading office is {LEGAL.registeredOffice}. Our VAT
+          number is {LEGAL.vat}.
         </p>
         <p>
           You can reach us by email at {mail} or by phone on {phone}.
