@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "Cyber Protection Group | Cyber security in plain English, London",
-    "description": "We turn cyber-speak into plain English, look at how your business works and recommend a ready-made protection package. Free consultation. 24-hour helpline: 0208 154 5600.",
+    "description": "We turn cyber-speak into plain English, look at how your business works and recommend a ready-made protection package. Free consultation. 24-hour helpline: 020 3597 6601.",
     "canonical": "https://www.cyberprotection.co.uk/",
     "ogTitle": "Cyber Protection Group | Cyber security in plain English",
     "ogDescription": "We turn cyber-speak into plain English and recommend a ready-made protection package for your business. Free consultation.",
@@ -16,7 +16,7 @@
   },
   "contact": {
     "title": "Contact us | Cyber Protection Group, London",
-    "description": "Talk to Cyber Protection Group about protecting your business, in plain English. Email sales@cyberprotectiongroup.co.uk, call 020 3597 6601, or use our 24-hour helpline: 0208 154 5600.",
+    "description": "Talk to Cyber Protection Group about protecting your business, in plain English. Email sales@cyberprotectiongroup.co.uk, or call 020 3597 6601.",
     "canonical": "https://www.cyberprotection.co.uk/contact/",
     "ogTitle": "Contact Cyber Protection Group",
     "ogDescription": "Book a free consultation or ask us anything about cyber security, in plain English."
@@ -55,5 +55,26 @@
     "canonical": "https://www.cyberprotection.co.uk/cyber-training/",
     "ogTitle": "Cyber training | Cyber Protection Group",
     "ogDescription": "Take an online course and learn about Cybersecurity for just £70."
+  },
+  "privacy": {
+    "title": "Privacy Policy | Cyber Protection Group",
+    "description": "How Cyber Protection Group collects, uses and protects your personal information, and your rights under UK data protection law. In plain English.",
+    "canonical": "https://www.cyberprotection.co.uk/privacy-policy/",
+    "ogTitle": "Privacy Policy | Cyber Protection Group",
+    "ogDescription": "What we collect, why, and what you can do about it."
+  },
+  "terms": {
+    "title": "Terms of Service | Cyber Protection Group",
+    "description": "The terms for using the Cyber Protection Group website and buying our online cyber security course, including your right to cancel.",
+    "canonical": "https://www.cyberprotection.co.uk/terms-of-service/",
+    "ogTitle": "Terms of Service | Cyber Protection Group",
+    "ogDescription": "The rules for using our website and buying our online course."
+  },
+  "cookies": {
+    "title": "Cookies | Cyber Protection Group",
+    "description": "Our website doesn't use tracking or advertising cookies. Here's the little it does store in your browser, and why.",
+    "canonical": "https://www.cyberprotection.co.uk/cookies/",
+    "ogTitle": "Cookies | Cyber Protection Group",
+    "ogDescription": "What our website stores in your browser, and why."
   }
 }

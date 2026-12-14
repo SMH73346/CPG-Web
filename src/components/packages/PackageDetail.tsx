@@ -3,8 +3,7 @@ import { ViewTransition } from 'react';
 import { FEATURES } from '@/data/features';
 import type { PackageInfo } from '@/data/packages';
 import TermButton from '../jargon/TermButton';
-import CtaBand from '../site/CtaBand';
-import { CheckIcon } from '../site/icons';
+import { CheckIcon, PhoneIcon } from '../site/icons';
 import Meter from './Meter';
 
 /** Package page: details on the left; price and what's included (reveal the jargon) in the card. */
@@ -30,40 +29,27 @@ export default function PackageDetail({ pkg }: { pkg: PackageInfo }) {
                 </h1>
               </ViewTransition>
 
-              {/* PackageDetails: PLACEHOLDER copy (Lorem), as on the original page */}
+              <p className="pkg-hero__tagline" data-reveal="" style={{ '--d': '80ms' } as React.CSSProperties}>
+                {pkg.copy.tagline}
+              </p>
+
+              {/* PackageDetails: the client's description, word for word */}
               <div className="pkg-hero__details" data-reveal="" style={{ '--d': '160ms' } as React.CSSProperties}>
-                <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
-                  dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                  ex ea commodo consequat.
+                <p className="pkg-hero__question">{pkg.copy.question}</p>
+                {pkg.copy.body.map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+                <p className="pkg-hero__meaning">
+                  <strong>What this means for your business:</strong> {pkg.copy.meaning}
                 </p>
-                <p>
-                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                  Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
-                  laborum.
-                </p>
-                <p>
-                  Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo
-                  pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Integer in mauris eu nibh
-                  euismod gravida.
-                </p>
-                <p>
-                  Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit. Etiam tempor. Ut ullamcorper,
-                  ligula eu tempor congue, eros est euismod turpis, id tincidunt sapien risus a quam. Maecenas fermentum
-                  consequat mi.
-                </p>
-                <p>
-                  Pellentesque malesuada nulla a mi. Duis sapien sem, aliquet nec, commodo eget, consequat quis, neque.
-                  Aliquam faucibus, elit ut dictum aliquet, felis nisl adipiscing sapien, sed malesuada diam lacus eget
-                  erat.
-                </p>
+                <p>So, please talk to us now. We can&rsquo;t say it in any plainer English than that.</p>
                 <Link className="text-link" href="/what-we-sell/">
                   See everything we sell
                 </Link>
               </div>
             </div>
 
-            <aside className="price-card" aria-label={`${pkg.name} package`} data-reveal="" data-spotlight="">
+            <aside className="price-card" aria-label={`${pkg.name} package`} data-reveal="" data-tilt="" data-spotlight="">
               <p className="price-card__for">{pkg.bestFor}</p>
               <p className="price-card__amount">{pkg.price}</p>
               <p className="price-card__unit">per user, per month, excluding VAT</p>
@@ -90,11 +76,14 @@ export default function PackageDetail({ pkg }: { pkg: PackageInfo }) {
               <Link className="btn btn--primary btn--block" href={contact}>
                 Get a free consultation
               </Link>
+              <a className="btn btn--ghost-light btn--block price-card__call" href="tel:+442035976601">
+                <PhoneIcon />
+                Call 020 3597 6601
+              </a>
             </aside>
           </div>
         </section>
 
-        <CtaBand service={pkg.tier} />
       </main>
 
       {/* MobilePriceBar (phones only) */}

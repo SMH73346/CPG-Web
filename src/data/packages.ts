@@ -20,6 +20,13 @@ export interface PackageInfo {
   /** how many of the 18 protections this tier includes */
   included: number;
   groups: PackageGroup[];
+  /** the client's package description (Dec 2026), word for word */
+  copy: {
+    tagline: string;
+    question: string;
+    body: string[];
+    meaning: string;
+  };
 }
 
 const BRONZE = ['device', 'email', 'web', 'network', 'mobile', 'ransomware'];
@@ -35,6 +42,15 @@ export const PACKAGES: Record<Tier, PackageInfo> = {
     count: '6 of 18',
     included: 6,
     groups: [{ features: BRONZE }],
+    copy: {
+      tagline: "Essential Business Protection",
+      question: "Is your business protected against everyday cyber threats, or are you relying on basic security to keep your business safe?",
+      body: [
+        "Our Bronze package provides essential protection for your business’s computers, mobile devices, emails and network. It helps defend against viruses, ransomware, malicious websites and common online threats, while keeping your email communications and important information protected.",
+        "It’s an essential starting point for smaller businesses looking to improve their cyber security, protect their staff and customers, and reduce the risk of costly cyber attacks without overcomplicating things."
+      ],
+      meaning: "Essential protection for the devices, communications and systems you rely on every day.",
+    },
   },
   silver: {
     tier: 'silver',
@@ -47,6 +63,16 @@ export const PACKAGES: Record<Tier, PackageInfo> = {
       { title: 'New in Silver', features: SILVER_NEW },
       { title: 'Plus everything in Bronze', muted: true, features: BRONZE },
     ],
+    copy: {
+      tagline: "Advanced Business Protection",
+      question: "As your business grows, are your current security measures keeping up with the increasing risks and responsibilities?",
+      body: [
+        "Our Silver package includes everything in Bronze, with additional layers of protection to safeguard your business’s data, online identity and digital infrastructure.",
+        "With secure cloud backups, identity protection, advanced email threat detection and dark web monitoring, your business benefits from more comprehensive security. You’ll also have 24/7 expert monitoring and staff cyber security training to help identify threats and reduce the risk of human error.",
+        "Ideal for growing businesses with more employees, devices and valuable business information to protect."
+      ],
+      meaning: "Stronger protection, round-the-clock monitoring and greater confidence that your business is being looked after.",
+    },
   },
   gold: {
     tier: 'gold',
@@ -59,6 +85,16 @@ export const PACKAGES: Record<Tier, PackageInfo> = {
       { title: 'New in Gold', features: GOLD_NEW },
       { title: 'Plus everything in Bronze and Silver', muted: true, features: [...BRONZE, ...SILVER_NEW] },
     ],
+    copy: {
+      tagline: "Complete Business Protection",
+      question: "Could your business afford the disruption, financial loss or reputational damage caused by a serious cyber attack or loss of critical data?",
+      body: [
+        "Our Gold package includes everything in Silver, with additional advanced security, backup and monitoring capabilities designed for more complex business environments.",
+        "With centralised log management, extended system backups and dedicated Salesforce and Xero backups, your business benefits from greater visibility and additional protection for its critical systems and information. Automated response capabilities and compliance reporting provide further support in managing cyber threats and maintaining oversight of your security.",
+        "Designed for larger organisations and enterprises where protecting business operations, customer information and critical data is essential."
+      ],
+      meaning: "A comprehensive approach to cyber security, with advanced protection, greater oversight and additional support to help keep your business secure and resilient.",
+    },
   },
 };
 

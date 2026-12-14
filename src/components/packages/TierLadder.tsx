@@ -7,19 +7,19 @@ import Meter from './Meter';
 const HOME_COPY: Record<Tier, { title: string; price: string; text: string; included?: string }> = {
   bronze: {
     title: 'Bronze is a ready-made package for start-up businesses.',
-    price: 'From £3.29 per month',
+    price: '£29.99 per user, per month, excluding VAT',
     included: 'What’s included are 6 out of 18 possible products',
     text: 'This package is perfect for a new business. It will protect your data, your mobile phones, and it should be petty cash to the business.',
   },
   silver: {
     title: 'Silver is a ready-made package for smaller businesses',
-    price: 'From £6.29 per month',
+    price: '£45.99 per user, per month, excluding VAT',
     included: 'What’s included are 13 out of 18 possible products',
     text: 'This package offers the best balance of protection and affordability for a company with fewer than 50 employees. You get all your data backed up if an attack occurs, ongoing threat monitoring to protect your systems, and identity protection.',
   },
   gold: {
     title: 'Gold is a ready-made package for enterprise businesses',
-    price: 'From £26.29 per month',
+    price: '£59.99 per user, per month, excluding VAT',
     included: 'All 18 possible products are included',
     text: 'The business classification for an enterprise business is “more than 250 employees”, but we think that’s a little high. Your company almost certainly has an IT Director and therefore Cyber speak is the preferred language here.  Of course, your business will probably fall somewhere between these packages, and we’ll provide a bespoke quotation where necessary.',
   },

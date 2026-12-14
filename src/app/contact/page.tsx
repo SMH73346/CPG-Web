@@ -24,7 +24,7 @@ export default function ContactPage() {
                 Connect with us
               </h1>
               <p className="contact-hero__lead">
-                Got a question about cyber security, or want to see how it could protect your business? Get in touch.
+                Got a question about cyber security, or want to see how we could protect your business? Get in touch.
                 We&rsquo;ll answer in plain English.
               </p>
             </div>
@@ -86,8 +86,8 @@ export default function ContactPage() {
                   Been hacked?
                 </h2>
                 <p>24-hour emergency helpline:</p>
-                <a className="sos-card__phone" href="tel:+442081545600">
-                  0208 154 5600
+                <a className="sos-card__phone" href="tel:+442035976601">
+                  020 3597 6601
                 </a>
                 <p className="sos-card__small">Free advice to get you out of trouble.</p>
               </aside>

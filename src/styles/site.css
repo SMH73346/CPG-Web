@@ -359,7 +359,6 @@ button {
 }
 
 .helpline__dot,
-.nav__sos-dot,
 .sos-card__dot {
   width: 9px;
   height: 9px;
@@ -371,7 +370,6 @@ button {
 
 @media (prefers-reduced-motion: no-preference) {
   .helpline__dot,
-  .nav__sos-dot,
   .sos-card__dot {
     animation: sos-pulse 2.4s ease-out infinite;
   }
@@ -550,18 +548,21 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--alarm);
+  color: var(--ink-2); /* the nav menu's colour */
   font: 700 var(--t-sm) / 1.2 var(--f-display);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .nav__sos:hover {
+  color: var(--ink);
   text-decoration: underline;
 }
 
-.nav__sos-dot {
-  background: var(--alarm);
+.nav__sos svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
 }
 
 .nav__toggle {
@@ -1903,6 +1904,18 @@ dialog.sheet::backdrop {
   margin-bottom: 20px;
 }
 
+.dl-form .sheet__small {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  text-align: center;
+}
+
+.dl-form .sheet__small a {
+  color: var(--blue);
+  text-underline-offset: 2px;
+}
+
 .dl-form .btn {
   margin-top: 8px;
 }
@@ -2495,6 +2508,35 @@ dialog.sheet::backdrop {
 
 .pkg-hero__details p + p {
   margin-top: 1em;
+}
+
+.pkg-hero__tagline {
+  margin-top: 12px;
+  color: var(--ink);
+  font: 600 var(--t-lead) / 1.3 var(--f-display);
+}
+
+.pkg-hero__question {
+  color: var(--ink);
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+
+.price-card__call {
+  margin-top: 12px;
+}
+
+.price-card__call svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pkg-hero__meaning {
+  padding: 16px 20px;
+  border-left: 4px solid var(--metal);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .pkg-hero__details .text-link {
@@ -4324,12 +4366,14 @@ a.compare__tier {
     animation: nudge-up 0.8s var(--ease) infinite;
   }
 
-  .cta__actions .btn:hover svg {
+  .cta__actions .btn:hover svg,
+  .price-card__call:hover svg {
     animation: ring 0.7s var(--ease);
   }
 
   /* package meters ripple when you point at the card */
-  .tier:hover .meter i.is-on {
+  .tier:hover .meter i.is-on,
+  .price-card:hover .meter i.is-on {
     animation: tick-wave 0.55s var(--ease) calc(var(--i) * 22ms);
   }
 }
@@ -4400,7 +4444,8 @@ a.compare__tier {
   }
 
   .tier[data-tilt],
-  .learn__card[data-tilt] {
+  .learn__card[data-tilt],
+  .price-card[data-tilt] {
     transition:
       opacity 0.8s var(--ease) var(--d, 0ms),
       translate 0.9s var(--ease) var(--d, 0ms),
@@ -4410,7 +4455,8 @@ a.compare__tier {
   }
 
   .tier[data-tilt]:hover,
-  .learn__card[data-tilt]:hover {
+  .learn__card[data-tilt]:hover,
+  .price-card[data-tilt]:hover {
     transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
     box-shadow: var(--shadow-2);
   }

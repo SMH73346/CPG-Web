@@ -386,7 +386,7 @@ html.intro-on:not(.intro-open) {
 .intro[data-phase='open'] .intro__screen {
   visibility: visible;
   will-change: transform;
-  animation: intro-slide-l var(--open-for, 2.5s) cubic-bezier(0.6, 0, 0.25, 1) forwards;
+  animation: intro-slide-l var(--open-for, 3.2s) cubic-bezier(0.6, 0, 0.25, 1) forwards;
 }
 
 .intro[data-phase='open'] .intro__screen--r {

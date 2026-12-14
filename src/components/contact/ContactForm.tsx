@@ -5,6 +5,7 @@
    shows a thank-you message. This preview doesn't send anything yet.
    [CONFIRM: where form submissions go (email inbox / CRM)] */
 
+import Link from 'next/link';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 const SERVICES: { value: string; label: string }[] = [
@@ -205,7 +206,7 @@ export default function ContactForm() {
           </p>
           <p className="field__hint field__hint--urgent" id="cf-hacked-hint" hidden={service !== 'hacked'}>
             If you&rsquo;ve been hacked, please call our 24-hour helpline now on{' '}
-            <a href="tel:+442081545600">0208 154 5600</a>. It&rsquo;s faster than waiting for a reply.
+            <a href="tel:+442035976601">020 3597 6601</a>. It&rsquo;s faster than waiting for a reply.
           </p>
         </div>
         <div className="field">
@@ -235,7 +236,7 @@ export default function ContactForm() {
           />
           <label htmlFor="cf-consent">
             I&rsquo;m happy for Cyber Protection Group to contact me about my enquiry. See our{' '}
-            <a href="#">privacy policy</a>.
+            <Link href="/privacy-policy/">privacy policy</Link>.
           </label>
         </div>
         <p className="field__error" id="cf-consent-err" hidden={!invalid['cf-consent']}>

@@ -9,8 +9,8 @@
    The video file itself carries the focus pull (0.6-2.1s) and the slow-down to a still (3.5-4.6s),
    so both are smooth everywhere and cost the browser nothing. */
 
-import { useEffect, useRef, useState } from 'react';
-import { INTRO_DONE, introIsOn } from '@/lib/intro';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { INTRO_DONE, introIsOn, introWanted } from '@/lib/intro';
 
 /* one sentence, shown as a headline and a line beneath it */
 const HEADING = ['Shield Your Business', 'from Cyber Threats with Real-Time, Robust Protection.'];
@@ -18,11 +18,11 @@ const FIRST_LINE_WORDS = HEADING[0].split(' ').length;
 
 /* milliseconds from the moment the video starts */
 const T = {
-  logo: 600,
-  heading: 1700,
+  logo: 1200,
+  heading: 2700,
   still: 4600, // the video has come to rest
-  open: 5600, // the still has held for 1s: the screens part
-  openFor: 2500, // = --open-for in intro.css
+  open: 6800, // the still has held for 2.2s: the screens part
+  openFor: 3200, // = --open-for in intro.css
   skipFor: 1200, // pressed Skip: the same, but quick (= its --open-for)
 };
 /* if the video hasn't started by now (slow line, autoplay blocked), carry on over the poster */
@@ -92,6 +92,11 @@ export default function SiteIntro() {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const leaveRef = useRef<() => void>(() => {});
+
+  // arrived at Home from another page (header logo, Home link, back button): cover it before it paints
+  useLayoutEffect(() => {
+    if (!introIsOn() && introWanted()) document.documentElement.classList.add('intro-on');
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;

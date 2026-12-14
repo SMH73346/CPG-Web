@@ -42,8 +42,8 @@ export default function NotFound() {
                 <p>
                   Got here from a link in an email you weren’t expecting? That’s worth a second look. Call our
                   24-hour helpline on{' '}
-                  <a className="text-link" href="tel:+442081545600">
-                    0208 154 5600
+                  <a className="text-link" href="tel:+442035976601">
+                    020 3597 6601
                   </a>
                   .
                 </p>

@@ -66,8 +66,8 @@ export default function Footer() {
           <div className="footer__col footer__sos">
             <h2 className="footer__title">Been hacked?</h2>
             <p>24-hour emergency helpline. Free advice to get you out of trouble.</p>
-            <a className="footer__sos-phone" href="tel:+442081545600">
-              0208 154 5600
+            <a className="footer__sos-phone" href="tel:+442035976601">
+              020 3597 6601
             </a>
           </div>
         </div>
@@ -75,9 +75,9 @@ export default function Footer() {
         <div className="footer__bottom">
           <span>&copy; 2026 Cyber Protection Group</span>
           <nav aria-label="Legal">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#">Cookies</a>
+            <Link href="/privacy-policy/">Privacy Policy</Link>
+            <Link href="/terms-of-service/">Terms of Service</Link>
+            <Link href="/cookies/">Cookies</Link>
             <a href="#">Accessibility</a>
           </nav>
         </div>

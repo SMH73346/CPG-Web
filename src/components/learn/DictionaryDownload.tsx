@@ -5,6 +5,7 @@
    [CONFIRM: where the details go (email inbox / CRM); nothing is sent yet]
    [CONFIRM: the real dictionary PDF; public/downloads/cpg-cyber-dictionary.pdf is a stand-in] */
 
+import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { CloseIcon } from '../site/icons';
 
@@ -134,6 +135,9 @@ export default function DictionaryDownload() {
               >
                 Submit
               </button>
+              <p className="sheet__small">
+                We&rsquo;ll use your details as our <Link href="/privacy-policy/">Privacy Policy</Link> explains.
+              </p>
             </form>
           ) : (
             <div className="dl-done" role="status">
