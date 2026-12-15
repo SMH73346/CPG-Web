@@ -22,7 +22,7 @@ export default function Footer() {
             <ul className="footer__contact">
               <li>
                 <PinIcon />
-                <span>85 Great Portland Street, First Floor, London W1W 7LT</span>
+                <span>167-169 Great Portland Street, 5th Floor, London W1W 5PF</span>
               </li>
               <li>
                 <MailIcon />

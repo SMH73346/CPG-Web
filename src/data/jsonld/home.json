@@ -13,9 +13,9 @@
   "telephone": "+44 20 3597 6601",
   "address": {
    "@type": "PostalAddress",
-   "streetAddress": "85 Great Portland Street, First Floor",
+   "streetAddress": "167-169 Great Portland Street, 5th Floor",
    "addressLocality": "London",
-   "postalCode": "W1W 7LT",
+   "postalCode": "W1W 5PF",
    "addressCountry": "GB"
   },
   "areaServed": "GB",

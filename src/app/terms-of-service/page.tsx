@@ -21,7 +21,7 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>
           This website is run by {LEGAL.name} (“CPG”, “we”, “us”), a company registered in England and Wales with
-          company number {LEGAL.number}. Our registered office and trading office is {LEGAL.registeredOffice}. Our VAT
+          company number {LEGAL.number}. Our registered office is {LEGAL.registeredOffice}, and our trading office is {LEGAL.office}. Our VAT
           number is {LEGAL.vat}.
         </p>
         <p>
@@ -287,6 +287,7 @@ export default function TermsOfServicePage() {
         'English law applies, and your legal rights as a consumer are never affected.',
       ]}
       sections={SECTIONS}
+      updated="15 December 2026"
     />
   );
 }

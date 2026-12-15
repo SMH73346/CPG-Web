@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import LegalPage, { Confirm, type LegalSection } from '@/components/legal/LegalPage';
+import LegalPage, { type LegalSection } from '@/components/legal/LegalPage';
 import { LEGAL } from '@/data/legal';
 import { pageMetadata } from '@/data/metadata';
 
@@ -19,13 +19,12 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>
           This website is run by {LEGAL.name} (“CPG”, “we”, “us”), a company registered in England and Wales with
-          company number {LEGAL.number}. Our registered office is {LEGAL.registeredOffice}, and our office is at{' '}
+          company number {LEGAL.number}. Our registered office is {LEGAL.registeredOffice}, and our trading office is at{' '}
           {LEGAL.office}.
         </p>
         <p>
           We decide how and why your personal information is used, which makes us its “controller” under UK data
-          protection law. We are registered with the Information Commissioner’s Office (ICO), registration number{' '}
-          <Confirm>ICO registration number</Confirm>.
+          protection law. We are registered with the Information Commissioner’s Office (ICO), registration number ZB534659.
         </p>
         <p>
           Questions about this policy or your information? Email {mail}, call{' '}
@@ -194,16 +193,13 @@ const SECTIONS: LegalSection[] = [
             <strong>Our website host</strong>, Cloudflare, which delivers this site and protects it from attacks.
           </li>
           <li>
-            <strong>Our email and forms provider</strong>, which receives the messages you send through our website:{' '}
-            <Confirm>name of the email, forms or customer-records provider</Confirm>.
+            <strong>Our email and forms provider</strong>, which receives the messages you send through our website: GoDaddy.
           </li>
           <li>
-            <strong>Our payment provider</strong>, which takes card payments for the course:{' '}
-            <Confirm>name of the payment provider</Confirm>.
+            <strong>Our payment provider</strong>, which takes card payments for the course: Stripe.
           </li>
           <li>
-            <strong>The Elephant Training Management system</strong>, which we use to run the online course:{' '}
-            <Confirm>who operates Elephant, and its role</Confirm>.
+            <strong>The Elephant Training Management system</strong>, which we use to run the online course: operated by Ghost Digital &amp; Data Ltd.
           </li>
           <li>
             <strong>Professional advisers</strong>, such as our accountants, lawyers and insurers.
@@ -230,8 +226,7 @@ const SECTIONS: LegalSection[] = [
       <p>
         Some of our providers, including Cloudflare, may handle your information outside the UK. When they do, we
         make sure it stays protected: either the UK government has recognised that country’s protection as adequate,
-        or the provider has signed the UK’s approved data transfer terms. You can ask us for details.{' '}
-        <Confirm>which providers transfer data abroad, and how</Confirm>
+        or the provider has signed the UK’s approved data transfer terms. You can ask us for details.
       </p>
     ),
   },
@@ -243,14 +238,14 @@ const SECTIONS: LegalSection[] = [
         <p>We keep your information only for as long as we need it:</p>
         <ul>
           <li>
-            <strong>Enquiries</strong> that don’t lead to anything: <Confirm>e.g. 2 years after we last hear from you</Confirm>.
+            <strong>Enquiries</strong> that don’t lead to anything are kept for 2 years.
           </li>
           <li>
             <strong>Emails you’ve signed up for:</strong> until you unsubscribe. We then keep your email address on a
             “do not contact” list, so we don’t email you by mistake.
           </li>
           <li>
-            <strong>Course and certificate records:</strong> <Confirm>e.g. 6 years, so we can confirm a certificate is genuine</Confirm>.
+            <strong>Course and certificate records:</strong> we archive the course and keep records for 6 years.
           </li>
           <li>
             <strong>Invoices and accounting records:</strong> as long as the law requires, usually six years.
@@ -259,7 +254,7 @@ const SECTIONS: LegalSection[] = [
             <strong>Website security logs:</strong> a short time, as set by our hosting provider.
           </li>
         </ul>
-        <p>After that, we delete it or make it anonymous.</p>
+        <p>After that, we delete them or anonymise them.</p>
       </>
     ),
   },
@@ -384,6 +379,7 @@ export default function PrivacyPolicyPage() {
         </>,
       ]}
       sections={SECTIONS}
+      updated="15 December 2026"
     />
   );
 }

@@ -61,15 +61,15 @@ export default function ContactPage() {
                   <PinIcon />
                   <span className="ways__label">Address</span>
                   <address>
-                    85 Great Portland Street
+                    167-169 Great Portland Street
                     <br />
-                    First Floor
+                    5th Floor
                     <br />
-                    London W1W 7LT
+                    London W1W 5PF
                   </address>
                   <a
                     className="ways__small ways__map"
-                    href="https://www.google.com/maps/search/?api=1&query=85+Great+Portland+Street+London+W1W+7LT"
+                    href="https://www.google.com/maps/search/?api=1&query=167-169+Great+Portland+Street+London+W1W+5PF"
                     target="_blank"
                     rel="noopener"
                   >
