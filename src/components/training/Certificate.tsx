@@ -31,7 +31,7 @@ export default function Certificate() {
       <svg
         viewBox="0 0 420 594"
         role="img"
-        aria-label="Cyber Protection Group Accreditation certificate: (Name) has successfully passed the (Course name) on the (Date). Signed by Matthew Bell, CEO Cyber Protection Group"
+        aria-label="Cyber Protection Group Accreditation certificate: Mark Smith has successfully passed the Cybersecurity & Infosec course on 1 December 2026. Signed by Matthew Bell, CEO Cyber Protection Group"
       >
         <defs>
           <Waves id="cert-h" />
@@ -58,16 +58,16 @@ export default function Certificate() {
         </text>
 
         <text x="210" y="266" className="cert__name">
-          (Name)
+          Mark Smith
         </text>
         <text x="210" y="309" className="cert__text">
           has successfully passed the
         </text>
         <text x="210" y="352" className="cert__name">
-          (Course name)
+          Cybersecurity &amp; Infosec
         </text>
         <text x="210" y="395" className="cert__text">
-          On the (Date)
+          On 1 December 2026
         </text>
 
         <path d={SIGNATURE} transform="translate(64 498)" className="cert__sign" />
