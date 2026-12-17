@@ -42,7 +42,15 @@ export default function RevealText({ parts, label }: { parts: RevealPart[]; labe
       <span className="visually-hidden">{label}</span>
       <span ref={ref} className="reveal-text" aria-hidden="true">
         {parts.map((part, pi) => {
-          if ('br' in part) return <br key={pi} className="br-md" />;
+          // the space (in the previous part's font) keeps the words apart on phones, where the break is hidden;
+          // desktop drops it at the line end
+          if ('br' in part)
+            return (
+              <Fragment key={pi}>
+                <span className={(parts[pi - 1] as { className?: string } | undefined)?.className}> </span>
+                <br className="br-md" />
+              </Fragment>
+            );
           if (part.instant) {
             return (
               <span key={pi} className={part.className}>
