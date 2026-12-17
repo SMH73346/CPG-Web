@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import MemberDialogs from '@/components/about/MemberDialogs';
 import TeamDrift from '@/components/about/TeamDrift';
-import CtaBand from '@/components/site/CtaBand';
 import DialogBackdrop from '@/components/site/DialogBackdrop';
 import SiteShell from '@/components/site/SiteShell';
 import JSONLD from '@/data/jsonld/who-we-are.json';
@@ -78,7 +77,7 @@ export default function WhoWeArePage() {
         {/* "The whole team" section removed (client, Dec 2026). To bring it back, add a section
             with <TeamGrid /> from '@/components/about/TeamGrid'. */}
 
-        <CtaBand />
+        {/* Closing "So, please talk to us now." card removed (client, Dec 2026). To bring it back: <CtaBand /> from '@/components/site/CtaBand'. */}
       </main>
     </SiteShell>
   );

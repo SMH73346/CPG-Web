@@ -13,7 +13,7 @@ export default function Footer() {
               Turning cyber-speak
             </span>
           </span>{' '}
-          into plain English.
+          <span className="footer__plain">into plain English.</span>
         </p>
 
         <div className="footer__grid" data-stagger="90">

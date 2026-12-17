@@ -3,7 +3,6 @@ import ServiceDirectory from '@/components/sell/ServiceDirectory';
 import { ServiceProvider } from '@/components/sell/ServiceContext';
 import ServiceDrift from '@/components/sell/ServiceDrift';
 import ServiceModal from '@/components/sell/ServiceModal';
-import CtaBand from '@/components/site/CtaBand';
 import DialogBackdrop from '@/components/site/DialogBackdrop';
 import SiteShell from '@/components/site/SiteShell';
 import JSONLD from '@/data/jsonld/sell.json';
@@ -80,7 +79,7 @@ export default function WhatWeSellPage() {
             </div>
           </section>
 
-          <CtaBand />
+          {/* Closing "So, please talk to us now." card removed (client, Dec 2026). To bring it back: <CtaBand /> from '@/components/site/CtaBand'. */}
         </main>
       </SiteShell>
     </ServiceProvider>
