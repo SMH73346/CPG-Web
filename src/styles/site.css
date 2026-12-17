@@ -4831,3 +4831,93 @@ a.compare__tier {
       0 0 44px 12px rgba(255, 225, 77, 0.7);
   }
 }
+
+/* ---- Who we are: chips drift down ruled columns, top to bottom (client choice, Dec 2026) ----
+   5 columns on desktop, 3 on tablets, 2 on phones; each chip carries its column, speed and phase
+   for all three (fallSlot in lib/drift.ts). With reduced motion: the still cloud above. */
+@media (prefers-reduced-motion: no-preference) {
+  .stage--fall .drift {
+    --cols: 5;
+    container-type: size;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  .stage--fall .drift::before {
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        transparent calc(50% - 0.5px),
+        var(--navy-line) calc(50% - 0.5px),
+        var(--navy-line) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      )
+      0 0 / calc(100% / var(--cols)) 100%;
+  }
+
+  .stage--fall .card-chip {
+    --col: var(--c5);
+    --dur: var(--d5);
+    --phase: var(--p5);
+    top: 0;
+    left: calc((var(--col) + 0.5) * 100% / var(--cols));
+    translate: -50% 0;
+    /* max-content: a chip near the edge keeps its natural width instead of squeezing */
+    width: max-content;
+    max-width: calc(100cqw / var(--cols) - 16px);
+    white-space: normal;
+    animation-name: fall;
+  }
+
+  @media (max-width: 1099px) {
+    .stage--fall .drift {
+      --cols: 3;
+    }
+
+    .stage--fall .card-chip {
+      --col: var(--c3);
+      --dur: var(--d3);
+      --phase: var(--p3);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .stage--fall .drift {
+      --cols: 2;
+    }
+
+    .stage--fall .card-chip {
+      --col: var(--c2);
+      --dur: var(--d2);
+      --phase: var(--p2);
+      gap: 8px;
+      padding-right: 12px;
+    }
+
+    /* phones: the columns need more height than one screen gives, so the stage grows to fit */
+    .stage--fall .stage__screen {
+      height: auto;
+      max-height: none;
+    }
+
+    .stage--fall .drift {
+      flex: none;
+      height: 480px;
+    }
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  6%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100cqh);
+    opacity: 0;
+  }
+}

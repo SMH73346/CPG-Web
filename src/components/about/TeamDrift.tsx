@@ -1,9 +1,10 @@
 'use client';
 
-/* About stage: the team as drifting chips (5 ruled lines x 2); click one for that person's profile. */
+/* Who we are stage: the team as chips drifting down ruled columns, top to bottom (client choice, Dec 2026);
+   click one for that person's profile. Column layout: fallSlot() in lib/drift.ts, looks: .stage--fall in site.css. */
 
 import { TEAM, TEAM_CHIPS } from '@/data/team';
-import { driftSlot } from '@/lib/drift';
+import { fallSlot } from '@/lib/drift';
 import DriftStage from '../jargon/DriftStage';
 import { openDialog } from '../site/DialogBackdrop';
 import RevealText, { type RevealPart } from '../site/RevealText';
@@ -29,6 +30,7 @@ export default function TeamDrift({ intro }: { intro?: React.ReactNode }) {
   return (
     <DriftStage
       variant="cards"
+      fall
       intro={intro}
       rows={ROWS}
       fieldLabel="Our team: select a person to see who they are and what they do"
@@ -37,13 +39,12 @@ export default function TeamDrift({ intro }: { intro?: React.ReactNode }) {
     >
       {TEAM_CHIPS.map(({ id }, i) => {
         const m = TEAM[id];
-        const d = driftSlot(i, ROWS, 2, 58);
+        const d = fallSlot(i, TEAM_CHIPS.length);
         return (
           <button
             key={id}
             className={`card-chip card-chip--${d.depth} card-chip--toned card-chip--${TONES[i % ROWS]}`}
             type="button"
-            data-slot={d.slot}
             style={d.style}
             aria-haspopup="dialog"
             onClick={() => openDialog(`tm-${id}`)}

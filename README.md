@@ -38,7 +38,7 @@ Old links such as `/about/index.html` redirect to the new URLs (`next.config.ts`
 
 - **Styles:** `src/styles/site.css`, one stylesheet with tokens first, then components.
 - **The stage (drifting chips):** `src/components/jargon/DriftStage.tsx` (heading, pause button, ruled field)
-  and `src/lib/drift.ts` (row, speed, phase and depth for each chip). Used by `JargonHero` (Home),
+  and `src/lib/drift.ts` (row, speed, phase and depth for each chip; `fallSlot` for Who we are, where the chips drift down columns, top to bottom). Used by `JargonHero` (Home),
   `ServiceDrift` (What we sell) and `TeamDrift` (About). Chips pause on hover or focus, the Pause button stops
   them all, and with reduced motion they become a still cloud.
 - **The translation pop-up:** `src/components/jargon/ChipModal.tsx` (dictionary entry, scramble, highlighter).

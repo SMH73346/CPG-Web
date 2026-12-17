@@ -35,3 +35,21 @@ export function driftSlot(i: number, rows: number, perRow: number, base = 60): D
     slot,
   };
 }
+
+/* ---------- Who we are: chips fall down columns, top to bottom (client choice, Dec 2026) ----------
+   Each chip gets a column, speed and phase for three layouts at once (5 columns on desktop,
+   3 on tablets, 2 on phones); site.css picks the set for the screen width.
+   Chips in one column share a speed and are spaced evenly by phase, so they never collide. */
+export function fallSlot(i: number, n: number, base = 24): { style: CSSProperties; depth: Depth } {
+  const style: Record<string, string | number> = {};
+  for (const cols of [5, 3, 2]) {
+    const col = i % cols;
+    const inCol = Math.ceil((n - col) / cols);
+    const k = Math.floor(i / cols);
+    const speed = [1, 0.84, 0.93, 0.78, 0.9][col % 5];
+    style[`--c${cols}`] = col;
+    style[`--d${cols}`] = `${Math.round(base * speed * 10) / 10}s`;
+    style[`--p${cols}`] = ((k / inCol + col * 0.23) % 1).toFixed(3);
+  }
+  return { style: style as CSSProperties, depth: DEPTHS[i % 3] };
+}
