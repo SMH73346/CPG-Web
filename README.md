@@ -22,6 +22,8 @@ npm start        # serve the production build
 | `/about/` | `src/app/about/page.tsx`: team stage, who we are, the group, partners, team grid |
 | `/contact/` | `src/app/contact/page.tsx`: ways to reach us, helpline card, enquiry form |
 | `/packages/bronze/`, `/silver/`, `/gold/` | `src/app/packages/[tier]/page.tsx`: summary, price, what's included, comparison |
+| `/mobile-protection/` | `src/app/mobile-protection/page.tsx`: Mrs Smith's stolen details falling down the stage (`HackedDrift`, data in `src/data/mrs-smith.ts`), pop-ups, Lorem Ipsum body |
+| `/data-protection-policy/` | `src/app/data-protection-policy/page.tsx`: GDPR policy for client data (uses `LegalPage`) |
 
 Old links such as `/about/index.html` redirect to the new URLs (`next.config.ts`).
 

@@ -76,5 +76,20 @@
     "canonical": "https://www.cyberprotection.co.uk/cookies/",
     "ogTitle": "Cookies | Cyber Protection Group",
     "ogDescription": "What our website stores in your browser, and why."
+  },
+  "data-protection": {
+    "title": "Data Protection Policy (GDPR) | Cyber Protection Group",
+    "description": "How Cyber Protection Group looks after the personal information it holds about clients and their staff under UK GDPR: our role, security, sharing, retention, breaches and your rights.",
+    "canonical": "https://www.cyberprotection.co.uk/data-protection-policy/",
+    "ogTitle": "Data Protection Policy | Cyber Protection Group",
+    "ogDescription": "How we look after the personal information we hold, in plain English."
+  },
+  "mobile": {
+    "title": "Mobile phone protection | Cyber Protection Group",
+    "description": "Good morning, Mrs Smith. Your mobile phone has been well and truly hacked. See what a hacker can take from your phone, and talk to Cyber Protection Group about protecting it.",
+    "canonical": "https://www.cyberprotection.co.uk/mobile-protection/",
+    "ogTitle": "Mobile phone protection | Cyber Protection Group",
+    "ogDescription": "Good morning, Mrs Smith. Your mobile phone has been well and truly hacked. Here’s how we stop that happening to you.",
+    "twitter": "summary_large_image"
   }
 }

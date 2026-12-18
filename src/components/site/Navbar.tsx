@@ -8,14 +8,15 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { PhoneIcon } from './icons';
 
-export type NavKey = 'home' | 'packages' | 'training' | 'sell' | 'team' | 'contact';
+export type NavKey = 'home' | 'packages' | 'training' | 'sell' | 'team' | 'mobile' | 'contact';
 
-/* Order and labels from the client's change list (Dec 2026). */
+/* Order and labels from the client's change list (Dec 2026); Mobile protection added 18 Dec 2026. */
 const LINKS: { key: NavKey; href: string; label: string }[] = [
   { key: 'sell', href: '/what-we-sell/', label: 'What we sell' },
   { key: 'team', href: '/who-we-are/', label: 'Who we are' },
   { key: 'packages', href: '/#packages', label: 'Cyber packages' },
   { key: 'training', href: '/cyber-training/', label: 'Cyber training' },
+  { key: 'mobile', href: '/mobile-protection/', label: 'Mobile protection' },
   { key: 'contact', href: '/contact/', label: 'Contact us' },
 ];
 

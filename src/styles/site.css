@@ -619,7 +619,40 @@ button {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-@media (max-width: 1000px) {
+/* six menu links since Mobile protection was added (18 Dec 2026): labels stay on one line,
+   the spacing tightens on smaller laptops, and the menu folds into the button below 1180px (was 1000px) */
+.nav__links a,
+.nav__drop-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 1380px) {
+  .nav__inner {
+    gap: 18px;
+  }
+
+  .nav__links {
+    gap: 0;
+  }
+
+  .nav__links a {
+    padding-inline: 10px;
+  }
+
+  .nav__drop-btn {
+    padding-inline: 10px 6px;
+  }
+}
+
+@media (min-width: 1181px) {
+  /* no room for six links and the number: it stays in the red helpline bar right above, and comes back
+     beside the menu button below 1180px */
+  .nav__right > .nav__sos {
+    display: none;
+  }
+}
+
+@media (max-width: 1180px) {
   .nav__toggle {
     display: grid;
   }

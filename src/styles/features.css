@@ -1,0 +1,290 @@
+/* ============================================================
+   MOBILE PHONE PROTECTION. Tokens come from site.css.
+   The hero is the shared drifting stage (.stage--fall, as on Who we are).
+   ============================================================ */
+
+/* ---- the headline (v1 and v2): blue cyber-speak, then WELL AND TRULY HACKED. in white, like Home ---- */
+.stage__title--hacked .plain {
+  font-weight: 800;
+}
+
+/* ============================================================
+   v2 ONLY: this page's own animation, used nowhere else on the site
+   1. "WELL AND TRULY HACKED." glitches every few seconds: red and blue copies tear sideways
+   2. a red interception line sweeps down the stage, "copying" Mrs Smith's details as it passes
+   Both stop for reduced motion; the scan also stops with the stage's Pause button.
+   ============================================================ */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .glitch::before {
+    color: var(--alarm-bright);
+    animation: glitch-a 4.2s steps(1) infinite;
+  }
+
+  .glitch::after {
+    color: var(--sky);
+    animation: glitch-b 4.2s steps(1) infinite;
+  }
+
+  .glitch {
+    animation: glitch-shake 4.2s steps(1) infinite;
+  }
+}
+
+@keyframes glitch-a {
+  0%, 86%, 100% { opacity: 0; transform: none; clip-path: none; }
+  87% { opacity: 1; transform: translate(-6px, -2px); clip-path: inset(8% 0 62% 0); }
+  89% { opacity: 1; transform: translate(5px, 1px); clip-path: inset(55% 0 18% 0); }
+  91% { opacity: 1; transform: translate(-3px, 0); clip-path: inset(30% 0 40% 0); }
+  93% { opacity: 1; transform: translate(7px, 2px); clip-path: inset(70% 0 4% 0); }
+  95% { opacity: 0; }
+}
+
+@keyframes glitch-b {
+  0%, 86%, 100% { opacity: 0; transform: none; clip-path: none; }
+  88% { opacity: 1; transform: translate(6px, 2px); clip-path: inset(62% 0 10% 0); }
+  90% { opacity: 1; transform: translate(-5px, -1px); clip-path: inset(12% 0 58% 0); }
+  92% { opacity: 1; transform: translate(4px, 0); clip-path: inset(40% 0 30% 0); }
+  94% { opacity: 0; }
+}
+
+@keyframes glitch-shake {
+  0%, 86%, 96%, 100% { transform: none; }
+  87% { transform: translateX(3px) skewX(-6deg); }
+  90% { transform: translateX(-3px) skewX(4deg); }
+  93% { transform: translateX(2px); }
+}
+
+.intercept {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intercept {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 5;
+    height: 2px;
+    background: var(--alarm-bright);
+    box-shadow: 0 0 14px 2px rgba(255, 138, 128, 0.7);
+    pointer-events: none;
+    animation: intercept 7s linear infinite;
+  }
+
+  /* the red glow it leaves behind, like a scanner */
+  .intercept::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 90px;
+    background: linear-gradient(180deg, transparent, rgba(255, 138, 128, 0.14));
+  }
+
+  .intercept__label {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(255, 138, 128, 0.16);
+    color: var(--alarm-bright);
+    font: 600 0.72rem/1.4 var(--f-speak);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .drift.is-paused .intercept {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes intercept {
+  0% { transform: translateY(-4px); opacity: 0; }
+  6% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(calc(100cqh + 4px)); opacity: 0; }
+}
+
+/* Mrs Smith's chips: the values are long (passwords, account numbers), so they may wrap and stay readable */
+.card-chip--leak {
+  border-radius: 22px;
+}
+
+.card-chip--leak .card-chip__text strong {
+  font-size: 0.95rem;
+}
+
+.card-chip--leak .card-chip__text span {
+  font-family: var(--f-speak);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.card-chip--leak .avatar svg {
+  width: 56%;
+  height: 56%;
+}
+
+/* phones: two columns, each detail once, and a taller field so the long chips don't touch */
+@media (max-width: 640px) {
+  .card-chip--dup {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .page-mobile .stage--fall .drift {
+      height: 680px;
+    }
+  }
+}
+
+/* the pop-up: the stolen value in the cyber-speak voice */
+.sheet--leak .avatar svg {
+  width: 50%;
+  height: 50%;
+}
+
+.leak-value {
+  font-family: var(--f-speak);
+  font-weight: 500;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+
+/* ---- phone icons ---- */
+.phone-inline {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0 0.05em;
+  vertical-align: -0.17em;
+  color: var(--blue);
+}
+
+.stage .phone-inline {
+  color: var(--marker);
+}
+
+.ficon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--navy-900);
+  color: var(--marker);
+}
+
+.ficon svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* ---- cards ---- */
+.fcards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.fcards--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fcard {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 26px;
+  border-radius: var(--r-md);
+  background: var(--white);
+  box-shadow: var(--shadow-1);
+}
+
+.fcard .ficon {
+  margin-bottom: 6px;
+}
+
+.fcard__title {
+  font: 650 1.2rem/1.25 var(--f-display);
+  letter-spacing: -0.01em;
+}
+
+.fcard p,
+.flist__item p {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  line-height: 1.55;
+}
+
+.fcta {
+  margin-top: clamp(32px, 4vw, 48px);
+  text-align: center;
+}
+
+/* ---- brochure phones beside a list ---- */
+.fsplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+
+.fsplit__media img {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  filter: drop-shadow(0 30px 40px rgba(10, 26, 63, 0.25));
+}
+
+.flist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 22px;
+}
+
+.flist__item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.flist__item .ficon {
+  width: 46px;
+  height: 46px;
+}
+
+.flist__title {
+  margin-bottom: 4px;
+  font: 650 1.15rem/1.25 var(--f-display);
+}
+
+@media (max-width: 900px) {
+  .fsplit,
+  .fcards--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

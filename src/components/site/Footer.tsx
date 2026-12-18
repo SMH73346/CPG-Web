@@ -52,6 +52,9 @@ export default function Footer() {
                 <Link href="/cyber-training/">Cyber training</Link>
               </li>
               <li>
+                <Link href="/mobile-protection/">Mobile protection</Link>
+              </li>
+              <li>
                 <Link href="/contact/">Contact us</Link>
               </li>
             </ul>
@@ -76,6 +79,7 @@ export default function Footer() {
           <span>&copy; 2026 Cyber Protection Group</span>
           <nav aria-label="Legal">
             <Link href="/privacy-policy/">Privacy Policy</Link>
+            <Link href="/data-protection-policy/">Data Protection Policy</Link>
             <Link href="/terms-of-service/">Terms of Service</Link>
             <Link href="/cookies/">Cookies</Link>
             <a href="#">Accessibility</a>

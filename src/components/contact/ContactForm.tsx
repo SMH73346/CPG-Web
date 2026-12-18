@@ -13,6 +13,7 @@ const SERVICES: { value: string; label: string }[] = [
   { value: 'bronze', label: 'Bronze Package' },
   { value: 'silver', label: 'Silver Package' },
   { value: 'gold', label: 'Gold Package' },
+  { value: 'mobile-protection', label: 'Mobile phone protection' },
   { value: 'cyber-essentials', label: 'Cyber Essentials' },
   { value: 'cyber-essentials-plus', label: 'Cyber Essentials Plus' },
   { value: 'cyber-infosec-training', label: 'Cyber and Infosec Training' },
