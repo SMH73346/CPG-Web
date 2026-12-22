@@ -25,7 +25,7 @@ export const TEAM: TeamMember[] = [
     company: 'Cyber Protection Group',
     tone: 1,
     photo: '/images/team/matthew-bell.webp',
-    bio: 'Matthew anticipated the need for cyber protection two years ago while running a successful IT business, and so founded “The Cyber Protection Group”, which would also include IT but be first to market with products to protect against AI intruders. His IT business, now under the CPG umbrella, reflects 40 years of experience in the computer industry.',
+    bio: 'Matthew anticipated the need for cyber protection two years ago while running a successful IT business. So “The Cyber Protection Group” was created. This more modern approach also includes the IT business, but we wanted to be first to market with products to protect against AI intruders. The CPG umbrella reflects his 40 years of experience in the computer industry.',
     topics: ['Cyber protection', 'AI intruders', 'IT for your business'],
   },
   {
