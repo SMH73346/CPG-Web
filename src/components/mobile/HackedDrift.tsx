@@ -1,84 +1,65 @@
 'use client';
 
-/* Mobile phone protection stage: Mrs Smith's stolen details as chips drifting down ruled columns, top to bottom
-   (same stage as Who we are); click one to see how the hacker got it. */
+/* Mobile phone protection stage (client, 21 Dec 2026): Mrs Smith's stolen details make a staircase, top left to
+   bottom right, one chip per column, each a step lower. On load they arrive from the top one by one
+   (Name, Address, Postcode ...), and the heading below appears only once the last one has landed.
+   Each chip slides down smoothly (yellow), and a red scan line sweeps down the stage.
+   Click a chip to see how the hacker got it. */
 
-import { LEAKS, LEAK_CHIPS } from '@/data/mrs-smith';
-import { fallSlot } from '@/lib/drift';
+import { LEAKS } from '@/data/mrs-smith';
 import DriftStage from '../jargon/DriftStage';
 import { openDialog } from '../site/DialogBackdrop';
 import LeakIcon from './LeakIcon';
+import HackedHeading from './HackedHeading';
 
-const ROWS = 5;
-/* the Home chips' colourways, one per column, in the same order as Who we are */
-const TONES = ['acid', 'blue', 'magenta', 'cloud', 'blue'];
-const AVATAR_TONES = [1, 2, 3, 4, 2];
+const ROWS = 9;
+/* the Home chips' colourways, taking turns */
+const TONES = ['acid', 'blue', 'magenta', 'cloud'];
+const AVATAR_TONES = [1, 2, 3, 4];
 
-/* The heading (client, Dec 2026), the same two voices as Home: the cyber-speak half in blue mono
-   scrambles into place on load and again every few seconds; the plain-English half is white. */
-const SPEAK = 'GOOD MORNING, MRS SMITH, YOUR MOBILE PHONE HAS BEEN';
-const PLAIN = 'WELL AND TRULY HACKED.';
+/** chip i: its place in the staircase (9 columns on wide screens, 3 on tablets, 2 on phones, reading order) */
+function chipStyle(i: number) {
+  return { '--i': i, '--c3': i % 3, '--c2': i % 2 } as React.CSSProperties;
+}
 
-export default function HackedDrift({ intro, effect = false }: { intro?: React.ReactNode; effect?: boolean }) {
+/* The heading lives in HackedHeading: blue cyber-speak scrambles in, then HACKED. glitches in. */
+
+export default function HackedDrift({ intro }: { intro?: React.ReactNode }) {
   return (
     <DriftStage
       variant="cards"
-      fall
+      hang
+      className="stage--slide"
       intro={intro}
       rows={ROWS}
       fieldLabel="Mrs Smith’s stolen details: select one to see how the hacker got it"
       titleClass="stage__title--hacked"
-      speak={
-        <>
-          GOOD MORNING, MRS SMITH,
-          <br className="br-md" /> YOUR MOBILE PHONE HAS BEEN
-        </>
-      }
-      speakLabel={SPEAK}
-      speakBreak
-      plain={
-        effect ? (
-          // v2: the words glitch like a screen being taken over
-          <span className="glitch" data-text={PLAIN}>
-            {PLAIN}
-          </span>
-        ) : (
-          PLAIN
-        )
-      }
+      // the heading starts once the last chip has settled (client, 21 Dec 2026): it starts at 0.25 s + 8 × 1.44 s
+      // and is in place about 2.5 s later; the heading follows at 15 s, matching features.css
+      title={<HackedHeading waitMs={15000} />}
     >
-      {/* v2: a red scan line sweeps down the stage, "copying" whatever it passes */
-      effect && (
-        <div className="intercept" aria-hidden="true">
-          <span className="intercept__label">Copying…</span>
-        </div>
-      )}
-      {LEAK_CHIPS.map((leak, i) => {
-        const d = fallSlot(i, LEAK_CHIPS.length);
-        // phones hide the two repeats, so their two columns are spaced for the eight details alone
-        const phone = fallSlot(i, LEAKS.length).style as Record<string, string | number>;
-        const style = { ...d.style, '--c2': phone['--c2'], '--d2': phone['--d2'], '--p2': phone['--p2'] } as React.CSSProperties;
-        return (
-          <button
-            key={`${leak.id}-${i}`}
-            className={`card-chip card-chip--leak${i >= 8 ? ' card-chip--dup' : ''} card-chip--${d.depth} card-chip--toned card-chip--${TONES[i % ROWS]}`}
-            type="button"
-            style={style}
-            aria-haspopup="dialog"
-            // the repeated chips are for looks only: screen readers and keyboards meet each detail once
-            {...(i >= 8 ? { tabIndex: -1, 'aria-hidden': true } : {})}
-            onClick={() => openDialog(`leak-${leak.id}`)}
-          >
-            <span className={`avatar avatar--md avatar--tone${AVATAR_TONES[i % ROWS]}`} aria-hidden="true">
-              <LeakIcon name={leak.icon} />
-            </span>
-            <span className="card-chip__text">
-              <strong>{leak.label}</strong>
-              {leak.value && <span>{leak.value}</span>}
-            </span>
-          </button>
-        );
-      })}
+      {/* a red scan line sweeps down the stage, "copying" whatever it passes */}
+      <div className="intercept" aria-hidden="true">
+        <span className="intercept__label">Copying…</span>
+      </div>
+      {LEAKS.map((leak, i) => (
+        <button
+          key={leak.id}
+          className={`card-chip card-chip--leak card-chip--toned card-chip--${TONES[i % TONES.length]}`}
+          type="button"
+          style={chipStyle(i)}
+          aria-haspopup="dialog"
+          onClick={() => openDialog(`leak-${leak.id}`)}
+        >
+          <span className={`avatar avatar--md avatar--tone${AVATAR_TONES[i % AVATAR_TONES.length]}`} aria-hidden="true">
+            <LeakIcon name={leak.icon} />
+          </span>
+          <span className="card-chip__text">
+            <strong>{leak.text}</strong>
+            <span>{leak.tag}</span>
+          </span>
+        </button>
+      ))}
     </DriftStage>
   );
 }

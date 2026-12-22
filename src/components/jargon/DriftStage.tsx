@@ -25,6 +25,8 @@ export default function DriftStage({
   fieldLabel,
   variant,
   fall = false,
+  hang = false,
+  className,
   onIteration,
   children,
 }: {
@@ -57,6 +59,10 @@ export default function DriftStage({
   variant: 'terms' | 'cards';
   /** chips drift down columns, top to bottom, instead of along rows (Who we are) */
   fall?: boolean;
+  /** chips hang on strings at set depths and sway (Mobile protection) */
+  hang?: boolean;
+  /** extra classes on the stage section */
+  className?: string;
   onIteration?: (e: React.AnimationEvent<HTMLDivElement>) => void;
   children: ReactNode;
 }) {
@@ -101,7 +107,7 @@ export default function DriftStage({
     <section
       ref={stageRef}
       id="s1"
-      className={`stage stage--${variant}${fall ? ' stage--fall' : ''}`}
+      className={`stage stage--${variant}${fall ? ' stage--fall' : ''}${hang ? ' stage--hang' : ''}${className ? ` ${className}` : ''}`}
       aria-labelledby="s1-heading"
       onPointerMove={onPointerMove}
     >

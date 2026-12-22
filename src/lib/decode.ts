@@ -12,7 +12,9 @@ const NOISE = 'ABCDEFGHKMNPRSTVXZ0123456789';
    Now the running one is stopped (real text put back) before the next one starts. */
 const running = new WeakMap<HTMLElement, () => void>();
 
-export function decode(el: HTMLElement, duration = 700): () => void {
+/** stepMs: how often the not-yet-settled letters change (0 = every frame, the site's usual fast flicker;
+    the Mobile protection heading uses a calmer step) */
+export function decode(el: HTMLElement, duration = 700, stepMs = 0): () => void {
   running.get(el)?.();
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   const nodes: { node: Text; text: string; start: number }[] = [];
@@ -26,9 +28,15 @@ export function decode(el: HTMLElement, duration = 700): () => void {
   if (!total) return () => {};
 
   let raf = 0;
+  let lastStep = -Infinity;
   const t0 = performance.now();
   const tick = (now: number) => {
     const t = Math.min(1, (now - t0) / duration);
+    if (t < 1 && now - lastStep < stepMs) {
+      raf = requestAnimationFrame(tick);
+      return;
+    }
+    lastStep = now;
     const fixed = Math.floor(t * total);
     for (const { node, text, start } of nodes) {
       let out = '';

@@ -15,6 +15,12 @@ const PATHS: Record<Name, React.ReactNode> = {
       <path d="M6 9.5V20h12V9.5M10 20v-5h4v5" />
     </>
   ),
+  pin: (
+    <>
+      <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" />
+      <circle cx="12" cy="10" r="2.3" />
+    </>
+  ),
   cake: (
     <>
       <rect x="4" y="11" width="16" height="9" rx="2" />

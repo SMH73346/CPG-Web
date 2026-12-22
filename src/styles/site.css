@@ -737,10 +737,10 @@ button {
   position: relative;
   display: flex;
   flex-direction: column;
-  /* exactly one screen under the helpline strip and header, so the heading is always in view */
-  height: calc(100svh - var(--nav-h) - var(--helpline-h, 40px));
-  min-height: 560px;
-  max-height: 980px;
+  /* one screen under the helpline strip and header, so the heading is in view (560px to 980px tall).
+     A minimum, not a fixed height: on a short or zoomed-in screen the chips keep their room and the
+     section grows, pushing what follows down instead of the heading running over it (fixed 21 Dec 2026) */
+  min-height: clamp(560px, calc(100svh - var(--nav-h) - var(--helpline-h, 40px)), 980px);
 }
 
 .stage__head {
@@ -1144,6 +1144,7 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .stage__screen {
     height: auto;
+    min-height: 0;
     max-height: none;
   }
 
@@ -4664,71 +4665,79 @@ a.compare__tier {
 }
 
 /* ============================================================
-   404 (Dec 1): the Home stage, shorter, so the way out is in view
+   404 (simplified 21 Dec 2026): one calm, centred block on navy.
+   The error in cyber-speak, the plain-English translation, the way out.
    ============================================================ */
-@media (prefers-reduced-motion: no-preference) {
-  .page-404 .stage__screen {
-    height: clamp(400px, calc(100svh - var(--nav-h) - var(--helpline-h, 40px) - 300px), 620px);
-    min-height: 0;
-  }
-}
-
-/* tighter gap between the heading and the way out */
-.page-404 .stage__head {
-  padding-bottom: clamp(20px, 3vw, 32px);
-}
-
-.page-404 .stage__bar {
-  bottom: clamp(20px, 3vw, 32px);
-}
-
-.page-404 .hero-intro {
-  padding-top: clamp(28px, 3.5vw, 44px);
-}
-
-/* the big outlined 404 behind the chips; it re-decodes every few seconds */
-.ghost404 {
-  position: absolute;
-  inset: 0;
+.nf {
   display: grid;
   place-items: center;
-  pointer-events: none;
-  font: 700 clamp(9rem, 4rem + 22vw, 22rem) / 1 var(--f-speak);
-  letter-spacing: -0.06em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(143, 180, 255, 0.28);
-  user-select: none;
-}
-
-.ghost404 > span {
-  /* three fixed-width digits: the scramble never changes its width */
-  display: inline-block;
-  min-width: 3ch;
+  min-height: clamp(460px, calc(100svh - var(--nav-h) - var(--helpline-h, 40px)), 760px);
+  padding-block: clamp(56px, 8vw, 112px);
+  background:
+    radial-gradient(60% 70% at 50% 0%, rgba(53, 99, 230, 0.22), transparent 70%),
+    var(--navy-900);
+  color: var(--on-dark);
   text-align: center;
-  font-variant-numeric: tabular-nums;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ghost404 {
-    animation: ghost404-breathe 6s ease-in-out infinite;
-  }
-
-  @keyframes ghost404-breathe {
-    0%,
-    100% {
-      opacity: 0.75;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
+.nf__inner {
+  max-width: 60rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  /* the chips sit in a still cloud: the 404 becomes a quiet watermark behind them */
-  .ghost404 {
-    font-size: clamp(6rem, 3rem + 14vw, 12rem);
-    opacity: 0.6;
+.nf__code {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 6px 14px;
+  border: 1px solid var(--navy-line);
+  border-radius: 999px;
+  font: 500 var(--t-sm) / 1.4 var(--f-speak);
+  color: var(--sky);
+}
+
+.nf__title {
+  margin: 0;
+  font: 800 clamp(2.5rem, 1.4rem + 4.4vw, 4.5rem) / 1.02 var(--f-display);
+  letter-spacing: -0.03em;
+  color: var(--on-dark);
+  text-wrap: balance;
+}
+
+.nf__text {
+  margin: 20px auto 0;
+  max-width: 34rem;
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  color: var(--on-dark-2);
+}
+
+.nf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.nf__help {
+  margin: 40px auto 0;
+  padding-top: 24px;
+  max-width: 34rem;
+  border-top: 1px solid var(--dark-border);
+  font-size: var(--t-sm);
+  line-height: 1.6;
+  color: var(--on-dark-2);
+}
+
+/* the helpline number in the site's light blue on navy (AA) */
+.nf__help .text-link {
+  color: var(--sky);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .nf__actions .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 

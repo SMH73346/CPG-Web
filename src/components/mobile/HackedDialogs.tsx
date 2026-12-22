@@ -22,9 +22,9 @@ export default function HackedDialogs() {
               <div>
                 <p className="sheet__meta">How they got it</p>
                 <h2 className="sheet__title" id={`leak-${leak.id}-title`}>
-                  {leak.label.replace(/:$/, '')}
+                  {leak.tag}
                 </h2>
-                {leak.value && <p className="sheet__sub leak-value">{leak.value}</p>}
+                <p className="sheet__sub leak-value">{leak.text}</p>
               </div>
             </div>
             <p className="sheet__text">{leak.how}</p>

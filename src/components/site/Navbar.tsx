@@ -20,18 +20,21 @@ const LINKS: { key: NavKey; href: string; label: string }[] = [
   { key: 'contact', href: '/contact/', label: 'Contact us' },
 ];
 
-/* "Cyber packages" opens a small menu of the package pages. */
-const PACKAGE_LINKS = [
-  { href: '/packages/bronze/', label: 'Bronze (Starter)' },
-  { href: '/packages/silver/', label: 'Silver (SME)' },
-  { href: '/packages/gold/', label: 'Gold (Enterprise)' },
-];
+/* Links that open a small menu instead of going straight to a page: "Cyber packages" lists the package pages. */
+const MENUS: Partial<Record<NavKey, { href: string; label: string }[]>> = {
+  packages: [
+    { href: '/packages/bronze/', label: 'Bronze (Starter)' },
+    { href: '/packages/silver/', label: 'Silver (SME)' },
+    { href: '/packages/gold/', label: 'Gold (Enterprise)' },
+  ],
+};
 
 export default function Navbar({ active }: { active?: NavKey }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [dropOpen, setDropOpen] = useState(false);
-  const dropRef = useRef<HTMLDivElement>(null);
+  /** which menu is open, if any */
+  const [dropOpen, setDropOpen] = useState<NavKey | null>(null);
+  const dropRefs = useRef<Partial<Record<NavKey, HTMLDivElement | null>>>({});
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -40,12 +43,13 @@ export default function Navbar({ active }: { active?: NavKey }) {
       setOpen(false);
       setDropOpen((was) => {
         // hand focus back to the button that opened the menu
-        if (was) dropRef.current?.querySelector('button')?.focus();
-        return false;
+        if (was) dropRefs.current[was]?.querySelector('button')?.focus();
+        return null;
       });
     };
     const onPointerDown = (e: PointerEvent) => {
-      if (!dropRef.current?.contains(e.target as Node)) setDropOpen(false);
+      const inside = Object.values(dropRefs.current).some((el) => el?.contains(e.target as Node));
+      if (!inside) setDropOpen(null);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('keydown', onKeydown);
@@ -78,36 +82,38 @@ export default function Navbar({ active }: { active?: NavKey }) {
         </Link>
         <nav className="nav__links" id="primary-nav" aria-label="Primary">
           {LINKS.map((l, i) =>
-            l.key === 'packages' ? (
+            MENUS[l.key] ? (
               <div
                 key={l.key}
-                ref={dropRef}
-                className={`nav__drop${dropOpen ? ' is-open' : ''}`}
+                ref={(el) => {
+                  dropRefs.current[l.key] = el;
+                }}
+                className={`nav__drop${dropOpen === l.key ? ' is-open' : ''}`}
                 style={{ '--i': i } as React.CSSProperties}
                 onBlur={(e) => {
                   // close when focus leaves the menu (tabbing past it)
-                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropOpen(false);
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropOpen(null);
                 }}
               >
                 <button
                   type="button"
                   className={`nav__drop-btn${active === l.key ? ' is-active' : ''}`}
-                  aria-expanded={dropOpen}
-                  aria-controls="nav-packages"
-                  onClick={() => setDropOpen((o) => !o)}
+                  aria-expanded={dropOpen === l.key}
+                  aria-controls={`nav-${l.key}`}
+                  onClick={() => setDropOpen((o) => (o === l.key ? null : l.key))}
                 >
                   {l.label}
                   <svg className="nav__chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                     <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </button>
-                <ul className="nav__menu" id="nav-packages" hidden={!dropOpen}>
-                  {PACKAGE_LINKS.map((p) => (
+                <ul className="nav__menu" id={`nav-${l.key}`} hidden={dropOpen !== l.key}>
+                  {MENUS[l.key]!.map((p) => (
                     <li key={p.href}>
                       <Link
                         href={p.href}
                         onClick={() => {
-                          setDropOpen(false);
+                          setDropOpen(null);
                           setOpen(false);
                         }}
                       >

@@ -3,25 +3,30 @@
    The hero is the shared drifting stage (.stage--fall, as on Who we are).
    ============================================================ */
 
-/* ---- the headline (v1 and v2): blue cyber-speak, then WELL AND TRULY HACKED. in white, like Home ---- */
+/* ---- the headline : blue cyber-speak, then HACKED. in white at the end of the second line, like Home ---- */
 .stage__title--hacked .plain {
   font-weight: 800;
 }
 
-/* ============================================================
-   v2 ONLY: this page's own animation, used nowhere else on the site
-   1. "WELL AND TRULY HACKED." glitches every few seconds: red and blue copies tear sideways
-   2. a red interception line sweeps down the stage, "copying" Mrs Smith's details as it passes
-   Both stop for reduced motion; the scan also stops with the stage's Pause button.
-   ============================================================ */
-.glitch {
+/* ---- the heading cycle (HackedHeading.tsx): while the blue lines scramble in,
+   HACKED. is hidden (it keeps its space, so nothing jumps); then it glitches in:
+   red and blue copies tear sideways for a moment and settle ---- */
+.hacked-line {
   position: relative;
   display: inline-block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .glitch::before,
-  .glitch::after {
+  .hacked-line {
+    transition: opacity 0.12s;
+  }
+
+  .hacked-line.is-hidden {
+    opacity: 0;
+  }
+
+  .hacked-line::before,
+  .hacked-line::after {
     content: attr(data-text);
     position: absolute;
     inset: 0;
@@ -29,45 +34,49 @@
     pointer-events: none;
   }
 
-  .glitch::before {
+  .hacked-line.is-glitch {
+    animation: glitch-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hacked-line.is-glitch::before {
     color: var(--alarm-bright);
-    animation: glitch-a 4.2s steps(1) infinite;
+    animation: ghost-a 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .glitch::after {
+  .hacked-line.is-glitch::after {
     color: var(--sky);
-    animation: glitch-b 4.2s steps(1) infinite;
-  }
-
-  .glitch {
-    animation: glitch-shake 4.2s steps(1) infinite;
+    animation: ghost-b 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 
-@keyframes glitch-a {
-  0%, 86%, 100% { opacity: 0; transform: none; clip-path: none; }
-  87% { opacity: 1; transform: translate(-6px, -2px); clip-path: inset(8% 0 62% 0); }
-  89% { opacity: 1; transform: translate(5px, 1px); clip-path: inset(55% 0 18% 0); }
-  91% { opacity: 1; transform: translate(-3px, 0); clip-path: inset(30% 0 40% 0); }
-  93% { opacity: 1; transform: translate(7px, 2px); clip-path: inset(70% 0 4% 0); }
-  95% { opacity: 0; }
+/* the word comes into focus, while a red and a blue copy slide in from either side and merge into it */
+@keyframes glitch-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.12em);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
 }
 
-@keyframes glitch-b {
-  0%, 86%, 100% { opacity: 0; transform: none; clip-path: none; }
-  88% { opacity: 1; transform: translate(6px, 2px); clip-path: inset(62% 0 10% 0); }
-  90% { opacity: 1; transform: translate(-5px, -1px); clip-path: inset(12% 0 58% 0); }
-  92% { opacity: 1; transform: translate(4px, 0); clip-path: inset(40% 0 30% 0); }
-  94% { opacity: 0; }
+@keyframes ghost-a {
+  0% { opacity: 0; transform: translateX(-14px); }
+  25% { opacity: 0.75; }
+  100% { opacity: 0; transform: none; }
 }
 
-@keyframes glitch-shake {
-  0%, 86%, 96%, 100% { transform: none; }
-  87% { transform: translateX(3px) skewX(-6deg); }
-  90% { transform: translateX(-3px) skewX(4deg); }
-  93% { transform: translateX(2px); }
+@keyframes ghost-b {
+  0% { opacity: 0; transform: translateX(14px); }
+  25% { opacity: 0.75; }
+  100% { opacity: 0; transform: none; }
 }
 
+/* ---- a red interception line sweeps down the stage, "copying" Mrs Smith's details as it
+   passes. Stops for reduced motion and with the stage's Pause button. ---- */
 .intercept {
   display: none;
 }
@@ -123,19 +132,28 @@
   100% { transform: translateY(calc(100cqh + 4px)); opacity: 0; }
 }
 
-/* Mrs Smith's chips: the values are long (passwords, account numbers), so they may wrap and stay readable */
+/* ============================================================
+   Mrs Smith's chips (client, 21 Dec 2026): a staircase, top left to bottom right, one chip per column on
+   wide screens (3 columns on tablets, 2 on phones, in reading order), each chip a step lower. The steps are
+   spread over the whole field so every chip fits, whatever the screen height.
+   On load the chips arrive from the top one by one, Name first; HackedHeading shows the heading
+   only once the last chip has landed (DROP_* timings there match the ones here).
+   Each chip slides down smoothly (.stage--slide).
+   The stolen detail is big, its heading small underneath. Reduced motion: no arrival, a still cloud.
+   ============================================================ */
 .card-chip--leak {
   border-radius: 22px;
 }
 
 .card-chip--leak .card-chip__text strong {
-  font-size: 0.95rem;
+  font: 650 1.05rem/1.2 var(--f-display);
+  overflow-wrap: anywhere;
 }
 
 .card-chip--leak .card-chip__text span {
-  font-family: var(--f-speak);
-  font-size: 0.75rem;
-  overflow-wrap: anywhere;
+  font: 600 0.7rem/1.3 var(--f-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .card-chip--leak .avatar svg {
@@ -143,16 +161,156 @@
   height: 56%;
 }
 
-/* phones: two columns, each detail once, and a taller field so the long chips don't touch */
-@media (max-width: 640px) {
-  .card-chip--dup {
-    display: none;
+@media (prefers-reduced-motion: no-preference) {
+  .stage--hang .drift {
+    --cols: 9;
+    --hang-inset: 120px;
+    /* room kept above the first chip and below the last, so both are whole */
+    --edge: 34px;
+    container-type: size;
+    /* the chips take whatever height is left above the heading; on a short or zoomed-in screen they keep
+       at least 460px and the section grows instead, pushing the intro down */
+    min-height: 460px;
+    overflow: hidden;
+    /* no fade-in for the field: here the chips themselves arrive, one by one */
+    animation: none;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .page-mobile .stage--fall .drift {
-      height: 680px;
+  /* faint column rules, as on Who we are */
+  .stage--hang .drift::before {
+    inset: 0 var(--hang-inset);
+    background: linear-gradient(
+        to right,
+        transparent calc(50% - 0.5px),
+        var(--navy-line) calc(50% - 0.5px),
+        var(--navy-line) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      )
+      0 0 / calc(100% / var(--cols)) 100%;
+    opacity: 0.6;
+  }
+
+  .stage--hang .card-chip {
+    --col: var(--i);
+    /* step i of 9, from the top edge to the bottom edge (the chip's middle) */
+    top: calc(var(--edge) + (100% - 2 * var(--edge)) * var(--i) / 8);
+    left: calc(var(--hang-inset) + (var(--col) + 0.5) * (100% - 2 * var(--hang-inset)) / var(--cols));
+    translate: -50% -50%;
+    /* a chip sits in front of the ones after it */
+    z-index: calc(20 - var(--i));
+    width: max-content;
+    white-space: nowrap;
+    gap: 9px;
+    padding: 4px 15px 4px 4px;
+    /* arrive from above the stage, one after another */
+    /* quarter of the first speed (client halved it twice, 21 Dec 2026) */
+    animation: chip-slide 4.8s cubic-bezier(0.16, 1, 0.3, 1) calc(0.25s + var(--i) * 1.44s) both;
+  }
+
+
+  .stage--hang .card-chip .avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .stage--hang .card-chip--leak .card-chip__text strong {
+    font-size: 0.98rem;
+  }
+
+  .stage--hang .card-chip--leak .card-chip__text span {
+    font-size: 0.62rem;
+  }
+
+  /* tablets: 3 columns, full-size chips */
+  @media (max-width: 1379px) {
+    .stage--hang .drift {
+      --cols: 3;
+      --hang-inset: 32px;
+      min-height: 400px;
     }
+
+    .stage--hang .card-chip {
+      --col: var(--c3);
+      gap: 12px;
+      padding: 7px 16px 7px 7px;
+    }
+
+    .stage--hang .card-chip .avatar {
+      width: 40px;
+      height: 40px;
+    }
+
+    .stage--hang .card-chip--leak .card-chip__text strong {
+      font-size: 1.05rem;
+    }
+
+    .stage--hang .card-chip--leak .card-chip__text span {
+      font-size: 0.7rem;
+    }
+  }
+
+  /* phones: 2 columns, a taller field */
+  @media (max-width: 640px) {
+    .stage--hang .drift {
+      --cols: 2;
+      --hang-inset: 10px;
+      flex: none;
+      height: 660px;
+    }
+
+    .stage--hang .card-chip {
+      --col: var(--c2);
+      max-width: calc((100cqw - 20px) / var(--cols) - 10px);
+      white-space: normal;
+      gap: 8px;
+      padding-right: 12px;
+    }
+
+    .stage--hang .card-chip .avatar {
+      width: 30px;
+      height: 30px;
+    }
+
+    .stage--hang .card-chip--leak .card-chip__text strong {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* each chip glides down a short way, fading and coming into focus, and eases to a stop */
+@keyframes chip-slide {
+  from {
+    transform: translateY(-70px);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    transform: none;
+    opacity: 1;
+    filter: none;
+  }
+}
+
+
+/* the heading waits, hidden from the first paint, until the last chip has settled into place, with half the
+   gap there used to be after it (client, 21 Dec 2026), then fades in and starts building
+   (same timings as HackedHeading's waitMs) */
+@media (prefers-reduced-motion: no-preference) {
+  .stage--slide .stage__title--hacked {
+    animation: heading-in 0.8s var(--ease) 15s both;
+  }
+}
+
+@keyframes heading-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -285,6 +443,391 @@
 @media (max-width: 900px) {
   .fsplit,
   .fcards--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+   THE TWO PHONES (HackedPhones.tsx), left of the intro: an Android phone behind, an iPhone in front,
+   tilted like the brochure picture. Home screens of everyday apps, drawn by us (no real apps' logos).
+   They float gently, and stop with Pause and for reduced motion.
+   ============================================================ */
+.phones {
+  --phone-w: clamp(170px, 17vw, 232px);
+  position: relative;
+  height: calc(var(--phone-w) * 2.35);
+  max-width: calc(var(--phone-w) * 2.2);
+  margin-inline: auto;
+}
+
+.phone {
+  position: absolute;
+  top: 0;
+  width: var(--phone-w);
+  aspect-ratio: 9 / 19.5;
+  padding: calc(var(--phone-w) * 0.035);
+  border-radius: calc(var(--phone-w) * 0.16);
+  background: linear-gradient(150deg, #3a3f4b, #0d0f14 55%, #2a2e38);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.18),
+    0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.phone--android {
+  left: 0;
+  top: 4%;
+  border-radius: calc(var(--phone-w) * 0.11);
+  transform: perspective(1400px) rotateY(18deg) rotateX(6deg) rotate(-9deg);
+}
+
+.phone--ios {
+  right: 0;
+  top: 10%;
+  z-index: 1;
+  transform: perspective(1400px) rotateY(-14deg) rotateX(6deg) rotate(7deg);
+}
+
+.phone__screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: calc(var(--phone-w) * 0.13);
+  color: #fff;
+  font-family: var(--f-body);
+}
+
+.phone--ios .phone__screen {
+  /* a soft, blurred wallpaper */
+  background:
+    radial-gradient(circle at 20% 15%, rgba(171, 196, 120, 0.9), transparent 45%),
+    radial-gradient(circle at 85% 40%, rgba(84, 120, 110, 0.9), transparent 50%),
+    radial-gradient(circle at 30% 85%, rgba(120, 60, 50, 0.85), transparent 50%),
+    #4a5a4c;
+}
+
+.phone--android .phone__screen {
+  border-radius: calc(var(--phone-w) * 0.085);
+  background:
+    radial-gradient(circle at 80% 10%, rgba(120, 140, 255, 0.85), transparent 45%),
+    radial-gradient(circle at 10% 70%, rgba(60, 200, 190, 0.7), transparent 50%),
+    linear-gradient(170deg, #2a2f6b, #12243f);
+}
+
+.phone__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--phone-w) * 0.05) calc(var(--phone-w) * 0.08) calc(var(--phone-w) * 0.04);
+  font-size: calc(var(--phone-w) * 0.052);
+  font-weight: 700;
+}
+
+.phone__island {
+  width: 32%;
+  height: calc(var(--phone-w) * 0.075);
+  border-radius: 99px;
+  background: #000;
+}
+
+.phone__punch {
+  width: calc(var(--phone-w) * 0.05);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+.phone__signal {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5px;
+}
+
+.phone__signal i {
+  width: 2.5px;
+  background: #fff;
+  border-radius: 1px;
+}
+
+.phone__signal i:nth-child(1) { height: 4px; }
+.phone__signal i:nth-child(2) { height: 6px; }
+.phone__signal i:nth-child(3) { height: 8px; }
+
+.phone__signal b {
+  width: 14px;
+  height: 7px;
+  margin-left: 4px;
+  border: 1.2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 2.5px;
+  background: linear-gradient(90deg, #fff 60%, transparent 60%) padding-box;
+}
+
+.phone__grid,
+.phone__dock {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.phone__grid {
+  row-gap: calc(var(--phone-w) * 0.055);
+  padding: calc(var(--phone-w) * 0.04) calc(var(--phone-w) * 0.045) 0;
+}
+
+.app {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.app__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--phone-w) * 0.175);
+  aspect-ratio: 1;
+  border-radius: 24%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* Android icons are round */
+.phone--android .app__icon {
+  border-radius: 50%;
+}
+
+.app__icon svg {
+  width: 60%;
+  height: 60%;
+}
+
+.app__badge {
+  position: absolute;
+  top: -22%;
+  right: -26%;
+  min-width: 1.6em;
+  padding: 0 0.35em;
+  border-radius: 99px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: calc(var(--phone-w) * 0.04);
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.app__label {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: calc(var(--phone-w) * 0.037);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  /* up to two lines, so "Business Bank" reads in full */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.phone__dots,
+.phone__search {
+  margin: auto auto calc(var(--phone-w) * 0.04);
+}
+
+.phone__dots {
+  display: flex;
+  gap: 5px;
+}
+
+.phone__dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.phone__dots i:first-child {
+  background: #fff;
+}
+
+.phone__search {
+  width: 80%;
+  padding: calc(var(--phone-w) * 0.025) calc(var(--phone-w) * 0.05);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: calc(var(--phone-w) * 0.045);
+  font-weight: 600;
+}
+
+.phone__dock {
+  margin: 0 calc(var(--phone-w) * 0.04) calc(var(--phone-w) * 0.05);
+  padding: calc(var(--phone-w) * 0.035) calc(var(--phone-w) * 0.02);
+  border-radius: calc(var(--phone-w) * 0.1);
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(6px);
+}
+
+.phone--android .phone__dock {
+  margin-bottom: calc(var(--phone-w) * 0.02);
+  background: none;
+  backdrop-filter: none;
+}
+
+.phone__gesture {
+  width: 34%;
+  height: 4px;
+  margin: 0 auto calc(var(--phone-w) * 0.025);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  /* a gentle float, each phone at its own pace */
+  .phones--float .phone--android {
+    animation: phone-float-a 6.5s ease-in-out infinite;
+  }
+
+  .phones--float .phone--ios {
+    animation: phone-float-b 7.5s ease-in-out -2s infinite;
+  }
+
+  .stage:has(.drift.is-paused) .phone {
+    animation-play-state: paused;
+  }
+
+}
+
+@keyframes phone-float-a {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+@keyframes phone-float-b {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+
+
+
+/* the intro: phones on the left, words on the right; stacked on phones */
+.hero-intro__phones {
+  display: grid;
+  align-items: center;
+  margin-block: clamp(8px, 2vw, 24px);
+}
+
+@media (max-width: 640px) {
+  .phones {
+    --phone-w: 150px;
+  }
+}
+
+/* "Call us now" in the intro: a phone icon beside the words, on one line */
+.page-mobile .prose__actions .btn {
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.page-mobile .prose__actions .btn svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* the words sit level with the middle of the phones, not at the top of the column (client, 21 Dec 2026) */
+.page-mobile .hero-intro {
+  align-items: center;
+}
+
+@media (min-width: 901px) {
+  .page-mobile .hero-intro__body {
+    font-size: 1.2rem;
+    line-height: 1.65;
+  }
+}
+
+/* every chip in the highlighter yellow (client, 21 Dec 2026), dark text, the icon in a soft white circle */
+.stage--slide .card-chip.card-chip--leak {
+  background: var(--marker);
+  color: var(--chip-ink);
+}
+
+.stage--slide .card-chip--leak .avatar:not(:has(img)) {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* ---- "The mobile threat is real, and growing": the datasheet's three figures ---- */
+.mstats {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mstat {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: var(--white);
+  box-shadow: var(--shadow-1);
+}
+
+.mstat__figure {
+  color: var(--blue);
+  font: 800 clamp(1.8rem, 1.3rem + 1.4vw, 2.5rem) / 1 var(--f-display);
+  letter-spacing: -0.03em;
+}
+
+.mstat__text {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mstat__source {
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+
+.mthreat__more {
+  margin-top: 24px;
+  color: var(--ink-2);
+}
+
+/* ---- "Mobile security without gaps": eight capabilities, cyber-speak on the label ---- */
+.fcards--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.fcard__speak {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--navy-900);
+  color: var(--sky);
+  font: 600 var(--t-xs) / 1.5 var(--f-speak);
+}
+
+@media (max-width: 1100px) {
+  .fcards--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .mstats,
+  .fcards--4 {
     grid-template-columns: minmax(0, 1fr);
   }
 }

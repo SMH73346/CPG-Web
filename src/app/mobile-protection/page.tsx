@@ -1,5 +1,5 @@
-/* Mobile phone protection, v1: the heading animates like Home (blue cyber-speak decodes, white plain English).
-   v2 (/mobile-protection/v2/) adds the page's own animation. All content lives in MobilePage. */
+/* Mobile phone protection (client, Dec 2026). One version since 21 Dec 2026: yellow chips slide in, then the
+   heading decodes like Home. All content lives in MobilePage. */
 
 import MobilePage from '@/components/mobile/MobilePage';
 import { pageMetadata } from '@/data/metadata';
