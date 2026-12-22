@@ -27,7 +27,21 @@ export default function MemberDialogs() {
                   {m.company && <p className="sheet__meta">{m.company}</p>}
                 </div>
               </div>
-              <p className="sheet__text">{m.bio}</p>
+              {m.bio.map((para) => (
+                <p key={para} className="sheet__text">
+                  {para}
+                </p>
+              ))}
+              {m.credentials && (
+                <>
+                  <h3 className="sheet__label">Credentials</h3>
+                  <ul className="ticks ticks--compact">
+                    {m.credentials.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
               <h3 className="sheet__label">Talk to {first} about</h3>
               <ul className="tags">
                 {m.topics.map((t) => (
