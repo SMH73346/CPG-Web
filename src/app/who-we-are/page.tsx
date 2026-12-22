@@ -74,9 +74,6 @@ export default function WhoWeArePage() {
           }
         />
 
-        {/* "The whole team" section removed (client, Dec 2026). To bring it back, add a section
-            with <TeamGrid /> from '@/components/about/TeamGrid'. */}
-
         {/* Closing "So, please talk to us now." card removed (client, Dec 2026). To bring it back: <CtaBand /> from '@/components/site/CtaBand'. */}
       </main>
     </SiteShell>

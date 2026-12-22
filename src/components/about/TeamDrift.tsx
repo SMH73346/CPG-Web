@@ -3,7 +3,7 @@
 /* Who we are stage: the team as chips drifting down ruled columns, top to bottom (client choice, Dec 2026);
    click one for that person's profile. Column layout: fallSlot() in lib/drift.ts, looks: .stage--fall in site.css. */
 
-import { TEAM, TEAM_CHIPS } from '@/data/team';
+import { TEAM } from '@/data/team';
 import { fallSlot } from '@/lib/drift';
 import DriftStage from '../jargon/DriftStage';
 import { openDialog } from '../site/DialogBackdrop';
@@ -37,22 +37,21 @@ export default function TeamDrift({ intro }: { intro?: React.ReactNode }) {
       titleClass="stage__title--reveal"
       title={<RevealText parts={HEADING_PARTS} label={HEADING} />}
     >
-      {TEAM_CHIPS.map(({ id }, i) => {
-        const m = TEAM[id];
-        const d = fallSlot(i, TEAM_CHIPS.length);
+      {TEAM.map((m, i) => {
+        const d = fallSlot(i, TEAM.length);
         return (
           <button
-            key={id}
+            key={m.id}
             className={`card-chip card-chip--${d.depth} card-chip--toned card-chip--${TONES[i % ROWS]}`}
             type="button"
             style={d.style}
             aria-haspopup="dialog"
-            onClick={() => openDialog(`tm-${id}`)}
+            onClick={() => openDialog(`tm-${m.id}`)}
           >
             <MemberAvatar member={m} />
             <span className="card-chip__text">
               <strong>{m.name}</strong>
-              <span>{m.chipRole}</span>
+              <span>{m.role}</span>
             </span>
           </button>
         );

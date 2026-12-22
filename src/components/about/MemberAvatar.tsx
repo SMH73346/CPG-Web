@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import type { TeamMember } from '@/data/team';
 
-export default function MemberAvatar({ member, size = 'md' }: { member: TeamMember; size?: 'md' | 'lg' | 'xl' }) {
+export default function MemberAvatar({ member, size = 'md' }: { member: TeamMember; size?: 'md' | 'xl' }) {
   return (
     <span className={`avatar avatar--${size} avatar--tone${member.tone}`} aria-hidden="true">
       {member.photo ? (
