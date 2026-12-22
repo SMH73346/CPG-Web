@@ -114,8 +114,7 @@ export default function MobilePage() {
                   the mobile phones, whether Android, iOS or ChromeOS, are the easiest way into you. And your company.
                 </p>
                 <p>
-                  If you want a proper technical overview, we can{' '}
-                  <Link href={TALK_HREF}>send you a datasheet</Link>, or you can simply call us from your
+                  If you want a technical overview, scroll down further. Or you can simply call us from your
                   “unprotected” mobile device. If you don’t, however, believe us, all we can wish you is good night.
                 </p>
                 <div className="prose__actions">
