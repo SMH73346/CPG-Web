@@ -6,6 +6,7 @@
    sit still in a wrapped cloud and the button is hidden. */
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { settle } from '@/lib/drift';
 import { PauseIcon, PlayIcon } from '../site/icons';
 
 export default function DriftStage({
@@ -27,6 +28,7 @@ export default function DriftStage({
   fall = false,
   hang = false,
   className,
+  style,
   onIteration,
   children,
 }: {
@@ -59,10 +61,11 @@ export default function DriftStage({
   variant: 'terms' | 'cards';
   /** chips drift down columns, top to bottom, instead of along rows (Who we are) */
   fall?: boolean;
-  /** chips hang on strings at set depths and sway (Mobile protection) */
+  /** chips arrive one by one and stay put, as a staircase (Mobile protection) */
   hang?: boolean;
   /** extra classes on the stage section */
   className?: string;
+  style?: CSSProperties;
   onIteration?: (e: React.AnimationEvent<HTMLDivElement>) => void;
   children: ReactNode;
 }) {
@@ -89,6 +92,12 @@ export default function DriftStage({
   }, [replayTitle]);
   const raf = useRef(0);
 
+  function togglePause() {
+    // chips still arriving go straight to their place: frozen mid-way, the later ones would stay invisible
+    if (hang && !paused) stageRef.current?.querySelectorAll('.card-chip').forEach(settle);
+    setPaused(!paused);
+  }
+
   // a soft spotlight follows a mouse pointer around the stage
   function onPointerMove(e: React.PointerEvent<HTMLElement>) {
     if (e.pointerType !== 'mouse') return;
@@ -108,6 +117,7 @@ export default function DriftStage({
       ref={stageRef}
       id="s1"
       className={`stage stage--${variant}${fall ? ' stage--fall' : ''}${hang ? ' stage--hang' : ''}${className ? ` ${className}` : ''}`}
+      style={style}
       aria-labelledby="s1-heading"
       onPointerMove={onPointerMove}
     >
@@ -121,7 +131,7 @@ export default function DriftStage({
           type="button"
           aria-pressed={paused}
           aria-label={paused ? 'Start the moving terms' : 'Pause the moving terms'}
-          onClick={() => setPaused((p) => !p)}
+          onClick={togglePause}
         >
           {paused ? <PlayIcon /> : <PauseIcon />}
           <span aria-hidden="true">{paused ? 'Play' : 'Pause'}</span>

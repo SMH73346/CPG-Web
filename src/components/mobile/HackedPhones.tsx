@@ -41,19 +41,17 @@ interface App {
   /** two colours for the icon's background */
   bg: [string, string];
   badge?: number;
-  /** one of the apps Mrs Smith's details came from */
-  leak?: boolean;
 }
 
 const IOS_APPS: App[] = [
-  { label: 'Mail', glyph: 'mail', bg: ['#4fa3ff', '#1b6fe0'], badge: 3, leak: true },
-  { label: 'Bank', glyph: 'bank', bg: ['#25c1d9', '#0a7aa8'], leak: true },
-  { label: 'Business Bank', glyph: 'briefcase', bg: ['#3b4a6b', '#1c2742'], leak: true },
-  { label: 'Shopping', glyph: 'bag', bg: ['#ffb347', '#f07b10'], leak: true },
-  { label: 'Photos', glyph: 'photo', bg: ['#ffffff', '#e8ecf4'], leak: true },
+  { label: 'Mail', glyph: 'mail', bg: ['#4fa3ff', '#1b6fe0'], badge: 3 },
+  { label: 'Bank', glyph: 'bank', bg: ['#25c1d9', '#0a7aa8'] },
+  { label: 'Business Bank', glyph: 'briefcase', bg: ['#3b4a6b', '#1c2742'] },
+  { label: 'Shopping', glyph: 'bag', bg: ['#ffb347', '#f07b10'] },
+  { label: 'Photos', glyph: 'photo', bg: ['#ffffff', '#e8ecf4'] },
   { label: 'Camera', glyph: 'camera', bg: ['#8a93a6', '#4d5568'] },
   { label: 'Maps', glyph: 'map', bg: ['#7ee08a', '#2fae5a'] },
-  { label: 'Wallet', glyph: 'wallet', bg: ['#2b2f3a', '#0f1218'], leak: true },
+  { label: 'Wallet', glyph: 'wallet', bg: ['#2b2f3a', '#0f1218'] },
   { label: 'Calendar', glyph: 'calendar', bg: ['#ffffff', '#eef1f6'] },
   { label: 'Notes', glyph: 'note', bg: ['#ffe27a', '#f5c518'] },
   { label: 'Weather', glyph: 'sun', bg: ['#6cc4ff', '#2f7fe8'] },
@@ -75,16 +73,16 @@ const IOS_DOCK: App[] = [
 ];
 
 const ANDROID_APPS: App[] = [
-  { label: 'Bank', glyph: 'bank', bg: ['#25c1d9', '#0a7aa8'], leak: true },
-  { label: 'Mail', glyph: 'mail', bg: ['#ffffff', '#eef2f8'], badge: 9, leak: true },
-  { label: 'Shopping', glyph: 'bag', bg: ['#ffb347', '#f07b10'], leak: true },
-  { label: 'Business Bank', glyph: 'briefcase', bg: ['#3b4a6b', '#1c2742'], leak: true },
+  { label: 'Bank', glyph: 'bank', bg: ['#25c1d9', '#0a7aa8'] },
+  { label: 'Mail', glyph: 'mail', bg: ['#ffffff', '#eef2f8'], badge: 9 },
+  { label: 'Shopping', glyph: 'bag', bg: ['#ffb347', '#f07b10'] },
+  { label: 'Business Bank', glyph: 'briefcase', bg: ['#3b4a6b', '#1c2742'] },
   { label: 'Taxi', glyph: 'car', bg: ['#222', '#000'] },
   { label: 'News', glyph: 'news', bg: ['#ff8a65', '#e64a19'] },
   { label: 'Food', glyph: 'food', bg: ['#ff6b6b', '#c62828'] },
-  { label: 'Photos', glyph: 'photo', bg: ['#ffffff', '#eef2f8'], leak: true },
+  { label: 'Photos', glyph: 'photo', bg: ['#ffffff', '#eef2f8'] },
   { label: 'Maps', glyph: 'map', bg: ['#7ee08a', '#2fae5a'] },
-  { label: 'Wallet', glyph: 'wallet', bg: ['#4b5bd6', '#27339a'], leak: true },
+  { label: 'Wallet', glyph: 'wallet', bg: ['#4b5bd6', '#27339a'] },
   { label: 'Fitness', glyph: 'run', bg: ['#b9f26b', '#5fae1e'] },
   { label: 'Video', glyph: 'play', bg: ['#ff6b6b', '#d92d3a'] },
   { label: 'Calendar', glyph: 'calendar', bg: ['#6ea8ff', '#2d6fe0'] },
@@ -109,7 +107,7 @@ const DARK_GLYPH = new Set(['#ffffff', '#ffe27a', '#b9f26b']);
 function Icon({ app, dock }: { app: App; dock?: boolean }) {
   const dark = DARK_GLYPH.has(app.bg[0]);
   return (
-    <li className={`app${app.leak ? ' app--leak' : ''}`}>
+    <li className="app">
       <span
         className="app__icon"
         style={{ background: `linear-gradient(160deg, ${app.bg[0]}, ${app.bg[1]})`, color: dark ? '#1f2a44' : '#fff' }}

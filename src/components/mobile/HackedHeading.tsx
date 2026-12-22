@@ -1,6 +1,6 @@
 'use client';
 
-/* Mobile protection heading (client, 21 Dec 2026), v1 and v2: the Home page's heading animation.
+/* Mobile protection heading (client, 21 Dec 2026): the Home page's heading animation.
    On load it stays hidden until Mrs Smith's chips have settled (waitMs). Then, every 5 seconds as on Home,
    both blue lines scramble into place together (same scramble and speed as Home, 1.1 s); while they do,
    "HACKED." (white) is hidden, and once they're done it comes into focus with its red and blue ghosts.
@@ -36,7 +36,10 @@ export default function HackedHeading({ waitMs = 0 }: { waitMs?: number }) {
 
     function round() {
       const paused = stage?.querySelector('.drift.is-paused');
-      if (!inView || document.hidden || paused) return;
+      if (!inView || document.hidden || paused) {
+        setPhase('shown'); // no animation this time, but never leave the heading without its last word
+        return;
+      }
       timers.forEach(window.clearTimeout);
       setPhase('hidden');
       stop = decode(el!, DECODE_MS);

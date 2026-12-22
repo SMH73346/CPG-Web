@@ -1,6 +1,6 @@
 /* ============================================================
    MOBILE PHONE PROTECTION. Tokens come from site.css.
-   The hero is the shared drifting stage (.stage--fall, as on Who we are).
+   The hero is the shared drifting stage (.stage--hang).
    ============================================================ */
 
 /* ---- the headline : blue cyber-speak, then HACKED. in white at the end of the second line, like Home ---- */
@@ -137,7 +137,7 @@
    wide screens (3 columns on tablets, 2 on phones, in reading order), each chip a step lower. The steps are
    spread over the whole field so every chip fits, whatever the screen height.
    On load the chips arrive from the top one by one, Name first; HackedHeading shows the heading
-   only once the last chip has landed (DROP_* timings there match the ones here).
+   only once the last chip has landed (HEADING_WAIT_MS in HackedDrift.tsx follows the timings here).
    Each chip slides down smoothly (.stage--slide).
    The stolen detail is big, its heading small underneath. Reduced motion: no arrival, a still cloud.
    ============================================================ */
@@ -202,7 +202,6 @@
     white-space: nowrap;
     gap: 9px;
     padding: 4px 15px 4px 4px;
-    /* arrive from above the stage, one after another */
     /* quarter of the first speed (client halved it twice, 21 Dec 2026) */
     animation: chip-slide 4.8s cubic-bezier(0.16, 1, 0.3, 1) calc(0.25s + var(--i) * 1.44s) both;
   }
@@ -296,12 +295,11 @@
 }
 
 
-/* the heading waits, hidden from the first paint, until the last chip has settled into place, with half the
-   gap there used to be after it (client, 21 Dec 2026), then fades in and starts building
-   (same timings as HackedHeading's waitMs) */
+/* the heading waits, hidden from the first paint, until the last chip has settled into place
+   (client, 21 Dec 2026), then fades in and starts building. --heading-wait comes from HackedDrift.tsx. */
 @media (prefers-reduced-motion: no-preference) {
   .stage--slide .stage__title--hacked {
-    animation: heading-in 0.8s var(--ease) 15s both;
+    animation: heading-in 0.8s var(--ease) var(--heading-wait) both;
   }
 }
 
@@ -366,10 +364,6 @@
   gap: clamp(16px, 2vw, 24px);
 }
 
-.fcards--3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .fcard {
   display: grid;
   align-content: start;
@@ -389,8 +383,7 @@
   letter-spacing: -0.01em;
 }
 
-.fcard p,
-.flist__item p {
+.fcard p {
   color: var(--ink-2);
   font-size: var(--t-sm);
   line-height: 1.55;
@@ -401,7 +394,7 @@
   text-align: center;
 }
 
-/* ---- brochure phones beside a list ---- */
+/* ---- brochure phones beside the text ---- */
 .fsplit {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -416,33 +409,8 @@
   filter: drop-shadow(0 30px 40px rgba(10, 26, 63, 0.25));
 }
 
-.flist {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 22px;
-}
-
-.flist__item {
-  display: flex;
-  gap: 18px;
-  align-items: flex-start;
-}
-
-.flist__item .ficon {
-  width: 46px;
-  height: 46px;
-}
-
-.flist__title {
-  margin-bottom: 4px;
-  font: 650 1.15rem/1.25 var(--f-display);
-}
-
 @media (max-width: 900px) {
-  .fsplit,
-  .fcards--3 {
+  .fsplit {
     grid-template-columns: minmax(0, 1fr);
   }
 }

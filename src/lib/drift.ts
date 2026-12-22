@@ -13,6 +13,11 @@ export interface DriftSlot {
   slot: number;
 }
 
+/** Jump a chip that is still arriving straight to its place (only for chips that arrive once, not drifting ones). */
+export function settle(el: Element) {
+  el.getAnimations().forEach((a) => a.finish());
+}
+
 const DEPTHS: Depth[] = ['near', 'mid', 'far'];
 
 /**

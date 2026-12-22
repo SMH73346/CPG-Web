@@ -1,5 +1,5 @@
-/* Mobile phone protection page content (client: mobile_phone_page.docx, Dec 2026), shared by v1 and v2. Same layout as Who we are:
-   the stage with Mrs Smith's stolen details falling down it, the client's headline beneath, then the intro.
+/* Mobile phone protection page content (client: mobile_phone_page.docx, Dec 2026). Same layout as Who we are:
+   the stage with Mrs Smith's stolen details arriving on it one by one, the client's headline beneath, then the intro.
    Below that: the threat and the capabilities from the CPG Mobile Threat Protection datasheet, in plain
    English, with the brochure's phones and phone icons in the copy. */
 

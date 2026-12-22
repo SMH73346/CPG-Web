@@ -19,10 +19,10 @@ npm start        # serve the production build
 |---|---|
 | `/` | `src/app/page.tsx`: jargon stage, why it matters, how it works, package ladder, learn, trusted by |
 | `/what-we-sell/` | `src/app/what-we-sell/page.tsx`: service stage, filterable directory of all services |
-| `/about/` | `src/app/about/page.tsx`: team stage, who we are, the group, partners, team grid |
+| `/who-we-are/` | `src/app/who-we-are/page.tsx`: team stage, who we are, the group, partners, team grid |
 | `/contact/` | `src/app/contact/page.tsx`: ways to reach us, helpline card, enquiry form |
 | `/packages/bronze/`, `/silver/`, `/gold/` | `src/app/packages/[tier]/page.tsx`: summary, price, what's included, comparison |
-| `/mobile-protection/` | `src/app/mobile-protection/page.tsx`: Mrs Smith's stolen details falling down the stage (`HackedDrift`, data in `src/data/mrs-smith.ts`), pop-ups, Lorem Ipsum body |
+| `/mobile-protection/` | `src/app/mobile-protection/page.tsx`: Mrs Smith's stolen details arriving one by one (`HackedDrift`, data in `src/data/mrs-smith.ts`), pop-ups, two phones, the threat and capabilities from the client's datasheet |
 | `/data-protection-policy/` | `src/app/data-protection-policy/page.tsx`: GDPR policy for client data (uses `LegalPage`) |
 
 Old links such as `/about/index.html` redirect to the new URLs (`next.config.ts`).
@@ -52,7 +52,6 @@ Old links such as `/about/index.html` redirect to the new URLs (`next.config.ts`
   (looks), `src/lib/intro.ts` (when it plays) and `public/intro/` (video and posters). Home only, once per browser tab;
   add `?intro` to the Home URL to replay it.
 - **Content and data:** `src/data/` (dictionary, features, packages, services, products, team, metadata).
-- `src/components/site/HeroPeek.tsx` is no longer used and can be deleted.
 
 Copy marked `CONFIRM`, `SAMPLE` or `PLACEHOLDER` is still waiting for the client.
 The pre-redesign source is backed up in `../CPG-Web-backup-2026-11-26/`.
