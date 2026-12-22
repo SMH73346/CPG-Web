@@ -1,6 +1,6 @@
 /* Mobile phone protection page content (client: mobile_phone_page.docx, Dec 2026), shared by v1 and v2. Same layout as Who we are:
    the stage with Mrs Smith's stolen details falling down it, the client's headline beneath, then the intro.
-   Below that: the threat and the capabilities from the CPG/Cynet Mobile Threat Protection datasheet, in plain
+   Below that: the threat and the capabilities from the CPG Mobile Threat Protection datasheet, in plain
    English, with the brochure's phones and phone icons in the copy. */
 
 import Image from 'next/image';
@@ -16,7 +16,7 @@ import '@/styles/features.css';
 
 const TALK_HREF = '/contact/?service=mobile-protection';
 
-/* The two sections below the intro, from the CPG/Cynet Mobile Threat Protection datasheet (Dec 2026),
+/* The two sections below the intro, from the CPG Mobile Threat Protection datasheet (Dec 2026),
    put into plain English. Figures and sources as the datasheet gives them. */
 const STATS = [
   { figure: '85%', text: 'of organisations saw more attacks on mobile phones in 2025', source: 'Verizon Mobile Security Index' },
@@ -49,7 +49,7 @@ const CAPABILITIES: { icon: IconName; speak: string; title: string; text: string
   },
   {
     icon: 'phoneFix',
-    speak: 'On-device remediation',
+    speak: 'On-device remediation\nand repair',
     title: 'Fixes problems by itself',
     text: 'Removes threats automatically and puts safe settings back, without getting in your way.',
   },
@@ -134,7 +134,7 @@ export default function MobilePage() {
             <div className="fsplit__media" data-reveal="">
               <Image
                 src="/images/mobile-threat-protection-app.webp"
-                alt="Two phones showing the CPG/Cynet security dashboard, with alerts, risks and protected devices"
+                alt="Two phones showing the CPG security dashboard, with alerts, risks and protected devices"
                 width={900}
                 height={864}
                 sizes="(min-width: 900px) 44vw, 90vw"
@@ -177,7 +177,7 @@ export default function MobilePage() {
                 Mobile security without gaps
               </h2>
               <p className="section__lead">
-                CPG/Cynet Mobile Threat Protection guards Android phones, iPhones and Chromebooks against known and
+                CPG Mobile Threat Protection guards Android phones, iPhones and Chromebooks against known and
                 brand-new threats, online or offline. It keeps watch on each phone, right on the device, across every way
                 in: <PhoneInline /> the phone itself, the network, scam messages and apps. Here’s the cyber-speak, and
                 what it means for you.

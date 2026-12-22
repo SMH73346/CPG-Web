@@ -14,7 +14,7 @@ export interface Leak {
   icon: LeakIcon;
   /** pop-up: how they got it */
   how: string;
-  /** pop-up: what would have stopped it (from the CPG/Cynet datasheet) */
+  /** pop-up: what would have stopped it (from the CPG datasheet) */
   stop: string;
 }
 

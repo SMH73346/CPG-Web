@@ -817,6 +817,7 @@
   background: var(--navy-900);
   color: var(--sky);
   font: 600 var(--t-xs) / 1.5 var(--f-speak);
+  white-space: pre-line; /* a \n in the label is a line break */
 }
 
 @media (max-width: 1100px) {
