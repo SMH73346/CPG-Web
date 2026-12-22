@@ -30,9 +30,6 @@ export default function HackedDialogs() {
             <p className="sheet__text">{leak.how}</p>
             <h3 className="sheet__label">What would have stopped it</h3>
             <p className="sheet__text">{leak.stop}</p>
-            <p className="sheet__confirm">
-              <span className="confirm">CONFIRM: draft wording, for the client to approve</span>
-            </p>
             <Link className="btn btn--marker sheet__btn" href="/contact/?service=mobile-protection" data-close="">
               Talk to us now
             </Link>

@@ -1,7 +1,7 @@
 /* Mobile phone protection: Mrs Smith's stolen details, hanging on strings down the stage
    (client list, 21 Dec 2026, in this order; only the stray space in "26.03 .67" removed). Mrs Smith is made up.
    Each chip: the stolen detail big on the first line, a small heading under it.
-   Each chip opens a pop-up saying how the hacker got it. Those stories are DRAFTS by us, waiting for the client. */
+   Each chip opens a pop-up saying how the hacker got it. The client approved those stories (22 Dec 2026). */
 
 export type LeakIcon = 'person' | 'house' | 'pin' | 'cake' | 'cart' | 'bank' | 'card' | 'id' | 'car';
 
