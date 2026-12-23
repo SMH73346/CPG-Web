@@ -136,14 +136,14 @@ export default function Navbar({ active }: { active?: NavKey }) {
               </Link>
             ),
           )}
-          <a className="nav__sos nav__sos--menu" href="tel:+442081545600" style={{ '--i': LINKS.length } as React.CSSProperties}>
-            Been hacked? 0208 154 5600
+          <a className="nav__sos nav__sos--menu" href="tel:+442035976601" style={{ '--i': LINKS.length } as React.CSSProperties}>
+            Been hacked? 020 3597 6601
           </a>
         </nav>
         <div className="nav__right">
-          <a className="nav__sos" href="tel:+442081545600" aria-label="Been hacked? Call 0208 154 5600">
+          <a className="nav__sos" href="tel:+442035976601" aria-label="Been hacked? Call 020 3597 6601">
             <PhoneIcon />
-            0208 154 5600
+            020 3597 6601
           </a>
           <Link className="btn btn--primary btn--sm" href="/contact/">
             Free consultation
