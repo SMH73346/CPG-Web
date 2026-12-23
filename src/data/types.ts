@@ -9,12 +9,10 @@ export interface ChipInfo {
 
 export type ChipData = Record<string, ChipInfo>;
 
-/** Pop-up headings, plus an optional "find out more" link. */
+/** Pop-up headings. */
 export interface ChipLabels {
   def?: string;
   eg?: string;
-  moreHref?: string;
-  moreText?: string;
 }
 
 export interface Service {

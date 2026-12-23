@@ -140,15 +140,6 @@ export default function ChipModal() {
             </p>
           </section>
         )}
-
-        {labels.moreHref && (
-          <p className="entry__more">
-            {/* close the pop-up and let the link do its job */}
-            <a className="text-link" href={labels.moreHref} onClick={() => close(false)}>
-              {labels.moreText || 'Find out more'}
-            </a>
-          </p>
-        )}
       </article>
     </div>
   );

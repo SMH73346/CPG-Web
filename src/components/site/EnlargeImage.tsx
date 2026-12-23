@@ -1,0 +1,51 @@
+'use client';
+
+/* A picture that opens larger in a pop-up. The dark backdrop, the x and Esc all close it. */
+
+import { useRef } from 'react';
+import { CloseIcon } from './icons';
+
+interface Props {
+  src: string;
+  alt: string;
+  w: number;
+  h: number;
+  label: string;
+  className: string;
+  /** shown above the small picture */
+  children?: React.ReactNode;
+}
+
+export default function EnlargeImage({ src, alt, w, h, label, className, children }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  return (
+    <>
+      <button type="button" className={className} aria-label={`Enlarge picture: ${label}`} onClick={() => dialog.current?.showModal()}>
+        {children}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} width={w} height={h} loading="lazy" />
+      </button>
+
+      <dialog
+        ref={dialog}
+        className="shot"
+        aria-label={label}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        }}
+      >
+        <div className="shot__card" style={{ '--w': w, '--h': h } as React.CSSProperties}>
+          <form method="dialog">
+            <button className="icon-btn shot__close" aria-label="Close">
+              <CloseIcon />
+            </button>
+          </form>
+          <div className="shot__scroll">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={alt} width={w} height={h} loading="lazy" />
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}

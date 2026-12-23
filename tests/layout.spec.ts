@@ -33,3 +33,17 @@ for (const width of [320, 360, 390]) {
     expect(box.x + box.width).toBeLessThanOrEqual(width);
   });
 }
+
+test('Run the report opens the Contact form with the check and the address filled in', async ({ page }) => {
+  await page.goto('/');
+  // retried: the intro covers Home for the first few seconds
+  await expect(async () => {
+    await page.locator('#wc-website').fill('www.example.com', { timeout: 1000 });
+    await page.locator('.check-form button').click({ timeout: 1000 });
+    await expect(page).toHaveURL(/\/contact\/\?/, { timeout: 3000 });
+  }).toPass({ timeout: 25_000 });
+  await expect(page.locator('#cf-service')).toHaveValue('website-security-check');
+  await expect(page.locator('#cf-website')).toHaveValue('www.example.com');
+  await page.locator('#cf-service').selectOption('bronze');
+  await expect(page.locator('#cf-website')).toHaveCount(0);
+});

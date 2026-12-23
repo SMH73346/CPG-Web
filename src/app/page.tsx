@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import JargonHero from '@/components/jargon/JargonHero';
-import DictionaryDownload from '@/components/learn/DictionaryDownload';
+import WebsiteCheck from '@/components/learn/WebsiteCheck';
 import TierLadder from '@/components/packages/TierLadder';
+import EnlargeImage from '@/components/site/EnlargeImage';
 import LogoStrip, { type Logo } from '@/components/site/LogoStrip';
 import SiteShell from '@/components/site/SiteShell';
 import { DICTIONARY, DICTIONARY_LABELS } from '@/data/dictionary';
@@ -73,23 +74,30 @@ export default function HomePage() {
           <div className="wrap">
             <div className="section__head section__head--wide" data-reveal="">
               <h2 className="h2" id="learn-heading">
-                We are here to teach you the language of cybersecurity.
+                We learn something about you. Then you can learn something from us.
               </h2>
               <p className="section__lead">
-                Here are two ways to learn about cybersecurity. One is for free. The other requires a modest fee to
-                work with us.
+                Something very important for you on the left. And something very instructive for you on the right.
               </p>
             </div>
             <div className="learn" data-stagger="140">
               <article className="learn__card learn__card--dark" data-tilt="" data-spotlight="">
-                <h3 className="h3">Download a Cyber dictionary. It costs you nothing.</h3>
+                <h3 className="h3">
+                  Give us your website address, and we&rsquo;ll tell you how secure you are. Just £99.
+                </h3>
                 <p>
-                  Click the download button below, and you&apos;ll get a copy of Cybersecurity terms and phrases, with
-                  explanations. All we need is your contact details so we can keep you up to date with revisions. If you
-                  have any comments or criticisms, then please let us know by sending us a message from the
-                  &quot;Contact Us&quot; Page.
+                  From your URL, we&rsquo;ll check your website and email addresses and see how secure they really are.
+                  Click on the image to see it clearly.
                 </p>
-                <DictionaryDownload />
+                <EnlargeImage
+                  className="learn__sample"
+                  src="/images/sample-security-report-hd.webp"
+                  alt="Sample report for example.com: moderate risk, with an overall score of 56"
+                  w={1060}
+                  h={498}
+                  label="Sample report"
+                />
+                <WebsiteCheck />
               </article>
 
               <article className="learn__card learn__card--light" data-tilt="" data-spotlight="">
@@ -99,10 +107,17 @@ export default function HomePage() {
                   course material has multiple-choice questions, and if you pass, we will send you a certificate which
                   you can print. If not, simply take the test again or call us for help.
                 </p>
-                {/* [CONFIRM: where "Read More" goes once there is a training page] */}
-                <a className="btn btn--marker" href="#">
+                <EnlargeImage
+                  className="learn__sample learn__sample--course"
+                  src="/images/training/cyber-course.webp"
+                  alt="A page from the course, titled Cyber Security, with cartoon figures showing protection, detection and response"
+                  w={1040}
+                  h={800}
+                  label="Cyber course"
+                />
+                <Link className="btn btn--marker" href="/cyber-training/">
                   Read More
-                </a>
+                </Link>
               </article>
             </div>
           </div>

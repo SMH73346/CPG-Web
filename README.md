@@ -28,6 +28,21 @@ npm test         # layout checks in your own Chrome (starts the dev server if it
 
 Old links such as `/about/index.html` redirect to the new URLs (`next.config.ts`).
 
+## Contact form
+
+The form posts to `/api/contact`, handled by `worker/index.ts`, which emails the addresses in `CONTACT_TO`
+(`wrangler.jsonc`). The rules for each field are in `src/lib/enquiry.ts`, used by both the form and the server.
+Spam protection: a hidden trap box, a 2-second minimum, same-site only, and 5 messages a minute per internet address.
+
+Set-up, once, in the Cloudflare dashboard:
+
+1. Compute > Email Service > Email Sending: onboard a domain that is in the account.
+2. Add and verify every `CONTACT_TO` address as a destination address (each gets an email with a link to click).
+3. Put an address on that domain in `CONTACT_FROM` (`wrangler.jsonc`), then deploy.
+
+Until then the form tells people the message didn't send. `npm run dev` has no server, so it says the same there;
+use `npm run build` then `npm run preview` to try it (emails are only simulated).
+
 ## Design system ("The Phrasebook")
 
 - **Two voices.** Cyber-speak is JetBrains Mono in sky blue. Plain English is Bricolage Grotesque

@@ -8,8 +8,8 @@ import '@/styles/training.css';
 import Certificate from './Certificate';
 import TrainingScreens from './TrainingScreens';
 
-/* Where "Click to pay" goes: the payment site.
-   [CONFIRM: payment link still to come; until then the button opens the Contact page] */
+/* Where "Click to pay" goes: the Elephant page, where people pay and then get into the course.
+   [CONFIRM: Elephant link still to come; until then the button opens the Contact page] */
 const PAY_HREF = '/contact/?service=cyber-infosec-training';
 
 export default function TrainingPage() {

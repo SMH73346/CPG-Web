@@ -327,7 +327,5 @@ export const DICTIONARY: ChipData = {
 
 export const DICTIONARY_LABELS: ChipLabels = {
   "def": "Definition in Plain English",
-  "eg": "Real Life Example",
-  "moreHref": "/#learn",
-  "moreText": "Get the full cyber dictionary, free"
+  "eg": "Real Life Example"
 };

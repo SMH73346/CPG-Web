@@ -1301,10 +1301,6 @@ button {
   color: var(--ink-2);
 }
 
-.entry__more {
-  margin-top: 24px;
-}
-
 @media (max-width: 600px) {
   .overlay {
     place-items: end stretch;
@@ -1876,6 +1872,66 @@ dialog.sheet::backdrop {
   box-shadow: none;
 }
 
+/* ---------- a picture, larger (EnlargeImage) ---------- */
+.shot {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  background: transparent;
+  overflow: auto;
+}
+
+.shot[open] {
+  display: grid;
+  place-items: center;
+}
+
+.shot::backdrop {
+  background: var(--scrim);
+}
+
+.shot__card {
+  position: relative;
+  /* as large as the window allows, without blowing the picture up past its own size by much */
+  width: min(100%, var(--w) * 1.35px, (100vh - 40px) * var(--w) / var(--h));
+  border-radius: var(--r-md);
+  background: var(--white);
+  overflow: hidden;
+  box-shadow: var(--shadow-2);
+}
+
+.shot__card img {
+  width: 100%;
+}
+
+.shot__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shot[open] .shot__card {
+    animation: sheet-in 0.35s var(--ease);
+  }
+}
+
+/* phones: bigger than the screen, so it can be read; swipe sideways to see the rest */
+@media (max-width: 600px) {
+  .shot__scroll {
+    overflow-x: auto;
+  }
+
+  .shot__scroll img {
+    width: 680px;
+    max-width: none;
+  }
+}
+
 /* ---------- learn: two navy cards, same styling (dark + lighter navy) ---------- */
 .learn {
   display: grid;
@@ -1918,6 +1974,42 @@ dialog.sheet::backdrop {
   .learn {
     grid-template-columns: 1fr;
   }
+}
+
+/* the £99 website check: sample report, then the address form */
+.learn__sample {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  cursor: zoom-in;
+}
+
+.learn__sample img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+}
+
+/* shows just the illustration from the course page, so the two cards line up */
+.learn__sample--course img {
+  aspect-ratio: 26 / 15;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+
+.learn__sample:focus-visible,
+.check-form .btn:focus-visible,
+.check-form .field input:focus-visible {
+  outline: 3px solid var(--marker);
+  outline-offset: 3px;
+}
+
+.check-form {
+  width: 100%;
+  margin-top: auto;
 }
 
 /* the dictionary download pop-up */
@@ -3521,6 +3613,16 @@ a.compare__tier {
   border-bottom: 2px solid var(--ink);
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
+}
+
+.field__hint {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.contact-form__failed {
+  margin: 0 0 16px;
 }
 
 .field__hint--urgent {
