@@ -56,7 +56,7 @@ export default function WhoWeArePage() {
                   physical presence here while outsourcing additional services overseas.
                 </p>
                 <p>
-                  <a className="text-link" href="tel:+442035976601" aria-label="Emergency Hotline Number: call 020 3597 6601">
+                  <a className="text-link" href="tel:+442081545600" aria-label="Emergency Hotline Number: call 0208 154 5600">
                     <strong>Emergency Hotline Number.</strong>
                   </a>{' '}
                   If you’ve been hacked, certain procedures can minimise the damage, depending on what happened to the

@@ -8,8 +8,8 @@ export default function HelplineBar() {
           <strong>Been hacked?</strong> <span className="helpline__long">24-hour emergency helpline:</span>
           <span className="helpline__short">24/7 helpline:</span>
         </span>
-        <a className="helpline__phone" href="tel:+442035976601">
-          020 3597 6601
+        <a className="helpline__phone" href="tel:+442081545600">
+          0208 154 5600
         </a>
       </div>
     </div>
