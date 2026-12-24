@@ -2,7 +2,7 @@
    and the server that emails it (worker/index.ts), so the two can't disagree. */
 
 export const SERVICES: { value: string; label: string }[] = [
-  { value: 'consultation', label: 'Free consultation: not sure yet' },
+  { value: 'consultation', label: 'Free consultation: not yet sure' },
   { value: 'bronze', label: 'Bronze Package' },
   { value: 'silver', label: 'Silver Package' },
   { value: 'gold', label: 'Gold Package' },

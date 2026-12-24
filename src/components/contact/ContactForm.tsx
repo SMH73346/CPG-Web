@@ -163,7 +163,7 @@ export default function ContactForm() {
               onInput={() => recheck('phone')}
             />
             <p className="field__error" id="cf-phone-err" hidden={!invalid.phone}>
-              Please check the phone number, or leave it empty.
+              Please check the phone number, or leave it blank.
             </p>
           </div>
         </div>
@@ -194,7 +194,7 @@ export default function ContactForm() {
             </select>
           </div>
           <p className="field__error" id="cf-service-err" hidden={!invalid.service}>
-            Please choose a service, or &ldquo;Free consultation: not sure yet&rdquo;.
+            Please choose a service, or &ldquo;Free consultation: not yet sure&rdquo;.
           </p>
           <p className="field__hint field__hint--urgent" id="cf-hacked-hint" hidden={service !== 'hacked'}>
             If you&rsquo;ve been hacked, please call our 24-hour helpline now on{' '}
@@ -271,7 +271,7 @@ export default function ContactForm() {
           <input id="cf-leave-empty" name="leave_empty" type="text" tabIndex={-1} autoComplete="off" />
         </div>
         <p className="field__error contact-form__failed" role="alert" hidden={!failed}>
-          Sorry, your message didn&rsquo;t send. Please try again, or email us at{' '}
+          Sorry, your message was not sent. Please try again, or email us at{' '}
           <a href="mailto:sales@cyberprotectiongroup.co.uk">sales@cyberprotectiongroup.co.uk</a>.
         </p>
         <button
@@ -280,7 +280,7 @@ export default function ContactForm() {
           aria-busy={sending || undefined}
           disabled={sending}
         >
-          Protect your business today
+          Submit
         </button>
       </form>
 
