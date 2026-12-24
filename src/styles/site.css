@@ -1653,6 +1653,15 @@ dialog.sheet::backdrop {
   line-height: 1.5;
 }
 
+/* Home, learn: the line under the heading runs the full width, so it fits on one line on desktop */
+#learn .section__head {
+  max-width: none;
+}
+
+#learn .section__head .h2 {
+  max-width: 880px;
+}
+
 /* statement on the left, reading on the right */
 .split {
   display: grid;

@@ -50,7 +50,8 @@ export function invalidFields(answers: Partial<Record<Field, unknown>>): Field[]
     business: true,
     phone: v('phone') === '' || (/^[\d\s()+.\-ext]+$/i.test(v('phone')) && digits >= 7 && digits <= 20),
     service: SERVICES.some((s) => s.value === v('service')),
-    website: !isCheck || new RegExp(`^(?:${WEBSITE_PATTERN})$`).test(v('website')),
+    // needed for a website check, optional for everything else
+    website: v('website') === '' ? !isCheck : new RegExp(`^(?:${WEBSITE_PATTERN})$`).test(v('website')),
     // we already know what a website check is about, so a message is optional there
     message: isCheck || v('message') !== '',
     consent: v('consent') === 'on',

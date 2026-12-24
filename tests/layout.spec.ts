@@ -45,5 +45,6 @@ test('Run the report opens the Contact form with the check and the address fille
   await expect(page.locator('#cf-service')).toHaveValue('website-security-check');
   await expect(page.locator('#cf-website')).toHaveValue('www.example.com');
   await page.locator('#cf-service').selectOption('bronze');
-  await expect(page.locator('#cf-website')).toHaveCount(0);
+  await expect(page.locator('#cf-website')).toHaveValue('www.example.com'); // still there, now optional
+  await expect(page.locator('#cf-website')).not.toHaveAttribute('required');
 });

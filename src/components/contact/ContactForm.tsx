@@ -1,7 +1,7 @@
 'use client';
 
-/* Contact form: preselects the service from ?service=…, asks for the website address (filled in from
-   ?website=…) when "Website Security Check" is chosen, shows the helpline when
+/* Contact form: preselects the service from ?service=…, fills in the website address from ?website=…
+   (needed for "Website Security Check", optional for the rest), shows the helpline when
    "I think I've been hacked" is chosen, checks the fields in plain English, sends them to
    worker/index.ts, which emails CPG, then shows a thank-you message. */
 
@@ -179,7 +179,7 @@ export default function ContactForm() {
               value={service}
               onChange={(e) => {
                 setChosen(e.target.value);
-                recheck('service', 'message');
+                recheck('service', 'website', 'message');
               }}
             >
               <option value="" disabled>
@@ -200,37 +200,37 @@ export default function ContactForm() {
             <a href="tel:+442081545600">0208 154 5600</a>. It&rsquo;s faster than waiting for a reply.
           </p>
         </div>
-        {isCheck && (
-          <div className="field">
-            <label htmlFor="cf-website">
-              Website URL <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id="cf-website"
-              name="website"
-              type="text"
-              inputMode="url"
-              autoComplete="url"
-              autoCapitalize="none"
-              spellCheck={false}
-              placeholder="www.yourcompany.co.uk"
-              required
-              pattern={WEBSITE_PATTERN}
-              {...aria('website')}
-              value={website ?? new URLSearchParams(search).get('website')?.trim() ?? ''}
-              onChange={(e) => {
-                setWebsite(e.target.value);
-                recheck('website');
-              }}
-            />
-            <p className="field__error" id="cf-website-err" hidden={!invalid.website}>
-              Please enter a website address, like www.yourcompany.co.uk.
-            </p>
+        <div className="field">
+          <label htmlFor="cf-website">
+            Website URL {isCheck ? <span aria-hidden="true">*</span> : <span className="field__opt">(optional)</span>}
+          </label>
+          <input
+            id="cf-website"
+            name="website"
+            type="text"
+            inputMode="url"
+            autoComplete="url"
+            autoCapitalize="none"
+            spellCheck={false}
+            placeholder="www.yourcompany.co.uk"
+            required={isCheck}
+            pattern={WEBSITE_PATTERN}
+            {...aria('website')}
+            value={website ?? new URLSearchParams(search).get('website')?.trim() ?? ''}
+            onChange={(e) => {
+              setWebsite(e.target.value);
+              recheck('website');
+            }}
+          />
+          <p className="field__error" id="cf-website-err" hidden={!invalid.website}>
+            Please enter a website address, like www.yourcompany.co.uk.
+          </p>
+          {isCheck && (
             <p className="field__hint">
-              The check is a one-off £99. We&rsquo;ll send you an invoice or payment link afterwards.
+              The check is a one-off £99. We&rsquo;ll send you an invoice or payment link by email.
             </p>
-          </div>
-        )}
+          )}
+        </div>
         <div className="field">
           <label htmlFor="cf-message">
             Message {isCheck ? <span className="field__opt">(optional)</span> : <span aria-hidden="true">*</span>}

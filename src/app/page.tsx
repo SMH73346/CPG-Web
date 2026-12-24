@@ -77,7 +77,7 @@ export default function HomePage() {
                 We learn something about you. Then you can learn something from us.
               </h2>
               <p className="section__lead">
-                Something very important for you on the left. And something very instructive for you on the right.
+                There is something very important for you on the left. And something very instructive for you on the right.
               </p>
             </div>
             <div className="learn" data-stagger="140">

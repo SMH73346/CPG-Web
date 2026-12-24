@@ -43,6 +43,10 @@ test('server: one bad address does not lose the enquiry, two is an honest error'
   expect((await post(good, { broken: ['sales@cpg.test', 'me@cpg.test'] })).status).toBe(502);
 });
 
+test('server: the website is optional for other services', async () => {
+  expect((await post({ ...good, service: 'bronze', message: 'Hi', website: '' })).sent).toHaveLength(2);
+});
+
 test('server: spam and bad answers send nothing', async () => {
   const cases: [number, unknown, Parameters<typeof post>[1]?][] = [
     [200, { ...good, leave_empty: 'buy now' }], // told "sent", so the bot goes away
@@ -57,6 +61,8 @@ test('server: spam and bad answers send nothing', async () => {
     [400, { ...good, name: 'Win at https://spam.test' }],
     [400, { ...good, phone: 'call me' }],
     [400, { ...good, website: 'not a site' }],
+    [400, { ...good, website: '' }],
+    [400, { ...good, service: 'bronze', message: 'Hi', website: 'not a site' }],
     [400, { ...good, service: 'nope' }],
     [400, { ...good, service: 'bronze', message: ' ' }],
     [400, { ...good, consent: undefined }],
@@ -75,10 +81,14 @@ test('form: shows what to fix, keeps the answers if sending fails, then says tha
 
   await submit.click();
   for (const f of ['name', 'email', 'message', 'consent']) await expect(page.locator(`#cf-${f}-err`)).toBeVisible();
+  await expect(page.locator('#cf-website-err')).toBeHidden();
+  await expect(page.getByText('one-off £99')).toBeHidden();
   await expect(page.locator('#cf-name')).toBeFocused();
 
   await page.locator('#cf-service').selectOption('website-security-check'); // the message is optional now
   await expect(page.locator('#cf-message-err')).toBeHidden();
+  await expect(page.locator('#cf-website-err')).toBeVisible(); // but the website isn't
+  await expect(page.getByText('one-off £99')).toBeVisible();
   await page.locator('#cf-name').fill('Jane Smith');
   await page.locator('#cf-email').fill('jane@example.com');
   await page.locator('#cf-website').fill('example.com');
