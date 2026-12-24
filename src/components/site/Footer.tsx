@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { MailIcon, PhoneIcon, PinIcon } from './icons';
 import SubscribeForm from './SubscribeForm';
+import { LEGAL } from '@/data/legal';
 
 export default function Footer() {
   return (
@@ -69,8 +70,8 @@ export default function Footer() {
           <div className="footer__col footer__sos">
             <h2 className="footer__title">Been hacked?</h2>
             <p>24-hour emergency helpline. Free advice to get you out of trouble.</p>
-            <a className="footer__sos-phone" href="tel:+442081545600">
-              0208 154 5600
+            <a className="footer__sos-phone" href={LEGAL.helplineHref}>
+              {LEGAL.helpline}
             </a>
           </div>
         </div>

@@ -7,6 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { PhoneIcon } from './icons';
+import { LEGAL } from '@/data/legal';
 
 export type NavKey = 'home' | 'packages' | 'training' | 'sell' | 'team' | 'mobile' | 'contact';
 
@@ -136,14 +137,14 @@ export default function Navbar({ active }: { active?: NavKey }) {
               </Link>
             ),
           )}
-          <a className="nav__sos nav__sos--menu" href="tel:+442081545600" style={{ '--i': LINKS.length } as React.CSSProperties}>
-            Been hacked? 0208 154 5600
+          <a className="nav__sos nav__sos--menu" href={LEGAL.helplineHref} style={{ '--i': LINKS.length } as React.CSSProperties}>
+            Been hacked? {LEGAL.helpline}
           </a>
         </nav>
         <div className="nav__right">
-          <a className="nav__sos" href="tel:+442081545600" aria-label="Been hacked? Call 0208 154 5600">
+          <a className="nav__sos" href={LEGAL.helplineHref} aria-label={`Been hacked? Call ${LEGAL.helpline}`}>
             <PhoneIcon />
-            0208 154 5600
+            {LEGAL.helpline}
           </a>
           <Link className="btn btn--primary btn--sm" href="/contact/">
             Free consultation

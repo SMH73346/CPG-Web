@@ -5,6 +5,7 @@ import DialogBackdrop from '@/components/site/DialogBackdrop';
 import SiteShell from '@/components/site/SiteShell';
 import JSONLD from '@/data/jsonld/who-we-are.json';
 import { pageMetadata } from '@/data/metadata';
+import { LEGAL } from '@/data/legal';
 
 export const metadata = pageMetadata('who-we-are');
 
@@ -56,7 +57,7 @@ export default function WhoWeArePage() {
                   physical presence here while outsourcing additional services overseas.
                 </p>
                 <p>
-                  <a className="text-link" href="tel:+442081545600" aria-label="Emergency Hotline Number: call 0208 154 5600">
+                  <a className="text-link" href={LEGAL.helplineHref} aria-label={`Emergency Hotline Number: call ${LEGAL.helpline}`}>
                     <strong>Emergency Hotline Number.</strong>
                   </a>{' '}
                   If you’ve been hacked, certain procedures can minimise the damage, depending on what happened to the

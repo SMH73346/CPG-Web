@@ -15,7 +15,7 @@ export interface Env {
     }): Promise<unknown>;
   };
   LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> };
-  /** comma-separated */
+  /** comma-separated; the first one must get the email, the rest are copies */
   CONTACT_TO: string;
   CONTACT_FROM: string;
 }
@@ -63,7 +63,8 @@ async function contact(request: Request, env: Env) {
     v('message') || '(no message)',
   ].join('\n');
 
-  // one email each, so a problem with one address doesn't stop the other
+  // one email each, so a problem with an extra address doesn't stop CPG's.
+  // Only the first address (CPG) counts as sent: a copy to a tester is not a delivered enquiry.
   const results = await Promise.allSettled(
     env.CONTACT_TO.split(',').map((to) =>
       env.EMAIL.send({
@@ -76,7 +77,7 @@ async function contact(request: Request, env: Env) {
     ),
   );
   results.forEach((r) => r.status === 'rejected' && console.error('Contact email failed:', r.reason));
-  return results.some((r) => r.status === 'fulfilled') ? reply(200) : reply(502, 'not-sent');
+  return results[0].status === 'fulfilled' ? reply(200) : reply(502, 'not-sent');
 }
 
 const worker = {

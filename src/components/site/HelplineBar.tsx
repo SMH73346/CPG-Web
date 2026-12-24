@@ -1,4 +1,6 @@
 /* Top strip on every page: the 24-hour "Been hacked?" helpline. */
+import { LEGAL } from '@/data/legal';
+
 export default function HelplineBar() {
   return (
     <div className="helpline" role="region" aria-label="Emergency helpline" style={{ viewTransitionName: 'site-helpline' }}>
@@ -8,8 +10,8 @@ export default function HelplineBar() {
           <strong>Been hacked?</strong> <span className="helpline__long">24-hour emergency helpline:</span>
           <span className="helpline__short">24/7 helpline:</span>
         </span>
-        <a className="helpline__phone" href="tel:+442081545600">
-          0208 154 5600
+        <a className="helpline__phone" href={LEGAL.helplineHref}>
+          {LEGAL.helpline}
         </a>
       </div>
     </div>

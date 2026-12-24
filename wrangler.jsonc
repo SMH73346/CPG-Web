@@ -6,7 +6,8 @@
   "compatibility_date": "2026-12-01",
   "main": "worker/index.ts",
   "vars": {
-    // who gets the contact form: remove the second address once testing is done
+    // who gets the contact form. Keep CPG first: the form says "sent" only if the first address got it.
+    // Remove the second address once testing is done
     "CONTACT_TO": "sales@cyberprotectiongroup.co.uk,muhammad.hussain@ghost-digital.com",
     // must be on a domain added under Compute > Email Service > Email Sending (see README.md)
     "CONTACT_FROM": ""

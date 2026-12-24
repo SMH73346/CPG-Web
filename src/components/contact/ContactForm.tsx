@@ -8,6 +8,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { invalidFields, MAX, SERVICES, WEBSITE_CHECK, WEBSITE_PATTERN, type Field } from '@/lib/enquiry';
+import { LEGAL } from '@/data/legal';
 
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
@@ -197,7 +198,7 @@ export default function ContactForm() {
           </p>
           <p className="field__hint field__hint--urgent" id="cf-hacked-hint" hidden={service !== 'hacked'}>
             If you&rsquo;ve been hacked, please call our 24-hour helpline now on{' '}
-            <a href="tel:+442081545600">0208 154 5600</a>. It&rsquo;s faster than waiting for a reply.
+            <a href={LEGAL.helplineHref}>{LEGAL.helpline}</a>. It&rsquo;s faster than waiting for a reply.
           </p>
         </div>
         <div className="field">

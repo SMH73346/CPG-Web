@@ -1970,7 +1970,7 @@ dialog.sheet::backdrop {
   color: var(--on-dark-2);
 }
 
-/* only the card's own button: the download pop-up lives inside the card but is white */
+/* only the card's own button: the picture pop-up lives inside the card but is white */
 .learn__card > .btn {
   margin-top: auto;
 }
@@ -2019,35 +2019,6 @@ dialog.sheet::backdrop {
 .check-form {
   width: 100%;
   margin-top: auto;
-}
-
-/* the dictionary download pop-up */
-.dl-form {
-  margin-top: 8px;
-}
-
-.dl-form .sheet__text {
-  margin-bottom: 20px;
-}
-
-.dl-form .sheet__small {
-  margin-top: 12px;
-  color: var(--ink-2);
-  font-size: var(--t-xs);
-  text-align: center;
-}
-
-.dl-form .sheet__small a {
-  color: var(--blue);
-  text-underline-offset: 2px;
-}
-
-.dl-form .btn {
-  margin-top: 8px;
-}
-
-.dl-done {
-  margin-top: 8px;
 }
 
 /* ---------- trusted by: logos gliding along one ruled line ---------- */
@@ -4355,8 +4326,7 @@ a.compare__tier {
     animation: err-in 0.35s var(--ease);
   }
 
-  .contact-form__done:not([hidden]),
-  .dl-done {
+  .contact-form__done:not([hidden]) {
     animation: rise-in 0.5s var(--ease) both;
   }
 }
@@ -4605,47 +4575,6 @@ a.compare__tier {
 
 .sub-form--invalid input {
   border-color: var(--alarm-bright);
-}
-
-/* the tick shown when the dictionary download starts */
-.done-tick {
-  position: relative;
-  display: block;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 14px;
-  border-radius: 50%;
-  background: var(--marker);
-}
-
-.done-tick::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 18px;
-  height: 9px;
-  margin: -7px 0 0 -9px;
-  border-left: 3px solid var(--ink);
-  border-bottom: 3px solid var(--ink);
-  transform: rotate(-45deg);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .done-tick {
-    animation: tick-pop-circle 0.5s var(--ease-spring) both;
-  }
-
-  .done-tick::after {
-    animation: tick-pop 0.45s var(--ease-spring) 0.2s both;
-  }
-}
-
-@keyframes tick-pop-circle {
-  from {
-    transform: scale(0.4);
-    opacity: 0;
-  }
 }
 
 /* ---- page changes: a highlighter bar while the next page loads ---- */

@@ -38,13 +38,19 @@ test('server: emails a good enquiry to both addresses, replies go to the visitor
   expect(sent[0].text).toContain('Website: www.example.com');
 });
 
-test('server: one bad address does not lose the enquiry, two is an honest error', async () => {
+test('server: says sent only if CPG got it, whatever happens to the extra address', async () => {
   expect((await post(good, { broken: ['me@cpg.test'] })).status).toBe(200);
-  expect((await post(good, { broken: ['sales@cpg.test', 'me@cpg.test'] })).status).toBe(502);
+  expect((await post(good, { broken: ['sales@cpg.test'] })).status).toBe(502);
 });
 
 test('server: the website is optional for other services', async () => {
   expect((await post({ ...good, service: 'bronze', message: 'Hi', website: '' })).sent).toHaveLength(2);
+});
+
+test('server: accepts the ways people type a website address', async () => {
+  for (const website of ['example.com', 'Https://www.example.com', 'HTTP://example.co.uk/shop?a=1', 'example.com:8080']) {
+    expect((await post({ ...good, website })).status, website).toBe(200);
+  }
 });
 
 test('server: spam and bad answers send nothing', async () => {
@@ -62,6 +68,7 @@ test('server: spam and bad answers send nothing', async () => {
     [400, { ...good, phone: 'call me' }],
     [400, { ...good, website: 'not a site' }],
     [400, { ...good, website: '' }],
+    [400, { ...good, website: 'jane@example.com' }],
     [400, { ...good, service: 'bronze', message: 'Hi', website: 'not a site' }],
     [400, { ...good, service: 'nope' }],
     [400, { ...good, service: 'bronze', message: ' ' }],

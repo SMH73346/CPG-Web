@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteShell from '@/components/site/SiteShell';
+import { LEGAL } from '@/data/legal';
 
 /* Static export writes this to /404.html, which Cloudflare Pages serves for any missing URL.
    Simple version (21 Dec 2026): the error in cyber-speak, its plain-English translation, and the way out. */
@@ -30,8 +31,8 @@ export default function NotFound() {
           </div>
           <p className="nf__help">
             Got here from a link in an email you weren’t expecting? Call our 24-hour helpline on{' '}
-            <a className="text-link" href="tel:+442081545600">
-              0208 154 5600
+            <a className="text-link" href={LEGAL.helplineHref}>
+              {LEGAL.helpline}
             </a>
             .
           </p>

@@ -4,6 +4,7 @@ import { ClockIcon, MailIcon, PhoneIcon, PinIcon } from '@/components/site/icons
 import SiteShell from '@/components/site/SiteShell';
 import JSONLD from '@/data/jsonld/contact.json';
 import { pageMetadata } from '@/data/metadata';
+import { LEGAL } from '@/data/legal';
 
 export const metadata = pageMetadata('contact');
 
@@ -86,8 +87,8 @@ export default function ContactPage() {
                   Been hacked?
                 </h2>
                 <p>24-hour emergency helpline:</p>
-                <a className="sos-card__phone" href="tel:+442081545600">
-                  0208 154 5600
+                <a className="sos-card__phone" href={LEGAL.helplineHref}>
+                  {LEGAL.helpline}
                 </a>
                 <p className="sos-card__small">Free advice to get you out of trouble.</p>
               </aside>

@@ -24,7 +24,7 @@ export const SERVICES: { value: string; label: string }[] = [
 export const WEBSITE_CHECK = 'website-security-check';
 
 /** Looks like a website address, with or without https:// (an HTML pattern attribute) */
-export const WEBSITE_PATTERN = String.raw`\s*(https?:\/\/)?([^\s\/.]+\.)+[^\s\/.]{2,}(\/\S*)?\s*`;
+export const WEBSITE_PATTERN = String.raw`\s*([Hh][Tt][Tt][Pp][Ss]?:\/\/)?([^\s\/.@]+\.)+[^\s\/.@]{2,}(\/\S*)?\s*`;
 
 /** Longest answer allowed in each field */
 export const MAX = {
