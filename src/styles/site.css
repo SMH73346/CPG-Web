@@ -892,11 +892,9 @@ button {
   transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
+/* data-held: the row or column of the chip in use (holdLine in DriftStage.tsx) */
 .drift.is-paused > *,
-.chip:hover,
-.chip:focus-visible,
-.card-chip:hover,
-.card-chip:focus-visible {
+.drift > [data-held] {
   animation-play-state: paused;
 }
 
@@ -1136,7 +1134,7 @@ button {
 @media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
   .stage--terms .chip[data-slot='1'],
   .stage--terms .chip[data-slot='3'] {
-    display: none;
+    visibility: hidden; /* not display: none, which restarts their drift out of step when the screen widens */
   }
 }
 
@@ -2038,7 +2036,7 @@ dialog.sheet::backdrop {
 .learn__sample--course img {
   aspect-ratio: 26 / 15;
   object-fit: cover;
-  object-position: 50% 38%;
+  object-position: 50% 50%;
 }
 
 .learn__sample:focus-visible,

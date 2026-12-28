@@ -2,7 +2,7 @@
 
 /* The navy "phrasebook" stage shared by Home, What we sell and About: chips drifting
    along ruled lines, with the heading beneath them (it points "above" at the chips). The pause button stops every chip (WCAG 2.2.2);
-   pointing at or focusing a chip stops just that one. With reduced motion the chips
+   pointing at or focusing a chip stops its row or column. With reduced motion the chips
    sit still in a wrapped cloud and the button is hidden. */
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
@@ -98,6 +98,23 @@ export default function DriftStage({
     setPaused(!paused);
   }
 
+  // the chip last opened with a mouse or finger: closing its pop-up focuses it again, which must not hold its line
+  const clicked = useRef<Element | null>(null);
+
+  // hold the whole row or column of the chip in use: a chip that stops alone falls behind for good and gets run over
+  function holdLine(e: React.SyntheticEvent<HTMLDivElement>) {
+    if (hang) return; // these chips arrive once; holding one back would keep it out of sight
+    const chips = [...e.currentTarget.children] as HTMLElement[];
+    const canHover = window.matchMedia('(hover: hover)').matches; // after a tap, :hover sticks
+    const inUse = chips.filter(
+      (c) => (canHover && c.matches(':hover')) || (c !== clicked.current && c.matches(':focus-visible')),
+    );
+    // offsets ignore the drift itself, so equal ones mean the same row or column
+    chips.forEach((c) =>
+      c.toggleAttribute('data-held', inUse.some((u) => u.offsetTop === c.offsetTop && u.offsetLeft === c.offsetLeft)),
+    );
+  }
+
   // a soft spotlight follows a mouse pointer around the stage
   function onPointerMove(e: React.PointerEvent<HTMLElement>) {
     if (e.pointerType !== 'mouse') return;
@@ -143,6 +160,18 @@ export default function DriftStage({
         role="group"
         aria-label={fieldLabel}
         onAnimationIteration={onIteration}
+        onPointerOver={holdLine}
+        onPointerOut={holdLine}
+        onFocus={holdLine}
+        onBlur={holdLine}
+        onClickCapture={(e) => {
+          clicked.current = e.detail ? (e.target as Element).closest('button') : null; // detail 0 = keyboard
+        }}
+        onKeyUp={(e) => {
+          if (e.key !== 'Tab') return;
+          clicked.current = null; // on the keyboard now
+          holdLine(e);
+        }}
       >
         {children}
       </div>

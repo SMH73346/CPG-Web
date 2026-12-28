@@ -58,7 +58,7 @@ export default function JargonHero({ intro }: { intro?: React.ReactNode }) {
     if (!queue.current.length || !chip.classList.contains('chip') || Number.isNaN(idx)) return;
     if (chip === document.activeElement || chip.matches(':hover')) return;
     // hidden chips (small screens) don't swap, so they keep their word
-    if (chip.offsetParent === null) return;
+    if (getComputedStyle(chip).visibility === 'hidden') return;
     queue.current.push(labelsRef.current[idx]);
     const next = [...labelsRef.current];
     next[idx] = queue.current.shift()!;
