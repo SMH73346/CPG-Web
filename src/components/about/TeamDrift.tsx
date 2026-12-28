@@ -26,6 +26,13 @@ const HEADING_PARTS: RevealPart[] = [
   { text: 'can see who they really are.', className: 'speak' },
 ];
 
+/* phones (client, Dec 2026) */
+const HEADING_PHONE = 'The Big Reveal. Tap any of the icons above, and you can see who they really are.';
+const HEADING_PHONE_PARTS: RevealPart[] = [
+  { text: 'The Big Reveal.', className: 'plain', instant: true },
+  { text: ' Tap any of the icons above, and you can see who they really are.', className: 'speak' },
+];
+
 export default function TeamDrift({ intro }: { intro?: React.ReactNode }) {
   return (
     <DriftStage
@@ -35,7 +42,16 @@ export default function TeamDrift({ intro }: { intro?: React.ReactNode }) {
       rows={ROWS}
       fieldLabel="Our team: select a person to see who they are and what they do"
       titleClass="stage__title--reveal"
-      title={<RevealText parts={HEADING_PARTS} label={HEADING} />}
+      title={
+        <>
+          <span className="not-phone">
+            <RevealText parts={HEADING_PARTS} label={HEADING} />
+          </span>
+          <span className="only-phone">
+            <RevealText parts={HEADING_PHONE_PARTS} label={HEADING_PHONE} />
+          </span>
+        </>
+      }
     >
       {TEAM.map((m, i) => {
         const d = fallSlot(i, TEAM.length);

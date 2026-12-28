@@ -3,7 +3,7 @@
 /* Mobile phone protection stage (client, 21 Dec 2026): Mrs Smith's stolen details make a staircase, top left to
    bottom right, one chip per column, each a step lower. On load they arrive from the top one by one
    (Name, Address, Postcode ...), and the heading below appears only once the last one has landed.
-   Each chip slides down smoothly (yellow), and a red scan line sweeps down the stage.
+   Each chip slides down smoothly (yellow).
    Click a chip to see how the hacker got it. */
 
 import { LEAKS } from '@/data/mrs-smith';
@@ -41,10 +41,6 @@ export default function HackedDrift({ intro }: { intro?: React.ReactNode }) {
       style={{ '--heading-wait': `${HEADING_WAIT_MS}ms` } as React.CSSProperties}
       title={<HackedHeading waitMs={HEADING_WAIT_MS} />}
     >
-      {/* a red scan line sweeps down the stage, "copying" whatever it passes */}
-      <div className="intercept" aria-hidden="true">
-        <span className="intercept__label">Copying…</span>
-      </div>
       {LEAKS.map((leak, i) => (
         <button
           key={leak.id}

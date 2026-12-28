@@ -23,6 +23,13 @@ const INITIAL_SLOTS = SERVICES.slice(0, ON_SCREEN).map((s) => s.id);
 const INITIAL_QUEUE = SERVICES.slice(ON_SCREEN).map((s) => s.id);
 const ALL = SERVICES.map((s) => s.id);
 
+const PRESS = (
+  <>
+    <span className="not-phone">Click on</span>
+    <span className="only-phone">Press</span>
+  </>
+);
+
 export default function ServiceDrift({ intro }: { intro?: React.ReactNode }) {
   const { spotlightService } = useServices();
   const slotsRef = useRef<string[]>(INITIAL_SLOTS);
@@ -67,14 +74,14 @@ export default function ServiceDrift({ intro }: { intro?: React.ReactNode }) {
       speakDecode={false} /* scramble off (Dec 2026); delete this line to bring it back */
       speak={
         <>
-          <span className="punch-1">Click on any product above,</span> <br className="br-md" />
+          <span className="punch-1">{PRESS} any product above,</span> <br className="br-md" />
           <span className="punch-2">
             and we’ll tell you why it is better <br className="br-md" />
             to buy it
           </span>
         </>
       }
-      speakLabel="Click on any product above, and we’ll tell you why it is better to buy it"
+      speakLabel={<>{PRESS} any product above, and we’ll tell you why it is better to buy it</>}
       plain="from us."
     >
       {slots.map((id, i) => {

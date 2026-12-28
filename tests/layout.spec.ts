@@ -12,16 +12,10 @@ async function travel(page: Page, selector: string, name: string) {
   }, name);
 }
 
-// Both broke unnoticed on 21 Dec 2026, when a layout change made their travel distance 0
+// Broke unnoticed on 21 Dec 2026, when a layout change made the travel distance 0
 test('Who we are: chips fall the full height', async ({ page }) => {
   await page.goto('/who-we-are/');
   const { reached, height } = await travel(page, '.card-chip', 'fall');
-  expect(reached).toBeGreaterThan(height * 0.95);
-});
-
-test('Mobile protection: the scan line sweeps the full height', async ({ page }) => {
-  await page.goto('/mobile-protection/');
-  const { reached, height } = await travel(page, '.intercept', 'intercept');
   expect(reached).toBeGreaterThan(height * 0.95);
 });
 

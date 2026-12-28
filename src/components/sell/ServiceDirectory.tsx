@@ -2,8 +2,8 @@
 
 /* What we sell: the full list, filterable by the company that delivers it.
    Each entry opens the plain-English pop-up. A click on a drifting chip above scrolls
-   here and gives that entry a yellow glow that fades after about 3 seconds; once the glow
-   has pulsed (about 1.5s) the entry's pop-up opens. */
+   here and gives that entry a yellow glow that fades after about 10 seconds. The pop-up
+   doesn't open by itself: the visitor clicks the highlighted entry (client, Dec 2026). */
 
 import { useEffect, useState } from 'react';
 import { SERVICES } from '@/data/sell-services';
@@ -37,16 +37,12 @@ export default function ServiceDirectory() {
     el.classList.remove('is-spotlit');
     void el.offsetWidth; // restart the glow when the same chip is clicked again
     el.classList.add('is-spotlit');
-    const t = window.setTimeout(() => el.classList.remove('is-spotlit'), 3000);
-    // once the glow has pulsed (about 1.5s), open the service's pop-up; the glow fades behind it
-    const service = SERVICES.find((s) => s.id === spotlight.id);
-    const pop = window.setTimeout(() => service && openService(service), reduce ? 600 : 1500);
+    const t = window.setTimeout(() => el.classList.remove('is-spotlit'), 10000);
     return () => {
       window.clearTimeout(t);
-      window.clearTimeout(pop);
       el.classList.remove('is-spotlit');
     };
-  }, [spotlight, hidden, openService]);
+  }, [spotlight, hidden]);
 
   return (
     <>

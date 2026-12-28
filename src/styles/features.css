@@ -75,63 +75,6 @@
   100% { opacity: 0; transform: none; }
 }
 
-/* ---- a red interception line sweeps down the stage, "copying" Mrs Smith's details as it
-   passes. Stops for reduced motion and with the stage's Pause button. ---- */
-.intercept {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .intercept {
-    display: block;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    z-index: 5;
-    height: 2px;
-    background: var(--alarm-bright);
-    box-shadow: 0 0 14px 2px rgba(255, 138, 128, 0.7);
-    pointer-events: none;
-    animation: intercept 7s linear infinite;
-  }
-
-  /* the red glow it leaves behind, like a scanner */
-  .intercept::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 2px;
-    height: 90px;
-    background: linear-gradient(180deg, transparent, rgba(255, 138, 128, 0.14));
-  }
-
-  .intercept__label {
-    position: absolute;
-    right: 12px;
-    bottom: 8px;
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: rgba(255, 138, 128, 0.16);
-    color: var(--alarm-bright);
-    font: 600 0.72rem/1.4 var(--f-speak);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .drift.is-paused .intercept {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes intercept {
-  0% { transform: translateY(-4px); opacity: 0; }
-  6% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(calc(100cqh + 4px)); opacity: 0; }
-}
-
 /* ============================================================
    Mrs Smith's chips (client, 21 Dec 2026): a staircase, top left to bottom right, one chip per column on
    wide screens (3 columns on tablets, 2 on phones, in reading order), each chip a step lower. The steps are
@@ -248,13 +191,12 @@
     }
   }
 
-  /* phones: 2 columns, a taller field */
+  /* phones: 2 columns, filling what the first screen has left, so the heading is in view */
   @media (max-width: 640px) {
     .stage--hang .drift {
       --cols: 2;
       --hang-inset: 10px;
-      flex: none;
-      height: 660px;
+      --edge: 44px; /* the longest details wrap to three lines */
     }
 
     .stage--hang .card-chip {
@@ -272,6 +214,13 @@
 
     .stage--hang .card-chip--leak .card-chip__text strong {
       font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .stage--hang .drift {
+      --edge: 52px;
+      min-height: 520px;
     }
   }
 }
@@ -798,5 +747,97 @@
   .mstats,
   .fcards--4 {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* phones: half the empty space or less, around, between and inside every block (client, Dec 2026) */
+@media (max-width: 640px) {
+  .stage--hang .stage__head {
+    padding-top: 24px; /* clear of the last chip */
+    padding-bottom: 14px;
+  }
+
+  .page-mobile .hero-intro {
+    gap: 24px; /* clear of the phones' shadow */
+    padding-block: 16px 28px;
+  }
+
+  .hero-intro__phones {
+    margin-block: 0;
+  }
+
+  /* in front of that shadow */
+  .page-mobile .hero-intro__body {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-mobile .prose__actions {
+    margin-top: 16px;
+  }
+
+  .page-mobile .section {
+    padding-block: 24px;
+  }
+
+  .page-mobile .section__head {
+    margin-bottom: 12px;
+  }
+
+  .page-mobile .section__lead {
+    margin-top: 8px;
+  }
+
+  .fsplit {
+    gap: 12px;
+  }
+
+  .mstats {
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .mstat {
+    gap: 2px;
+    padding: 12px 14px;
+  }
+
+  .mstat__text {
+    font-size: inherit;
+  }
+
+  .mthreat__more {
+    margin-top: 12px;
+  }
+
+  .fcards {
+    gap: 8px;
+  }
+
+  /* the icon sits beside its label, so no row is left half empty */
+  .fcard {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px 10px;
+    padding: 12px 14px;
+  }
+
+  .fcard .ficon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0;
+  }
+
+  .fcard__title,
+  .fcard p {
+    grid-column: 1 / -1;
+  }
+
+  .fcard p {
+    font: inherit;
+  }
+
+  .fcta {
+    margin-top: 16px;
   }
 }

@@ -56,7 +56,7 @@ export default function WhoWeArePage() {
                   for a fixed budget than you could with a UK-based company. The best solution is to maintain a
                   physical presence here while outsourcing additional services overseas.
                 </p>
-                <p>
+                <p className="not-phone">
                   <a className="text-link" href={LEGAL.helplineHref} aria-label={`Emergency Hotline Number: call ${LEGAL.helpline}`}>
                     <strong>Emergency Hotline Number.</strong>
                   </a>{' '}

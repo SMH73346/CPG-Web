@@ -8,7 +8,6 @@ import Meter from './Meter';
 
 /** Package page: details on the left; price and what's included (reveal the jargon) in the card. */
 export default function PackageDetail({ pkg }: { pkg: PackageInfo }) {
-  const contact = `/contact/?service=${pkg.tier}`;
   // everything this package includes, as one list, without naming the other packages
   const included = [...pkg.groups].reverse().flatMap((g) => g.features);
 
@@ -43,9 +42,6 @@ export default function PackageDetail({ pkg }: { pkg: PackageInfo }) {
                   <strong>What this means for your business:</strong> {pkg.copy.meaning}
                 </p>
                 <p>So, please talk to us now. We can&rsquo;t say it in any plainer English than that.</p>
-                <Link className="text-link" href="/what-we-sell/">
-                  See everything we sell
-                </Link>
               </div>
             </div>
 
@@ -61,7 +57,8 @@ export default function PackageDetail({ pkg }: { pkg: PackageInfo }) {
                 </h2>
                 <Meter on={pkg.included} />
                 <p className="price-card__hint">
-                  Click any item to reveal the jargon.
+                  Click any item to reveal <span className="not-phone">the jargon</span>
+                  <span className="only-phone">Plain English</span>.
                 </p>
                 <ul className="price-card__list" aria-labelledby="included-heading">
                   {included.map((key) => (
@@ -73,9 +70,6 @@ export default function PackageDetail({ pkg }: { pkg: PackageInfo }) {
                 </ul>
               </div>
 
-              <Link className="btn btn--primary btn--block" href={contact}>
-                Get a free consultation
-              </Link>
               <a className="btn btn--ghost-light btn--block price-card__call" href="tel:+442035976601">
                 <PhoneIcon />
                 Call 020 3597 6601
@@ -85,16 +79,6 @@ export default function PackageDetail({ pkg }: { pkg: PackageInfo }) {
         </section>
 
       </main>
-
-      {/* MobilePriceBar (phones only) */}
-      <div className="pkg-bar" aria-hidden="true">
-        <span className="pkg-bar__price">
-          <strong>{pkg.price}</strong> per user / month
-        </span>
-        <Link className="btn btn--primary btn--sm" href={contact} tabIndex={-1}>
-          Free consultation
-        </Link>
-      </div>
     </>
   );
 }

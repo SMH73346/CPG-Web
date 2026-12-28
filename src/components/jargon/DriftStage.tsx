@@ -39,7 +39,7 @@ export default function DriftStage({
   /** false = no scramble, the cyber-speak text just sits there */
   speakDecode?: boolean;
   /** what screen readers hear for it (the visual text scrambles as it decodes) */
-  speakLabel?: string;
+  speakLabel?: ReactNode;
   /** the plain-English half (may hold <br className="br-md" /> line breaks) */
   plain?: ReactNode;
   /** start the plain half on a new line (tablet and up) */

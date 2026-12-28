@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { MailIcon, PhoneIcon, PinIcon } from './icons';
-import SubscribeForm from './SubscribeForm';
 import { LEGAL } from '@/data/legal';
 
 export default function Footer() {
@@ -61,18 +60,17 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="footer__col footer__col--sub">
-            <h2 className="footer__title">Subscribe</h2>
-            <p>Plain-English cyber tips and news, now and then. No spam.</p>
-            <SubscribeForm />
-          </div>
-
           <div className="footer__col footer__sos">
             <h2 className="footer__title">Been hacked?</h2>
             <p>24-hour emergency helpline. Free advice to get you out of trouble.</p>
             <a className="footer__sos-phone" href={LEGAL.helplineHref}>
               {LEGAL.helpline}
             </a>
+          </div>
+
+          <div className="footer__col" id="cancel-note">
+            <h2 className="footer__title">Cancellation</h2>
+            <p>If you are a consumer and not buying on behalf of a business, you have 14 days to cancel.</p>
           </div>
         </div>
 

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import ServiceDirectory from '@/components/sell/ServiceDirectory';
 import { ServiceProvider } from '@/components/sell/ServiceContext';
 import ServiceDrift from '@/components/sell/ServiceDrift';
@@ -55,11 +54,6 @@ export default function WhatWeSellPage() {
                     So, whatever we build, you know everything is secure, and that’s our promise to you.{' '}
                     <strong>From us.</strong>
                   </p>
-                  <div className="prose__actions">
-                    <Link className="btn btn--marker" href="/contact/">
-                      Get a free consultation
-                    </Link>
-                  </div>
                 </div>
               </div>
             }
@@ -72,7 +66,13 @@ export default function WhatWeSellPage() {
                   What we sell
                 </h2>
                 <p className="section__lead">
-                  Protection packages, certification, secure builds and staff training, explained in plain English.
+                  <span className="not-phone">
+                    Protection packages, certification, secure builds and staff training, explained in plain English.
+                  </span>
+                  <span className="only-phone">
+                    Cyber protection packages, certifications, secure software builds and hosting, all explained in
+                    Plain English.
+                  </span>
                 </p>
               </div>
               <ServiceDirectory />

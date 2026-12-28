@@ -20,6 +20,7 @@ export function decode(el: HTMLElement, duration = 700): () => void {
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const text = n.nodeValue ?? '';
     if (!text.trim()) continue;
+    if (!n.parentElement?.getClientRects().length) continue; // the wording for the other screen size
     nodes.push({ node: n as Text, text, start: total });
     total += text.length;
   }

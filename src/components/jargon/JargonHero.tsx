@@ -24,6 +24,15 @@ const INITIAL = [
   'Typosquatting?', 'Attack Surface?', 'Botnet?', 'Adware?', 'Virus?', 'Data Loss Prevention?',
 ];
 
+const SPEAK = (
+  <>
+    <span className="not-phone">
+      Take your mouse, click on any Cyber Term above, and hey presto, Plain English will be revealed.
+    </span>
+    <span className="only-phone">Press any cyber term above and, hey presto, Plain English will be revealed.</span>
+  </>
+);
+
 export default function JargonHero({ intro }: { intro?: React.ReactNode }) {
   const { data, openFor } = useJargon();
   const labelsRef = useRef<string[]>(INITIAL);
@@ -64,8 +73,8 @@ export default function JargonHero({ intro }: { intro?: React.ReactNode }) {
       fieldLabel="Cyber terms: select one to see what it means in plain English"
       onIteration={onIteration}
       intro={intro}
-      speak="Take your mouse, click on any Cyber Term above, and hey presto, Plain English will be revealed."
-      speakLabel="Take your mouse, click on any Cyber Term above, and hey presto, Plain English will be revealed."
+      speak={SPEAK}
+      speakLabel={SPEAK}
       plain="Good game?"
     >
       {labels.map((label, i) => {

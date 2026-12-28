@@ -142,7 +142,6 @@ button {
 .contact-hero :focus-visible,
 .price-card :focus-visible,
 .sos-modal :focus-visible,
-.pkg-bar :focus-visible,
 .next__urgent :focus-visible,
 .trusted :focus-visible {
   outline-color: var(--marker);
@@ -837,7 +836,7 @@ button {
   --pad: 22px;
   position: relative;
   /* the rows share whatever height the stage has left, never tighter than --row-min.
-     Basis 0, not auto: with auto, Chrome works out 100cqh (how far falling chips and the scan line travel) as 0 */
+     Basis 0, not auto: with auto, Chrome works out 100cqh (how far falling chips travel) as 0 */
   flex: 1 1 0;
   min-height: calc(var(--rows) * var(--row-min) + 2 * var(--pad));
   container-type: inline-size;
@@ -1927,12 +1926,45 @@ dialog.sheet::backdrop {
   .shot[open] .shot__card {
     animation: sheet-in 0.35s var(--ease);
   }
+
+  .shot__scroll {
+    scroll-behavior: smooth;
+  }
+}
+
+.shot__hint {
+  display: none;
 }
 
 /* phones: bigger than the screen, so it can be read; swipe sideways to see the rest */
 @media (max-width: 600px) {
   .shot__scroll {
     overflow-x: auto;
+  }
+
+  .shot__hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: var(--white);
+    color: var(--blue);
+    font: 600 var(--t-sm) / 1.2 var(--f-display);
+    cursor: pointer;
+  }
+
+  .shot__hint svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  .shot__hint:focus-visible {
+    outline-offset: -4px;
   }
 
   .shot__scroll img {
@@ -2396,7 +2428,7 @@ dialog.sheet::backdrop {
 
 .footer__grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1.3fr 1fr;
+  grid-template-columns: 1.3fr 1fr 1.1fr 1.1fr;
   gap: 32px;
 }
 
@@ -2639,11 +2671,6 @@ dialog.sheet::backdrop {
   border-radius: 0 var(--r-sm) var(--r-sm) 0;
   background: var(--paper);
   color: var(--ink);
-}
-
-.pkg-hero__details .text-link {
-  display: inline-block;
-  margin-top: 20px;
 }
 
 .h2__count {
@@ -2980,48 +3007,6 @@ a.compare__tier {
 
 .compare__no {
   color: var(--ink-2);
-}
-
-/* phones: price bar at the bottom */
-.pkg-bar {
-  display: none;
-}
-
-@media (max-width: 900px) {
-  .page-package {
-    padding-bottom: 72px;
-  }
-
-  .pkg-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 45;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom, 0px));
-    background: var(--navy-900);
-    color: var(--on-dark-2);
-    font-size: var(--t-sm);
-    box-shadow: 0 -8px 24px rgba(10, 26, 63, 0.2);
-  }
-
-  .pkg-bar strong {
-    color: var(--on-dark);
-    font: 700 1.25rem/1 var(--f-display);
-  }
-
-  .pkg-bar .btn--primary {
-    background: var(--marker);
-    color: var(--ink);
-  }
-
-  .page-package .back-to-top {
-    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-  }
 }
 
 /* ============================================================
@@ -4148,10 +4133,13 @@ a.compare__tier {
   border-left-color: var(--marker);
 }
 
-.js .stage .questions li {
-  background-image: linear-gradient(var(--marker), var(--marker));
-  background-repeat: no-repeat;
-  background-position: 0 0;
+/* only with motion, where the bar grows in; otherwise it has no size and fills the whole box yellow */
+@media (prefers-reduced-motion: no-preference) {
+  .js .stage .questions li {
+    background-image: linear-gradient(var(--marker), var(--marker));
+    background-repeat: no-repeat;
+    background-position: 0 0;
+  }
 }
 
 @media (max-width: 860px) {
@@ -4916,22 +4904,24 @@ a.compare__tier {
       padding-right: 12px;
     }
 
-    /* phones: the columns need more height than one screen gives, so the stage grows to fit */
-    .stage--fall .stage__screen {
-      height: auto;
-      max-height: none;
-    }
-
+    /* phones: the chips fill what the first screen has left, so the heading is in view */
     .stage--fall .drift {
-      flex: none;
-      height: 760px; /* room for ten people, five to a column, without chips touching */
+      min-height: 400px; /* room for ten people, five to a column, without chips touching */
+    }
+  }
+
+  @media (max-width: 350px) {
+    .stage--fall .drift {
+      min-height: 440px;
     }
   }
 }
 
+/* 'translate', not 'transform': the smaller chips' scale would shorten a transform's travel, and
+   the chip behind would catch them up */
 @keyframes fall {
   0% {
-    transform: translateY(-100%);
+    translate: -50% -100%;
     opacity: 0;
   }
   6%,
@@ -4939,7 +4929,102 @@ a.compare__tier {
     opacity: 1;
   }
   100% {
-    transform: translateY(100cqh);
+    translate: -50% 100cqh;
     opacity: 0;
+  }
+}
+
+/* ============================================================
+   PHONES: the client's "Mobile version" changes (Dec 2026)
+   ============================================================ */
+/* wording or blocks that differ between phones and larger screens */
+.only-phone {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .only-phone {
+    display: revert;
+  }
+
+  .not-phone {
+    display: none;
+  }
+
+  /* header button: yellow and smaller */
+  .nav__right .btn--primary,
+  .nav__right .btn--primary:hover {
+    min-height: 36px;
+    padding: 6px 12px;
+    background: var(--marker);
+    color: var(--ink);
+    font-size: var(--t-xs);
+  }
+
+  /* no helpline strip on any page (the number stays in the menu and the footer) */
+  :root {
+    --helpline-h: 0px;
+  }
+
+  .helpline {
+    display: none;
+  }
+
+  /* one text colour (the strong one) and one size for every paragraph; headings and small print keep theirs */
+  main {
+    --ink-2: var(--ink);
+    --on-dark-2: var(--on-dark);
+  }
+
+  .section__lead,
+  .hero-intro__problem,
+  .tier__text,
+  .listing__line,
+  .contact-hero__lead,
+  p.legal-hero__lead,
+  .nf__text {
+    font: inherit;
+  }
+
+  /* Home: the course card and "Our ready-made packages" sit close together */
+  #learn {
+    padding-bottom: 24px;
+  }
+
+  #packages {
+    padding-top: 24px;
+  }
+
+  /* package pages: title, then the price card, then the text, all in the smaller size
+     (the text holds no links or buttons, so tab order still matches what's on screen) */
+  .pkg-hero__grid {
+    row-gap: 0;
+  }
+
+  .pkg-hero__intro {
+    display: contents;
+  }
+
+  .price-card {
+    margin-top: 24px;
+  }
+
+  .pkg-hero__details {
+    order: 1;
+    margin-top: 32px;
+  }
+
+  .pkg-hero__question {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  /* What we sell: the whole intro in one text size, the smaller one */
+  .page-sell .hero-intro {
+    gap: 1em;
+  }
+
+  .page-sell .hero-intro__problem + .hero-intro__problem {
+    margin-top: 1em;
   }
 }

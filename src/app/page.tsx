@@ -35,9 +35,15 @@ export default function HomePage() {
                   Good game? - The threat of a cyberattack is not a game! It&rsquo;s deadly serious.
                 </p>
                 <p className="hero-intro__problem">
-                  The problem is that most businesses do not understand the cyber-babble.
+                  <span className="not-phone">
+                    The problem is that most businesses do not understand the cyber-babble.
+                  </span>
+                  <span className="only-phone">
+                    The problem is that most businesses do not understand cyber-babble, so they don&rsquo;t know what
+                    they are buying.
+                  </span>
                 </p>
-                <ul className="questions" data-stagger="110">
+                <ul className="questions not-phone" data-stagger="110">
                   <li>What&rsquo;s device protection?</li>
                   <li>Why do I need to back up my emails?</li>
                   <li>What&rsquo;s a network threat?</li>
@@ -46,9 +52,12 @@ export default function HomePage() {
               </div>
               <div className="hero-intro__body" data-reveal="" style={{ '--d': '120ms' } as React.CSSProperties}>
                 <p>
-                  All these questions and more can be answered in a simple conversation with us, the Cyber Protection
-                  Group. We&rsquo;ll look at your business, its size, its operations and recommend a package of measures
-                  that will offer a shield against hackers.{' '}
+                  <span className="not-phone">
+                    All these questions and more can be answered in a simple conversation with us, the Cyber Protection
+                    Group. We&rsquo;ll
+                  </span>
+                  <span className="only-phone">The Cyber Protection Group will</span> look at your business, its size,
+                  its operations and recommend a package of measures that will offer a shield against hackers.{' '}
                   <a className="text-link" href="#packages">
                     (See the bronze, silver and gold packages below)
                   </a>
@@ -59,11 +68,6 @@ export default function HomePage() {
                   you lock your doors at home to stop intruders, you must guard your internal network at work to stop
                   cyber attackers. So, please talk to us now. We can&rsquo;t say it in any plainer English than that.
                 </p>
-                <div className="prose__actions">
-                  <Link className="btn btn--marker" href="/contact/">
-                    Get a free consultation
-                  </Link>
-                </div>
               </div>
             </div>
           }
@@ -76,7 +80,7 @@ export default function HomePage() {
               <h2 className="h2" id="learn-heading">
                 We learn something about you. Then you can learn something from us.
               </h2>
-              <p className="section__lead">
+              <p className="section__lead not-phone">
                 There is something very important for you on the left. And something very instructive for you on the right.
               </p>
             </div>
@@ -110,7 +114,7 @@ export default function HomePage() {
                 <EnlargeImage
                   className="learn__sample learn__sample--course"
                   src="/images/training/cyber-course.webp"
-                  alt="A page from the course, titled Cyber Security, with cartoon figures showing protection, detection and response"
+                  alt="A page from the course, titled Cyber Security, with icons for protection, detection and response"
                   w={1040}
                   h={800}
                   label="Cyber course"

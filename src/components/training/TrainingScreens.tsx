@@ -1,18 +1,18 @@
-/* The three boxes on Cyber training: real screens from the Elephant course (client, Dec 2026),
-   cropped. The login shot has had a staff email address replaced with a sample one.
+/* The three boxes on Cyber training: the course's own words, redrawn in the CPG look
+   (client, Dec 2026; originally Elephant screenshots).
    Pressing a picture opens it larger. */
 
 import EnlargeImage from '../site/EnlargeImage';
 
 const SCREENS = [
   {
-    src: 'elephant-login.webp',
-    w: 692,
-    h: 532,
-    title: 'Elephant',
-    heading: 'Elephant login',
+    src: 'course-login.webp',
+    w: 1040,
+    h: 800,
+    title: 'CPG',
+    heading: 'CPG login',
     text: 'Log in to our online e-learning platform.',
-    alt: 'The Elephant user portal, with username and password boxes and a Sign In button',
+    alt: 'The CPG user portal, with username and password boxes and a Sign In button',
   },
   {
     src: 'cyber-course.webp',
@@ -21,12 +21,12 @@ const SCREENS = [
     title: 'Cyber course',
     heading: 'Cyber course',
     text: 'Take the course remotely, one module at a time.',
-    alt: 'A page from the course, titled Cyber Security, with cartoon figures showing protection, detection and response',
+    alt: 'A page from the course, titled Cyber Security, with icons for protection, detection and response',
   },
   {
     src: 'multiple-choice.webp',
-    w: 713,
-    h: 548,
+    w: 1040,
+    h: 800,
     title: 'Module 1 assessment',
     heading: 'Multiple choice',
     text: 'Answer a few questions at the end of each module.',
