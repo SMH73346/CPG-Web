@@ -26,7 +26,7 @@ export default function TrainingPage() {
                 </nav>
                 <h1 className="training-hero__title" id="training-h1">
                   <span>Take an online course </span>
-                  <span>And learn about Cybersecurity</span>
+                  <span>and learn about Cybersecurity</span>
                 </h1>
               </div>
               <div className="training-hero__body" data-stagger="90">
