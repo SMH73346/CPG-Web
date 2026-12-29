@@ -11,8 +11,6 @@ import RevealText, { type RevealPart } from '../site/RevealText';
 import MemberAvatar from './MemberAvatar';
 
 const ROWS = 5;
-/* the Home chips' colourways, one per row, in the same order */
-const TONES = ['acid', 'blue', 'magenta', 'cloud', 'blue'];
 
 /* The heading (client copy, Dec 2026): "The Big Reveal!" is there at once (white, display font),
    then after a short beat the rest fades in letter by letter (sky-blue mono) */
@@ -58,7 +56,7 @@ export default function TeamDrift({ intro }: { intro?: React.ReactNode }) {
         return (
           <button
             key={m.id}
-            className={`card-chip card-chip--${d.depth} card-chip--toned card-chip--${TONES[i % ROWS]}`}
+            className={`card-chip card-chip--${d.depth} card-chip--toned card-chip--${m.chip}`}
             type="button"
             style={d.style}
             aria-haspopup="dialog"
