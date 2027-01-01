@@ -9,8 +9,8 @@ import Certificate from './Certificate';
 import TrainingScreens from './TrainingScreens';
 
 /* Where "Click to pay" goes: the Elephant page, where people pay and then get into the course.
-   [CONFIRM: Elephant link still to come; until then the button opens the Contact page] */
-const PAY_HREF = '/contact/?service=cyber-infosec-training';
+   [CONFIRM: this is Elephant's dev address; swap for the live one before launch] */
+const PAY_HREF = 'https://dev.elephant-tms.com/register/0dJTgkvjVu_QtN7p3lRNSQ';
 
 export default function TrainingPage() {
   return (
@@ -55,10 +55,10 @@ export default function TrainingPage() {
                   access to the course.
                 </p>
                 <div className="prose__actions">
-                  <Link className="btn btn--marker" href={PAY_HREF}>
+                  <a className="btn btn--marker" href={PAY_HREF} target="_blank" rel="noopener noreferrer">
                     <span className="not-phone">Click to pay</span>
                     <span className="only-phone">Press the link to pay</span>
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>
